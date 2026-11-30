@@ -1,0 +1,43 @@
+/* Page chrome and all three color schemes come from the original Chinese edition. */
+.guide-brand img,.kitchen-mark {flex:none;object-fit:contain}
+.guide-label {color:var(--muted-foreground);font:500 .94rem var(--sans);letter-spacing:0}
+.guide-sim-brand {font-family:var(--serif);font-weight:650}
+@media (max-width:500px) {
+  .guide-brand {gap:.35rem}
+  .guide-brand img {width:28px;height:28px}
+  .guide-label {font-size:.8rem}
+}
+@media (max-width:370px) {
+  .merran-header nav {display:none}
+}
+.g-feature,.g-box {width:min(100%,32rem);margin-inline:auto}
+.g-feature.dialog {padding:0;display:block;overflow:hidden}
+.g-feature>.ph {width:100%;aspect-ratio:1.8}
+.g-feature-body,.g-box {display:grid;gap:.8rem}
+.g-feature-body {padding:1.1rem}
+.g-feature-body .b,.g-box>.b {justify-self:start}
+.g-row {display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.55rem 0;border-bottom:1px solid var(--border);font-size:.875rem}
+.g-row>:last-child {text-align:right;color:var(--muted-foreground)}
+.g-row a {color:var(--primary);text-decoration:underline}
+.g-card {text-align:left;color:inherit;cursor:pointer;background:var(--card);overflow:hidden}
+.g-card .ph {width:100%;aspect-ratio:1.55}
+.g-card strong,.g-menu strong,.g-menu small {display:block}
+.g-pair,.g-recipe-detail {display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.g-recipe-detail>.ph {width:100%;align-self:start;aspect-ratio:4/3}
+.g-steps {padding-left:1.5rem;list-style:decimal}
+.g-steps li+li {margin-top:.6rem}
+.g-menu {display:flex;align-items:center;gap:.7rem;padding:.5rem}
+.g-menu>.ph {width:3.8rem;aspect-ratio:4/3;flex-shrink:0}
+.g-menu>button {margin-left:auto}
+.g-menu small {font-size:.76rem;color:var(--muted-foreground)}
+.g-inset {padding:0 .9rem .4rem}
+#app .g-menu,.guide-sample .g-box,.guide-sample .g-feature {box-sizing:border-box}
+.guide-sample .g-box {max-height:33rem;overflow:auto}
+#app .soon-card small{font-size:.72rem}
+#app .tile {text-align:left}
+#app .g-row input,.guide-sample input{width:1rem;height:1rem;accent-color:var(--primary);vertical-align:middle}
+@media(max-width:600px){.g-recipe-detail {grid-template-columns:1fr}.guide-sample {max-width:100%}.g-row {flex-wrap:wrap}.g-pair{gap:.5rem}}
+/* The original cards were divs. Keep their soft edge on the interactive buttons. */
+.g-card {appearance:none;border:0;padding:0;font:inherit}
+.topbar button.tchip {appearance:none;border:0;cursor:pointer}
+.g-card:focus-visible,.topbar button.tchip:focus-visible {outline:2px solid var(--primary);outline-offset:2px}

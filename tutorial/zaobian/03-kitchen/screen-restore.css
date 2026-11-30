@@ -1,0 +1,81 @@
+/* Only adaptations for live controls in the Today and Pantry reference layouts. */
+.ui .restored-heading {
+  gap: 0.25rem;
+}
+.ui .restored-section {
+  gap: 0.75rem;
+}
+.ui .restored-actions {
+  gap: 0.5rem;
+}
+.ui .kitchen-card-action,
+.ui .kitchen-dish-choice {
+  color: inherit;
+  font-family: inherit;
+  text-decoration: none;
+  text-align: start;
+  cursor: pointer;
+}
+.ui .kitchen-dish-choice {
+  display: grid;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.ui .kitchen-dish-choice .shelf-label {
+  font-weight: 500;
+  font-size: 0.95rem;
+  margin-top: 0.4rem;
+}
+.ui .soon-card.kitchen-card-action {
+  border: 0;
+}
+.ui .restored-soon-head {
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.ui .stock-groups {
+  display: grid;
+  gap: 2rem;
+}
+.ui .stock-amount {
+  font-weight: 400;
+}
+.ui .restored-query {
+  margin-top: -0.75rem;
+}
+.ui .restored-query input {
+  background: transparent;
+  border: 0;
+  flex: 1;
+  outline: 0;
+  min-width: 2rem;
+  color: var(--foreground);
+  font: inherit;
+}
+.ui .restored-query:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.ui .location-filters {
+  position: relative;
+}
+.ui .location-filters summary {
+  list-style: none;
+}
+.ui .location-filters summary::-webkit-details-marker {
+  display: none;
+}
+.ui .location-filter-menu {
+  position: absolute;
+  z-index: 4;
+  right: 0;
+  top: calc(100% + 0.4rem);
+  display: grid;
+  min-width: 8rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 0.4rem;
+}

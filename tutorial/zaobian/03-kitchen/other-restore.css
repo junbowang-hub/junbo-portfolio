@@ -1,0 +1,137 @@
+/* Live form controls inside Merran's recipe, plan and shopping components. */
+#app .work-phdr-copy {
+  gap: 0.25rem;
+}
+#app .work-tools {
+  gap: 0.5rem;
+}
+#app .work-fbar {
+  margin-top: -1rem;
+}
+#app .work-fbar .input:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+#app .work-fbar input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  outline: none;
+}
+#app .recipe-card.rcard {
+  appearance: none;
+  border: 0;
+  align-items: stretch;
+  text-align: left;
+  font: inherit;
+  color: var(--card-foreground);
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  min-width: 0;
+}
+#app .recipe-card.rcard .ph {
+  display: block;
+  width: 100%;
+  flex: none;
+}
+#app .recipe-card.rcard h3 {
+  overflow-wrap: anywhere;
+}
+#app .recipe-card.rcard:hover,
+#app .plan-dish:hover .meal-name {
+  color: var(--primary);
+}
+#app .work-week {
+  margin-top: -0.75rem;
+}
+#app .week-range {
+  min-width: 7rem;
+  text-align: center;
+}
+#app .plan-dish {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+#app .plan-dish .txt,
+#app .plan-dish .meal-name,
+#app .plan-dish .sub {
+  display: block;
+}
+#app .day-archive {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+#app .day-archive[open] > summary {
+  margin-bottom: 0.375rem;
+}
+#app .day-archive summary {
+  cursor: pointer;
+}
+#app .work-shopping-add {
+  justify-content: flex-start;
+  cursor: pointer;
+}
+#app .work-shopping-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.3rem;
+}
+#app .shop-check {
+  position: relative;
+}
+#app .shop-check input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+#app .shop-check:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+#app .shop-check svg {
+  width: 1rem;
+  height: 1rem;
+  opacity: 0;
+}
+#app .shop-check:has(input:checked) {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+}
+#app .shop-check:has(input:checked) svg {
+  opacity: 1;
+}
+#app .buy-empty {
+  padding: 1rem 1.25rem;
+  color: var(--muted-foreground);
+}
+#app .work-shopping-item .nm {
+  overflow-wrap: anywhere;
+}
+#app .work-card-name {
+  font: 600 1rem/1.375 var(--serif);
+  overflow-wrap: anywhere;
+}

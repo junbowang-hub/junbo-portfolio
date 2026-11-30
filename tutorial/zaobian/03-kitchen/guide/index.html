@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>灶边 · 功能导览</title><meta name="description" content="体验食谱、每周计划、购物、库存与烹饪示例；返回灶边工作台即可记录自己的食材。"><link rel="icon" type="image/svg+xml" href="../logo.svg"><meta property="og:title" content="灶边 · 功能导览"><meta property="og:description" content="体验食谱、每周计划、购物、库存与烹饪示例；返回灶边工作台即可记录自己的食材。"><meta property="og:type" content="website"><script>
+  try {
+    const palette = localStorage.getItem("zaobian-guide-palette")
+    if (palette === "paprika" || palette === "castiron")
+      document.documentElement.dataset.palette = palette
+    const mode = localStorage.getItem("zaobian-guide-theme")
+    if (mode === "light" || mode === "dark")
+      document.documentElement.dataset.theme = mode
+  } catch {}
+</script><link rel="stylesheet" href="../../02-zh/static/index.D5TK1sGA.css"><style>.merran-brand[data-astro-cid-dx7awobn]{white-space:nowrap;color:var(--foreground);align-items:center;gap:.55rem;font-size:1.75rem;line-height:1;text-decoration:none;display:inline-flex}svg[data-astro-cid-dx7awobn]{width:2.25rem;height:2.25rem;color:var(--primary);flex:none}.middle[data-astro-cid-dx7awobn]{stroke:var(--highlight)}.word[data-astro-cid-dx7awobn]{font-family:var(--serif);letter-spacing:-.025em;font-variation-settings:"SOFT" 100;font-weight:500}.word[data-astro-cid-dx7awobn] span[data-astro-cid-dx7awobn]{color:var(--primary)}.merran-header[data-astro-cid-fzpbxy5g]{align-items:center;gap:2rem;width:100%;max-width:76rem;min-height:4.25rem;margin-inline:auto;display:flex}.with-docs[data-astro-cid-fzpbxy5g]{max-width:none;height:100%;min-height:0}nav[data-astro-cid-fzpbxy5g]{align-items:center;gap:1.6rem;display:flex}nav[data-astro-cid-fzpbxy5g] a[data-astro-cid-fzpbxy5g]{font:500 .97rem var(--sans);color:var(--muted-foreground);text-decoration:none}nav[data-astro-cid-fzpbxy5g] a[data-astro-cid-fzpbxy5g]:hover,nav[data-astro-cid-fzpbxy5g] a[data-astro-cid-fzpbxy5g][aria-current]{color:var(--foreground)}nav[data-astro-cid-fzpbxy5g] a[data-astro-cid-fzpbxy5g][aria-current]{text-decoration:underline;text-decoration-color:var(--primary);text-underline-offset:.5rem}.search[data-astro-cid-fzpbxy5g]{width:min(22vw,20rem);margin-left:auto}.search[data-astro-cid-fzpbxy5g]:empty{display:none}.actions[data-astro-cid-fzpbxy5g]{align-items:center;gap:.75rem;margin-left:auto;display:flex}.with-docs[data-astro-cid-fzpbxy5g] .actions[data-astro-cid-fzpbxy5g]{margin-left:0}.github[data-astro-cid-fzpbxy5g],.install[data-astro-cid-fzpbxy5g]{border:1px solid var(--border);box-sizing:border-box;height:2.4rem;font:600 .92rem/1.2 var(--sans);white-space:nowrap;color:var(--foreground);background:var(--card);border-radius:999px;justify-content:center;align-items:center;gap:.55rem;padding:0 1rem;text-decoration:none;display:inline-flex}.github[data-astro-cid-fzpbxy5g] svg[data-astro-cid-fzpbxy5g]{width:1.15rem;height:1.15rem}.install[data-astro-cid-fzpbxy5g]{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}@media (width<=70rem){.with-docs[data-astro-cid-fzpbxy5g]{gap:1.25rem}.with-docs[data-astro-cid-fzpbxy5g] .github[data-astro-cid-fzpbxy5g]{display:none}}@media (width<=50rem){.merran-header[data-astro-cid-fzpbxy5g],nav[data-astro-cid-fzpbxy5g]{gap:1rem}nav[data-astro-cid-fzpbxy5g] a[data-astro-cid-fzpbxy5g]:first-child,.github[data-astro-cid-fzpbxy5g]{display:none}.with-docs[data-astro-cid-fzpbxy5g] .search[data-astro-cid-fzpbxy5g]{width:auto}.with-docs[data-astro-cid-fzpbxy5g] .install[data-astro-cid-fzpbxy5g]{display:none}.with-docs[data-astro-cid-fzpbxy5g] .actions[data-astro-cid-fzpbxy5g]{gap:.25rem}}@media (width<=30rem){.with-docs[data-astro-cid-fzpbxy5g] nav[data-astro-cid-fzpbxy5g],.with-docs[data-astro-cid-fzpbxy5g] .actions[data-astro-cid-fzpbxy5g],.merran-header[data-astro-cid-fzpbxy5g]:not(.with-docs) nav[data-astro-cid-fzpbxy5g] a[data-astro-cid-fzpbxy5g]:first-child{display:none}.merran-header[data-astro-cid-fzpbxy5g]{gap:.75rem}.install[data-astro-cid-fzpbxy5g]{padding-inline:.8rem}}@media (width<=50rem){.merran-header[data-astro-cid-fzpbxy5g].with-docs nav[data-astro-cid-fzpbxy5g]{display:none}}@media (width<=30rem){.merran-header[data-astro-cid-fzpbxy5g]:not(.with-docs) nav[data-astro-cid-fzpbxy5g] a[data-astro-cid-fzpbxy5g]:last-child{display:none}}
+</style><script defer src="../../02-zh/static/page.cNngjUgL.js"></script><link rel="stylesheet" href="../../02-zh/zh-type.css"><link rel="stylesheet" href="./guide.css"></head><body><a class="skip-link" href="#main-content">跳到正文</a><svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <symbol id="i-Home01" viewbox="0 0 24 24" fill="none">
+    <path d="M3 11.9896V14.5C3 17.7998 3 19.4497 4.02513 20.4749C5.05025 21.5 6.70017 21.5 10 21.5H14C17.2998 21.5 18.9497 21.5 19.9749 20.4749C21 19.4497 21 17.7998 21 14.5V11.9896C21 10.3083 21 9.46773 20.6441 8.74005C20.2882 8.01237 19.6247 7.49628 18.2976 6.46411L16.2976 4.90855C14.2331 3.30285 13.2009 2.5 12 2.5C10.7991 2.5 9.76689 3.30285 7.70242 4.90855L5.70241 6.46411C4.37533 7.49628 3.71179 8.01237 3.3559 8.74005C3 9.46773 3 10.3083 3 11.9896Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-CookBook" viewbox="0 0 24 24" fill="none">
+    <path d="M21 16.9286V10C21 6.22876 21 4.34315 19.8284 3.17157C18.6569 2 16.7712 2 13 2H12C8.22876 2 6.34315 2 5.17157 3.17157C4 4.34315 4 6.22876 4 10V19.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+    <path d="M21 17H6.5C5.11929 17 4 18.1193 4 19.5C4 20.8807 5.11929 22 6.5 22H21" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+    <path d="M21 22C19.6193 22 18.5 20.8807 18.5 19.5C18.5 18.1193 19.6193 17 21 17" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+    <path d="M14.3877 6.84933C14.7057 6.63424 15.0883 6.50878 15.5 6.50878C16.6046 6.50878 17.5 7.41206 17.5 8.52633C17.5 9.62271 16.5957 10.54 15.5 10.54V11.5C15.5 12.4428 15.5 12.9142 15.2071 13.2071C14.9142 13.5 14.4428 13.5 13.5 13.5H11.5C10.5572 13.5 10.0858 13.5 9.79289 13.2071C9.5 12.9142 9.5 12.4428 9.5 11.5V10.665C8.33217 10.665 7.5 9.79515 7.5 8.52633C7.5 7.41206 8.39543 6.50878 9.5 6.50878C9.91166 6.50878 10.2943 6.63424 10.6123 6.84933C10.8857 6.06347 11.6276 5.5 12.5 5.5C13.3724 5.5 14.1143 6.06347 14.3877 6.84933ZM14.3877 6.84933C14.4604 7.05846 14.5 7.28335 14.5 7.51755" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Calendar03" viewbox="0 0 24 24" fill="none">
+    <path d="M16 2V6M8 2V6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M13 4H11C7.22876 4 5.34315 4 4.17157 5.17157C3 6.34315 3 8.22876 3 12V14C3 17.7712 3 19.6569 4.17157 20.8284C5.34315 22 7.22876 22 11 22H13C16.7712 22 18.6569 22 19.8284 20.8284C21 19.6569 21 17.7712 21 14V12C21 8.22876 21 6.34315 19.8284 5.17157C18.6569 4 16.7712 4 13 4Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M3 10H21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M12.1258 14H12.0008M12.1258 18H12.0008M7.625 14H7.5M7.625 18H7.5M16.625 14H16.5M12.2508 14C12.2508 14.1381 12.1389 14.25 12.0008 14.25C11.8628 14.25 11.7508 14.1381 11.7508 14C11.7508 13.8619 11.8628 13.75 12.0008 13.75C12.1389 13.75 12.2508 13.8619 12.2508 14ZM12.2508 18C12.2508 18.1381 12.1389 18.25 12.0008 18.25C11.8628 18.25 11.7508 18.1381 11.7508 18C11.7508 17.8619 11.8628 17.75 12.0008 17.75C12.1389 17.75 12.2508 17.8619 12.2508 18ZM7.75 14C7.75 14.1381 7.63807 14.25 7.5 14.25C7.36193 14.25 7.25 14.1381 7.25 14C7.25 13.8619 7.36193 13.75 7.5 13.75C7.63807 13.75 7.75 13.8619 7.75 14ZM7.75 18C7.75 18.1381 7.63807 18.25 7.5 18.25C7.36193 18.25 7.25 18.1381 7.25 18C7.25 17.8619 7.36193 17.75 7.5 17.75C7.63807 17.75 7.75 17.8619 7.75 18ZM16.75 14C16.75 14.1381 16.6381 14.25 16.5 14.25C16.3619 14.25 16.25 14.1381 16.25 14C16.25 13.8619 16.3619 13.75 16.5 13.75C16.6381 13.75 16.75 13.8619 16.75 14Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-ShoppingBasket01" viewbox="0 0 24 24" fill="none">
+    <path d="M8 7H16C17.8856 7 18.8284 7 19.4142 7.58579C20 8.17157 20 9.11438 20 11V15C20 18.2998 20 19.9497 18.9749 20.9749C17.9497 22 16.2998 22 13 22H11C7.70017 22 6.05025 22 5.02513 20.9749C4 19.9497 4 18.2998 4 15V11C4 9.11438 4 8.17157 4.58579 7.58579C5.17157 7 6.11438 7 8 7Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M16 9.5C16 5.63401 14.2091 2 12 2C9.79086 2 8 5.63401 8 9.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Fridge" viewbox="0 0 24 24" fill="none">
+    <path d="M13 2H11C8.17157 2 6.75736 2 5.87868 2.87868C5 3.75736 5 5.17157 5 8V16C5 18.8284 5 20.2426 5.87868 21.1213C6.75736 22 8.17157 22 11 22H13C15.8284 22 17.2426 22 18.1213 21.1213C19 20.2426 19 18.8284 19 16V8C19 5.17157 19 3.75736 18.1213 2.87868C17.2426 2 15.8284 2 13 2Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M5 11H19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M9 18L9 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M9 7L9 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Settings01" viewbox="0 0 24 24" fill="none">
+    <path d="M21.3175 7.14139L20.8239 6.28479C20.4506 5.63696 20.264 5.31305 19.9464 5.18388C19.6288 5.05472 19.2696 5.15664 18.5513 5.36048L17.3311 5.70418C16.8725 5.80994 16.3913 5.74994 15.9726 5.53479L15.6357 5.34042C15.2766 5.11043 15.0004 4.77133 14.8475 4.37274L14.5136 3.37536C14.294 2.71534 14.1842 2.38533 13.9228 2.19657C13.6615 2.00781 13.3143 2.00781 12.6199 2.00781H11.5051C10.8108 2.00781 10.4636 2.00781 10.2022 2.19657C9.94085 2.38533 9.83106 2.71534 9.61149 3.37536L9.27753 4.37274C9.12465 4.77133 8.84845 5.11043 8.48937 5.34042L8.15249 5.53479C7.73374 5.74994 7.25259 5.80994 6.79398 5.70418L5.57375 5.36048C4.85541 5.15664 4.49625 5.05472 4.17867 5.18388C3.86109 5.31305 3.67445 5.63696 3.30115 6.28479L2.80757 7.14139C2.45766 7.74864 2.2827 8.05227 2.31666 8.37549C2.35061 8.69871 2.58483 8.95918 3.05326 9.48012L4.0843 10.6328C4.3363 10.9518 4.51521 11.5078 4.51521 12.0077C4.51521 12.5078 4.33636 13.0636 4.08433 13.3827L3.05326 14.5354C2.58483 15.0564 2.35062 15.3168 2.31666 15.6401C2.2827 15.9633 2.45766 16.2669 2.80757 16.8741L3.30114 17.7307C3.67443 18.3785 3.86109 18.7025 4.17867 18.8316C4.49625 18.9608 4.85542 18.8589 5.57377 18.655L6.79394 18.3113C7.25263 18.2055 7.73387 18.2656 8.15267 18.4808L8.4895 18.6752C8.84851 18.9052 9.12464 19.2442 9.2775 19.6428L9.61149 20.6403C9.83106 21.3003 9.94085 21.6303 10.2022 21.8191C10.4636 22.0078 10.8108 22.0078 11.5051 22.0078H12.6199C13.3143 22.0078 13.6615 22.0078 13.9228 21.8191C14.1842 21.6303 14.294 21.3003 14.5136 20.6403L14.8476 19.6428C15.0004 19.2442 15.2765 18.9052 15.6356 18.6752L15.9724 18.4808C16.3912 18.2656 16.8724 18.2055 17.3311 18.3113L18.5513 18.655C19.2696 18.8589 19.6288 18.9608 19.9464 18.8316C20.264 18.7025 20.4506 18.3785 20.8239 17.7307L21.3175 16.8741C21.6674 16.2669 21.8423 15.9633 21.8084 15.6401C21.7744 15.3168 21.5402 15.0564 21.0718 14.5354L20.0407 13.3827C19.7887 13.0636 19.6098 12.5078 19.6098 12.0077C19.6098 11.5078 19.7888 10.9518 20.0407 10.6328L21.0718 9.48012C21.5402 8.95918 21.7744 8.69871 21.8084 8.37549C21.8423 8.05227 21.6674 7.74864 21.3175 7.14139Z" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+    <path d="M15.5195 12C15.5195 13.933 13.9525 15.5 12.0195 15.5C10.0865 15.5 8.51953 13.933 8.51953 12C8.51953 10.067 10.0865 8.5 12.0195 8.5C13.9525 8.5 15.5195 10.067 15.5195 12Z" stroke="currentColor" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-CookingPot" viewbox="0 0 24 24" fill="none">
+    <path d="M16.3326 9.5H7.6674C6.1032 9.5 5.32109 9.5 4.78248 9.91329C4.64381 10.0197 4.51969 10.1438 4.41329 10.2825C4 10.8211 4 11.6029 4 13.1667C4 16.2941 4 17.8578 4.82659 18.935C5.03939 19.2124 5.28763 19.4606 5.56495 19.6734C6.64218 20.5 8.2059 20.5 11.3333 20.5H12.6667C15.7941 20.5 17.3578 20.5 18.435 19.6734C18.7124 19.4606 18.9606 19.2124 19.1734 18.935C20 17.8578 20 16.2941 20 13.1667C20 11.6029 20 10.8211 19.5867 10.2825C19.4803 10.1438 19.3562 10.0197 19.2175 9.91329C18.6789 9.5 17.8968 9.5 16.3326 9.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M20 11.5H22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M2 11.5H4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M4 6.5L20 6.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+    <path d="M15 6.5C15 5.56812 15 5.10218 14.8478 4.73463C14.6448 4.24458 14.2554 3.85523 13.7654 3.65224C13.3978 3.5 12.9319 3.5 12 3.5C11.0681 3.5 10.6022 3.5 10.2346 3.65224C9.74458 3.85523 9.35523 4.24458 9.15224 4.73463C9 5.10218 9 5.56812 9 6.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Sparkles" viewbox="0 0 24 24" fill="none">
+    <path d="M15 2L15.5387 4.39157C15.9957 6.42015 17.5798 8.00431 19.6084 8.46127L22 9L19.6084 9.53873C17.5798 9.99569 15.9957 11.5798 15.5387 13.6084L15 16L14.4613 13.6084C14.0043 11.5798 12.4202 9.99569 10.3916 9.53873L8 9L10.3916 8.46127C12.4201 8.00431 14.0043 6.42015 14.4613 4.39158L15 2Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M7 12L7.38481 13.7083C7.71121 15.1572 8.84275 16.2888 10.2917 16.6152L12 17L10.2917 17.3848C8.84275 17.7112 7.71121 18.8427 7.38481 20.2917L7 22L6.61519 20.2917C6.28879 18.8427 5.15725 17.7112 3.70827 17.3848L2 17L3.70827 16.6152C5.15725 16.2888 6.28879 15.1573 6.61519 13.7083L7 12Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-SidebarLeft" viewbox="0 0 24 24" fill="none">
+    <path d="M2 12C2 8.31087 2 6.4663 2.81382 5.15877C3.1149 4.67502 3.48891 4.25427 3.91891 3.91554C5.08116 3 6.72077 3 10 3H14C17.2792 3 18.9188 3 20.0811 3.91554C20.5111 4.25427 20.8851 4.67502 21.1862 5.15877C22 6.4663 22 8.31087 22 12C22 15.6891 22 17.5337 21.1862 18.8412C20.8851 19.325 20.5111 19.7457 20.0811 20.0845C18.9188 21 17.2792 21 14 21H10C6.72077 21 5.08116 21 3.91891 20.0845C3.48891 19.7457 3.1149 19.325 2.81382 18.8412C2 17.5337 2 15.6891 2 12Z" stroke="currentColor" stroke-width="1.5"></path>
+    <path d="M9.5 3L9.5 21" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M5 7H6M5 10H6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Sun03" viewbox="0 0 24 24" fill="none">
+    <path d="M17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12Z" stroke="currentColor" stroke-width="1.5"></path>
+    <path d="M12 2V3.5M12 20.5V22M19.0708 19.0713L18.0101 18.0106M5.98926 5.98926L4.9286 4.9286M22 12H20.5M3.5 12H2M19.0713 4.92871L18.0106 5.98937M5.98975 18.0107L4.92909 19.0714" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Moon02" viewbox="0 0 24 24" fill="none">
+    <path d="M21.5 14.0784C20.3003 14.7189 18.9301 15.0821 17.4751 15.0821C12.7491 15.0821 8.91792 11.2509 8.91792 6.52485C8.91792 5.06986 9.28105 3.69968 9.92163 2.5C5.66765 3.49698 2.5 7.31513 2.5 11.8731C2.5 17.1899 6.8101 21.5 12.1269 21.5C16.6849 21.5 20.503 18.3324 21.5 14.0784Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Tick02" viewbox="0 0 24 24" fill="none">
+    <path d="M5 14L8.5 17.5L19 6.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-MoreHorizontal" viewbox="0 0 24 24" fill="none">
+    <path d="M6.00449 12.5V12M18.0045 12.5V12M12.0045 12.5V12M7.00449 12.5C7.00449 11.9477 6.55677 11.5 6.00449 11.5C5.4522 11.5 5.00449 11.9477 5.00449 12.5C5.00449 13.0523 5.4522 13.5 6.00449 13.5C6.55677 13.5 7.00449 13.0523 7.00449 12.5ZM19.0045 12.5C19.0045 11.9477 18.5568 11.5 18.0045 11.5C17.4522 11.5 17.0045 11.9477 17.0045 12.5C17.0045 13.0523 17.4522 13.5 18.0045 13.5C18.5568 13.5 19.0045 13.0523 19.0045 12.5ZM13.0045 12.5C13.0045 11.9477 12.5568 11.5 12.0045 11.5C11.4522 11.5 11.0045 11.9477 11.0045 12.5C11.0045 13.0523 11.4522 13.5 12.0045 13.5C12.5568 13.5 13.0045 13.0523 13.0045 12.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Refresh" viewbox="0 0 24 24" fill="none">
+    <path d="M20.0092 2V5.13219C20.0092 5.42605 19.6418 5.55908 19.4537 5.33333C17.6226 3.2875 14.9617 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-ArrowRight01" viewbox="0 0 24 24" fill="none">
+    <path d="M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-ArrowLeft01" viewbox="0 0 24 24" fill="none">
+    <path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Clock01" viewbox="0 0 24 24" fill="none">
+    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"></circle>
+    <path d="M12 8V12L14 14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Star" viewbox="0 0 24 24" fill="none">
+    <path d="M13.7276 3.44418L15.4874 6.99288C15.7274 7.48687 16.3673 7.9607 16.9073 8.05143L20.0969 8.58575C22.1367 8.92853 22.6167 10.4206 21.1468 11.8925L18.6671 14.3927C18.2471 14.8161 18.0172 15.6327 18.1471 16.2175L18.8571 19.3125C19.417 21.7623 18.1271 22.71 15.9774 21.4296L12.9877 19.6452C12.4478 19.3226 11.5579 19.3226 11.0079 19.6452L8.01827 21.4296C5.8785 22.71 4.57865 21.7522 5.13859 19.3125L5.84851 16.2175C5.97849 15.6327 5.74852 14.8161 5.32856 14.3927L2.84884 11.8925C1.389 10.4206 1.85895 8.92853 3.89872 8.58575L7.08837 8.05143C7.61831 7.9607 8.25824 7.48687 8.49821 6.99288L10.258 3.44418C11.2179 1.51861 12.7777 1.51861 13.7276 3.44418Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Search01" viewbox="0 0 24 24" fill="none">
+    <path d="M17 17L21 21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19C15.4183 19 19 15.4183 19 11Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-ArrowDown01" viewbox="0 0 24 24" fill="none">
+    <path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Add01" viewbox="0 0 24 24" fill="none">
+    <path d="M12.001 5.00003V19.002" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M19.002 12.002L4.99998 12.002" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Compass01" viewbox="0 0 24 24" fill="none">
+    <path d="M10 10L5 22M14 10L19 22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M12 4L12 2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <circle cx="12" cy="7" r="3" stroke="currentColor" stroke-width="1.5"></circle>
+    <path d="M3 13C4.99073 16.0242 8.27968 18 12 18C15.7203 18 19.0093 16.0242 21 13" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+    <path d="M12 17V19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Link01" viewbox="0 0 24 24" fill="none">
+    <path d="M9.14339 10.691L9.35031 10.4841C11.329 8.50532 14.5372 8.50532 16.5159 10.4841C18.4947 12.4628 18.4947 15.671 16.5159 17.6497L13.6497 20.5159C11.671 22.4947 8.46279 22.4947 6.48405 20.5159C4.50532 18.5372 4.50532 15.329 6.48405 13.3503L6.9484 12.886" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+    <path d="M17.0516 11.114L17.5159 10.6497C19.4947 8.67095 19.4947 5.46279 17.5159 3.48405C15.5372 1.50532 12.329 1.50532 10.3503 3.48405L7.48405 6.35031C5.50532 8.32904 5.50532 11.5372 7.48405 13.5159C9.46279 15.4947 12.671 15.4947 14.6497 13.5159L14.8566 13.309" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-LinkSquare02" viewbox="0 0 24 24" fill="none">
+    <path d="M11.0991 3.00012C7.45013 3.00669 5.53932 3.09629 4.31817 4.31764C3.00034 5.63568 3.00034 7.75704 3.00034 11.9997C3.00034 16.2424 3.00034 18.3638 4.31817 19.6818C5.63599 20.9999 7.75701 20.9999 11.9991 20.9999C16.241 20.9999 18.3621 20.9999 19.6799 19.6818C20.901 18.4605 20.9906 16.5493 20.9972 12.8998" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M20.556 3.49612L11.0487 13.0586M20.556 3.49612C20.062 3.00151 16.7343 3.04761 16.0308 3.05762M20.556 3.49612C21.05 3.99074 21.0039 7.32273 20.9939 8.02714" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Note01" viewbox="0 0 24 24" fill="none">
+    <path d="M16.5 2V5M7.5 2V5M12 2V5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M13 3.5H11C7.70017 3.5 6.05025 3.5 5.02513 4.52513C4 5.55025 4 7.20017 4 10.5V15C4 18.2998 4 19.9497 5.02513 20.9749C6.05025 22 7.70017 22 11 22H13C16.2998 22 17.9497 22 18.9749 20.9749C20 19.9497 20 18.2998 20 15V10.5C20 7.20017 20 5.55025 18.9749 4.52512C17.9497 3.5 16.2998 3.5 13 3.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M8 15H12M8 11H16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Camera01" viewbox="0 0 24 24" fill="none">
+    <path d="M12.6974 3.5H11.303C10.5884 3.5 10.2311 3.5 9.91067 3.612C9.71499 3.68039 9.53113 3.77879 9.36568 3.90367C9.09474 4.10816 8.89655 4.40544 8.50018 5L8.50017 5.00001C8.29717 5.30453 7.99794 5.75337 7.87867 5.87871C7.58314 6.18927 7.19563 6.39666 6.77329 6.47029C6.60284 6.5 6.41985 6.5 6.05387 6.5C5.07379 6.5 4.58376 6.5 4.18307 6.61342C3.18074 6.89716 2.39734 7.68055 2.1136 8.68289C2.00018 9.08357 2.00018 9.57361 2.00018 10.5537V14.5C2.00018 17.3284 2.00018 18.7426 2.87886 19.6213C3.75754 20.5 5.17176 20.5 8.00018 20.5H16.0002C18.8286 20.5 20.2428 20.5 21.1215 19.6213C22.0002 18.7426 22.0002 17.3284 22.0002 14.5V10.5537C22.0002 9.57361 22.0002 9.08357 21.8868 8.68289C21.603 7.68055 20.8196 6.89716 19.8173 6.61342C19.4166 6.5 18.9266 6.5 17.9465 6.5C17.5805 6.5 17.3975 6.5 17.2271 6.47029C16.8047 6.39666 16.4172 6.18927 16.1217 5.87871C16.0024 5.75336 15.7032 5.30451 15.5002 5C15.1038 4.40544 14.9056 4.10816 14.6347 3.90367C14.4692 3.77879 14.2854 3.68039 14.0897 3.612C13.7693 3.5 13.412 3.5 12.6974 3.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M16.0002 13C16.0002 15.2091 14.2093 17 12.0002 17C9.79104 17 8.00018 15.2091 8.00018 13C8.00018 10.7909 9.79104 9 12.0002 9C14.2093 9 16.0002 10.7909 16.0002 13Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M19.1252 9.5H19.0002M19.2502 9.5C19.2502 9.63807 19.1383 9.75 19.0002 9.75C18.8621 9.75 18.7502 9.63807 18.7502 9.5C18.7502 9.36193 18.8621 9.25 19.0002 9.25C19.1383 9.25 19.2502 9.36193 19.2502 9.5Z" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-PencilEdit01" viewbox="0 0 24 24" fill="none">
+    <path d="M15.2141 5.98239L16.6158 4.58063C17.39 3.80646 18.6452 3.80646 19.4194 4.58063C20.1935 5.3548 20.1935 6.60998 19.4194 7.38415L18.0176 8.78591M15.2141 5.98239L6.98023 14.2163C5.93493 15.2616 5.41226 15.7842 5.05637 16.4211C4.70047 17.058 4.3424 18.5619 4 20C5.43809 19.6576 6.94199 19.2995 7.57889 18.9436C8.21579 18.5877 8.73844 18.0651 9.78375 17.0198L18.0176 8.78591M15.2141 5.98239L18.0176 8.78591" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M11 20H17" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Globe02" viewbox="0 0 24 24" fill="none">
+    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"></circle>
+    <path d="M8 12C8 18 12 22 12 22C12 22 16 18 16 12C16 6 12 2 12 2C12 2 8 6 8 12Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M21 15H3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M21 9H3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-GridView" viewbox="0 0 24 24" fill="none">
+    <path d="M3.88884 9.66294C4.39329 10 5.09552 10 6.49998 10C7.90445 10 8.60668 10 9.11113 9.66294C9.32951 9.51702 9.51701 9.32952 9.66292 9.11114C9.99998 8.60669 9.99998 7.90446 9.99998 6.5C9.99998 5.09554 9.99998 4.39331 9.66292 3.88886C9.51701 3.67048 9.32951 3.48298 9.11113 3.33706C8.60668 3 7.90445 3 6.49998 3C5.09552 3 4.39329 3 3.88884 3.33706C3.67046 3.48298 3.48296 3.67048 3.33705 3.88886C2.99998 4.39331 2.99998 5.09554 2.99998 6.5C2.99998 7.90446 2.99998 8.60669 3.33705 9.11114C3.48296 9.32952 3.67046 9.51702 3.88884 9.66294Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M14.8888 9.66294C15.3933 10 16.0955 10 17.5 10C18.9044 10 19.6067 10 20.1111 9.66294C20.3295 9.51702 20.517 9.32952 20.6629 9.11114C21 8.60669 21 7.90446 21 6.5C21 5.09554 21 4.39331 20.6629 3.88886C20.517 3.67048 20.3295 3.48298 20.1111 3.33706C19.6067 3 18.9044 3 17.5 3C16.0955 3 15.3933 3 14.8888 3.33706C14.6705 3.48298 14.483 3.67048 14.337 3.88886C14 4.39331 14 5.09554 14 6.5C14 7.90446 14 8.60669 14.337 9.11114C14.483 9.32952 14.6705 9.51702 14.8888 9.66294Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M3.88884 20.6629C4.39329 21 5.09552 21 6.49998 21C7.90445 21 8.60668 21 9.11113 20.6629C9.32951 20.517 9.51701 20.3295 9.66292 20.1111C9.99998 19.6067 9.99998 18.9045 9.99998 17.5C9.99998 16.0955 9.99998 15.3933 9.66292 14.8889C9.51701 14.6705 9.32951 14.483 9.11113 14.3371C8.60668 14 7.90445 14 6.49998 14C5.09552 14 4.39329 14 3.88884 14.3371C3.67046 14.483 3.48296 14.6705 3.33705 14.8889C2.99998 15.3933 2.99998 16.0955 2.99998 17.5C2.99998 18.9045 2.99998 19.6067 3.33705 20.1111C3.48296 20.3295 3.67046 20.517 3.88884 20.6629Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M14.8888 20.6629C15.3933 21 16.0955 21 17.5 21C18.9044 21 19.6067 21 20.1111 20.6629C20.3295 20.517 20.517 20.3295 20.6629 20.1111C21 19.6067 21 18.9045 21 17.5C21 16.0955 21 15.3933 20.6629 14.8889C20.517 14.6705 20.3295 14.483 20.1111 14.3371C19.6067 14 18.9044 14 17.5 14C16.0955 14 15.3933 14 14.8888 14.3371C14.6705 14.483 14.483 14.6705 14.337 14.8889C14 15.3933 14 16.0955 14 17.5C14 18.9045 14 19.6067 14.337 20.1111C14.483 20.3295 14.6705 20.517 14.8888 20.6629Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-ListView" viewbox="0 0 24 24" fill="none">
+    <path d="M2 11.4C2 10.2417 2.24173 10 3.4 10H20.6C21.7583 10 22 10.2417 22 11.4V12.6C22 13.7583 21.7583 14 20.6 14H3.4C2.24173 14 2 13.7583 2 12.6V11.4Z" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+    <path d="M2 3.4C2 2.24173 2.24173 2 3.4 2H20.6C21.7583 2 22 2.24173 22 3.4V4.6C22 5.75827 21.7583 6 20.6 6H3.4C2.24173 6 2 5.75827 2 4.6V3.4Z" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+    <path d="M2 19.4C2 18.2417 2.24173 18 3.4 18H20.6C21.7583 18 22 18.2417 22 19.4V20.6C22 21.7583 21.7583 22 20.6 22H3.4C2.24173 22 2 21.7583 2 20.6V19.4Z" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Leaf" viewbox="0 0 24 24" fill="none">
+    <path d="M7.64584 15.7108C7.23279 14.8966 7 13.9755 7 13C7 9.78484 9.5 7.5 13 7C17.0817 6.4169 18.8333 4.16667 20 3C23.5 16 17 19 13 19C11.9071 19 10.8825 18.7078 10 18.1973" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M3 21C3.5 18 5.45791 16.1355 10 15C13.2167 14.1958 15.4634 12.1791 17 10.0549" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-MinusSign" viewbox="0 0 24 24" fill="none">
+    <path d="M20 12L4 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-PlusSign" viewbox="0 0 24 24" fill="none">
+    <path d="M12 4V20M20 12H4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-ArrowDataTransferHorizontal" viewbox="0 0 24 24" fill="none">
+    <path d="M19 9H6.65856C5.65277 9 5.14987 9 5.02472 8.69134C4.89957 8.38268 5.25517 8.01942 5.96637 7.29289L8.21091 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M5 15H17.3414C18.3472 15 18.8501 15 18.9753 15.3087C19.1004 15.6173 18.7448 15.9806 18.0336 16.7071L15.7891 19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Invoice01" viewbox="0 0 24 24" fill="none">
+    <path d="M4 18.6458V8.05426C4 5.20025 4 3.77325 4.87868 2.88663C5.75736 2 7.17157 2 10 2H14C16.8284 2 18.2426 2 19.1213 2.88663C20 3.77325 20 5.20025 20 8.05426V18.6458C20 20.1575 20 20.9133 19.538 21.2108C18.7831 21.6971 17.6161 20.6774 17.0291 20.3073C16.5441 20.0014 16.3017 19.8485 16.0325 19.8397C15.7417 19.8301 15.4949 19.9768 14.9709 20.3073L13.06 21.5124C12.5445 21.8374 12.2868 22 12 22C11.7132 22 11.4555 21.8374 10.94 21.5124L9.02913 20.3073C8.54415 20.0014 8.30166 19.8485 8.03253 19.8397C7.74172 19.8301 7.49493 19.9768 6.97087 20.3073C6.38395 20.6774 5.21687 21.6971 4.46195 21.2108C4 20.9133 4 20.1575 4 18.6458Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M11 11H8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M14 7L8 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-BubbleChatSpark" viewbox="0 0 24 24" fill="none">
+    <path d="M21.5 12C21.5 17.2467 17.2467 21.5 12 21.5C10.3719 21.5 8.8394 21.0904 7.5 20.3687C5.63177 19.362 4.37462 20.2979 3.26592 20.4658C3.09774 20.4913 2.93024 20.4302 2.80997 20.31C2.62741 20.1274 2.59266 19.8451 2.6935 19.6074C3.12865 18.5818 3.5282 16.6382 2.98341 15C2.6698 14.057 2.5 13.0483 2.5 12C2.5 6.75329 6.75329 2.5 12 2.5C17.2467 2.5 21.5 6.75329 21.5 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M11.9649 8.02864C11.9727 7.99045 12.0273 7.99045 12.0351 8.02864C12.4402 10.0108 13.9892 11.5598 15.9714 11.9649C16.0095 11.9727 16.0095 12.0273 15.9714 12.0351C13.9892 12.4402 12.4402 13.9892 12.0351 15.9714C12.0273 16.0095 11.9727 16.0095 11.9649 15.9714C11.5598 13.9892 10.0108 12.4402 8.02864 12.0351C7.99045 12.0273 7.99045 11.9727 8.02864 11.9649C10.0108 11.5598 11.5598 10.0108 11.9649 8.02864Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-ShoppingBasketAdd01" viewbox="0 0 24 24" fill="none">
+    <path d="M13.25 22H10.25C6.95017 22 5.30025 22 4.27513 20.9749C3.25 19.9497 3.25 18.2998 3.25 15V11C3.25 9.11438 3.25 8.17157 3.83579 7.58579C4.42157 7 5.36438 7 7.25 7H15.25C17.1356 7 18.0784 7 18.6642 7.58579C19.25 8.17157 19.25 9.11438 19.25 11V13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M15.25 9.5C15.25 5.63401 13.4591 2 11.25 2C9.04086 2 7.25 5.63401 7.25 9.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M15.25 19H21.25M18.25 22V16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Cancel01" viewbox="0 0 24 24" fill="none">
+    <path d="M18 6L6.00081 17.9992M17.9992 18L6 6.00085" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Mic01" viewbox="0 0 24 24" fill="none">
+    <path d="M7 6.5C7 4.01472 9.01472 2 11.5 2C13.9853 2 16 4.01472 16 6.5V11.5C16 13.9853 13.9853 16 11.5 16C9.01472 16 7 13.9853 7 11.5V6.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M11.5 19H11.0828C7.57267 19 4.57706 16.4623 4 13M11.5 19H11.9172C15.4273 19 18.4229 16.4623 19 13M11.5 19V22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Timer02" viewbox="0 0 24 24" fill="none">
+    <path d="M15 2H10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M4 13.5C4 8.80558 7.80558 5 12.5 5C14.8472 5 16.9722 5.95139 18.5104 7.48959M18.5104 7.48959C20.0486 9.02779 21 11.1528 21 13.5C21 18.1944 17.1944 22 12.5 22H3M18.5104 7.48959L20 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M8 19H3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M6 16H3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M12.5 13.5L16 10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-TextFont" viewbox="0 0 24 24" fill="none">
+    <path d="M14 19L11.1069 10.7479C9.76348 6.91597 9.09177 5 8 5C6.90823 5 6.23652 6.91597 4.89309 10.7479L2 19M4.5 12H11.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M21.9692 13.9392V18.4392M21.9692 13.9392C22.0164 13.1161 22.0182 12.4891 21.9194 11.9773C21.6864 10.7709 20.4258 10.0439 19.206 9.89599C18.0385 9.75447 17.1015 10.055 16.1535 11.4363M21.9692 13.9392L19.1256 13.9392C18.6887 13.9392 18.2481 13.9603 17.8272 14.0773C15.2545 14.7925 15.4431 18.4003 18.0233 18.845C18.3099 18.8944 18.6025 18.9156 18.8927 18.9026C19.5703 18.8724 20.1955 18.545 20.7321 18.1301C21.3605 17.644 21.9692 16.9655 21.9692 15.9392V13.9392Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-ArrowLeft02" viewbox="0 0 24 24" fill="none">
+    <path d="M5.5 12.002H19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M10.9999 18.002C10.9999 18.002 4.99998 13.583 4.99997 12.0019C4.99996 10.4208 11 6.00195 11 6.00195" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-ArrowRight02" viewbox="0 0 24 24" fill="none">
+    <path d="M18.5 12L4.99997 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M13 18C13 18 19 13.5811 19 12C19 10.4188 13 6 13 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-MessageMultiple01" viewbox="0 0 24 24" fill="none">
+    <path d="M7.5 12H13.5M7.5 8H10.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M8.5 20C9.55038 20.8697 10.8145 21.4238 12.2635 21.5188C13.4052 21.5937 14.5971 21.5936 15.7365 21.5188C16.1288 21.4931 16.5565 21.4007 16.9248 21.251C17.3345 21.0845 17.5395 21.0012 17.6437 21.0138C17.7478 21.0264 17.8989 21.1364 18.2011 21.3563C18.7339 21.744 19.4051 22.0225 20.4005 21.9986C20.9038 21.9865 21.1555 21.9804 21.2681 21.7909C21.3808 21.6013 21.2405 21.3389 20.9598 20.8141C20.5706 20.0862 20.324 19.2529 20.6977 18.5852C21.3413 17.6315 21.8879 16.5021 21.9678 15.2823C22.0107 14.6269 22.0107 13.9481 21.9678 13.2927C21.9146 12.4799 21.7173 11.7073 21.4012 11" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M12.345 17.4868C15.9006 17.2526 18.7328 14.4069 18.9658 10.8344C19.0114 10.1353 19.0114 9.41131 18.9658 8.71219C18.7328 5.13969 15.9006 2.29401 12.345 2.05985C11.132 1.97997 9.86553 1.98013 8.65499 2.05985C5.09943 2.29401 2.26725 5.13969 2.0342 8.71219C1.9886 9.41131 1.9886 10.1353 2.0342 10.8344C2.11908 12.1356 2.69992 13.3403 3.38372 14.3576C3.78076 15.0697 3.51873 15.9586 3.10518 16.735C2.807 17.2948 2.65791 17.5747 2.77762 17.7769C2.89732 17.9791 3.16472 17.9856 3.69951 17.9985C4.75712 18.024 5.47028 17.7269 6.03638 17.3134C6.35744 17.0788 6.51798 16.9615 6.62862 16.9481C6.73926 16.9346 6.957 17.0234 7.39241 17.2011C7.78374 17.3608 8.23812 17.4593 8.65499 17.4868C9.86553 17.5665 11.132 17.5666 12.345 17.4868Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-ArrowUp02" viewbox="0 0 24 24" fill="none">
+    <path d="M12 5.5V19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M18 11C18 11 13.5811 5.00001 12 5C10.4188 4.99999 6 11 6 11" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Alert02" viewbox="0 0 24 24" fill="none">
+    <path d="M13.9248 21H10.0752C5.44476 21 3.12955 21 2.27636 19.4939C1.42317 17.9879 2.60736 15.9914 4.97574 11.9985L6.90057 8.75333C9.17559 4.91778 10.3131 3 12 3C13.6869 3 14.8244 4.91777 17.0994 8.75332L19.0243 11.9985C21.3926 15.9914 22.5768 17.9879 21.7236 19.4939C20.8704 21 18.5552 21 13.9248 21Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M12 9V13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M12.125 16.75H12M12.25 16.75C12.25 16.8881 12.1381 17 12 17C11.8619 17 11.75 16.8881 11.75 16.75C11.75 16.6119 11.8619 16.5 12 16.5C12.1381 16.5 12.25 16.6119 12.25 16.75Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Github" viewbox="0 0 24 24" fill="none">
+    <path d="M10 20.5675C6.57143 21.7248 3.71429 20.5675 2 17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M10 22V18.7579C10 18.1596 10.1839 17.6396 10.4804 17.1699C10.6838 16.8476 10.5445 16.3904 10.1771 16.2894C7.13394 15.4528 5 14.1077 5 9.64606C5 8.48611 5.38005 7.39556 6.04811 6.4464C6.21437 6.21018 6.29749 6.09208 6.31748 5.9851C6.33746 5.87813 6.30272 5.73852 6.23322 5.45932C5.95038 4.32292 5.96871 3.11619 6.39322 2.02823C6.39322 2.02823 7.27042 1.74242 9.26698 2.98969C9.72282 3.27447 9.95075 3.41686 10.1515 3.44871C10.3522 3.48056 10.6206 3.41384 11.1573 3.28041C11.8913 3.09795 12.6476 3 13.5 3C14.3524 3 15.1087 3.09795 15.8427 3.28041C16.3794 3.41384 16.6478 3.48056 16.8485 3.44871C17.0493 3.41686 17.2772 3.27447 17.733 2.98969C19.7296 1.74242 20.6068 2.02823 20.6068 2.02823C21.0313 3.11619 21.0496 4.32292 20.7668 5.45932C20.6973 5.73852 20.6625 5.87813 20.6825 5.9851C20.7025 6.09207 20.7856 6.21019 20.9519 6.4464C21.6199 7.39556 22 8.48611 22 9.64606C22 14.1077 19.8661 15.4528 16.8229 16.2894C16.4555 16.3904 16.3162 16.8476 16.5196 17.1699C16.8161 17.6396 17 18.1596 17 18.7579V22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Copy01" viewbox="0 0 24 24" fill="none">
+    <path d="M7.5 14.5C7.5 11.2002 7.5 9.55025 8.52513 8.52513C9.55025 7.5 11.2002 7.5 14.5 7.5C17.7998 7.5 19.4497 7.5 20.4749 8.52513C21.5 9.55025 21.5 11.2002 21.5 14.5C21.5 17.7998 21.5 19.4497 20.4749 20.4749C19.4497 21.5 17.7998 21.5 14.5 21.5C11.2002 21.5 9.55025 21.5 8.52513 20.4749C7.5 19.4497 7.5 17.7998 7.5 14.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M7.5 16.5C6.10355 16.5 5.40533 16.5 4.84402 16.3036C3.83866 15.9518 3.0482 15.1613 2.69641 14.156C2.5 13.5947 2.5 12.8964 2.5 11.5V9.5C2.5 6.20017 2.5 4.55025 3.52513 3.52513C4.55025 2.5 6.20017 2.5 9.5 2.5H11.5C12.8964 2.5 13.5947 2.5 14.156 2.69641C15.1613 3.0482 15.9518 3.83866 16.3036 4.84402C16.5 5.40533 16.5 6.10355 16.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-ServerStack01" viewbox="0 0 24 24" fill="none">
+    <path d="M19 4H5C4.06812 4 3.60218 4 3.23463 4.15224C2.74458 4.35523 2.35523 4.74458 2.15224 5.23463C2 5.60218 2 6.06812 2 7C2 7.93188 2 8.39782 2.15224 8.76537C2.35523 9.25542 2.74458 9.64477 3.23463 9.84776C3.60218 10 4.06812 10 5 10H19C19.9319 10 20.3978 10 20.7654 9.84776C21.2554 9.64477 21.6448 9.25542 21.8478 8.76537C22 8.39782 22 7.93188 22 7C22 6.06812 22 5.60218 21.8478 5.23463C21.6448 4.74458 21.2554 4.35523 20.7654 4.15224C20.3978 4 19.9319 4 19 4Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M19 14H5C4.06812 14 3.60218 14 3.23463 14.1522C2.74458 14.3552 2.35523 14.7446 2.15224 15.2346C2 15.6022 2 16.0681 2 17C2 17.9319 2 18.3978 2.15224 18.7654C2.35523 19.2554 2.74458 19.6448 3.23463 19.8478C3.60218 20 4.06812 20 5 20H19C19.9319 20 20.3978 20 20.7654 19.8478C21.2554 19.6448 21.6448 19.2554 21.8478 18.7654C22 18.3978 22 17.9319 22 17C22 16.0681 22 15.6022 21.8478 15.2346C21.6448 14.7446 21.2554 14.3552 20.7654 14.1522C20.3978 14 19.9319 14 19 14Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M6.125 7H6M6.25 7C6.25 7.13807 6.13807 7.25 6 7.25C5.86193 7.25 5.75 7.13807 5.75 7C5.75 6.86193 5.86193 6.75 6 6.75C6.13807 6.75 6.25 6.86193 6.25 7Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M10.125 7H10M10.25 7C10.25 7.13807 10.1381 7.25 10 7.25C9.86193 7.25 9.75 7.13807 9.75 7C9.75 6.86193 9.86193 6.75 10 6.75C10.1381 6.75 10.25 6.86193 10.25 7Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M6.125 17H6M6.25 17C6.25 17.1381 6.13807 17.25 6 17.25C5.86193 17.25 5.75 17.1381 5.75 17C5.75 16.8619 5.86193 16.75 6 16.75C6.13807 16.75 6.25 16.8619 6.25 17Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M10.125 17H10M10.25 17C10.25 17.1381 10.1381 17.25 10 17.25C9.86193 17.25 9.75 17.1381 9.75 17C9.75 16.8619 9.86193 16.75 10 16.75C10.1381 16.75 10.25 16.8619 10.25 17Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Database01" viewbox="0 0 24 24" fill="none">
+    <path d="M3 12C3 7.75736 3 5.63604 4.31802 4.31802C5.63604 3 7.75736 3 12 3C16.2426 3 18.364 3 19.682 4.31802C21 5.63604 21 7.75736 21 12C21 16.2426 21 18.364 19.682 19.682C18.364 21 16.2426 21 12 21C7.75736 21 5.63604 21 4.31802 19.682C3 18.364 3 16.2426 3 12Z" stroke="currentColor" stroke-width="1.5"></path>
+    <path d="M3 12H21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M11 7.5L17 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M7.125 7.5H7M7.25 7.5C7.25 7.63807 7.13807 7.75 7 7.75C6.86193 7.75 6.75 7.63807 6.75 7.5C6.75 7.36193 6.86193 7.25 7 7.25C7.13807 7.25 7.25 7.36193 7.25 7.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M11 16.5L17 16.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M7.125 16.5H7M7.25 16.5C7.25 16.6381 7.13807 16.75 7 16.75C6.86193 16.75 6.75 16.6381 6.75 16.5C6.75 16.3619 6.86193 16.25 7 16.25C7.13807 16.25 7.25 16.3619 7.25 16.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Shield01" viewbox="0 0 24 24" fill="none">
+    <path d="M18.7088 3.49534C16.8165 2.55382 14.5009 2 12 2C9.4991 2 7.1835 2.55382 5.29116 3.49534C4.36318 3.95706 3.89919 4.18792 3.4496 4.91378C3 5.63965 3 6.34248 3 7.74814V11.2371C3 16.9205 7.54236 20.0804 10.173 21.4338C10.9067 21.8113 11.2735 22 12 22C12.7265 22 13.0933 21.8113 13.8269 21.4338C16.4576 20.0804 21 16.9205 21 11.2371L21 7.74814C21 6.34249 21 5.63966 20.5504 4.91378C20.1008 4.18791 19.6368 3.95706 18.7088 3.49534Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Cloud" viewbox="0 0 24 24" fill="none">
+    <path d="M17.4776 10.0001C17.485 10 17.4925 10 17.5 10C19.9853 10 22 12.0147 22 14.5C22 16.9853 19.9853 19 17.5 19H7C4.23858 19 2 16.7614 2 14C2 11.4003 3.98398 9.26407 6.52042 9.0227M17.4776 10.0001C17.4924 9.83536 17.5 9.66856 17.5 9.5C17.5 6.46243 15.0376 4 12 4C9.12324 4 6.76233 6.20862 6.52042 9.0227M17.4776 10.0001C17.3753 11.1345 16.9286 12.1696 16.2428 13M6.52042 9.0227C6.67826 9.00768 6.83823 9 7 9C8.12582 9 9.16474 9.37209 10.0005 10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-VolumeHigh" viewbox="0 0 24 24" fill="none">
+    <path d="M14 14.8135V9.18646C14 6.04126 14 4.46866 13.0747 4.0773C12.1494 3.68593 11.0603 4.79793 8.88232 7.02192C7.75439 8.17365 7.11085 8.42869 5.50604 8.42869C4.10257 8.42869 3.40084 8.42869 2.89675 8.77262C1.85035 9.48655 2.00852 10.882 2.00852 12C2.00852 13.118 1.85035 14.5134 2.89675 15.2274C3.40084 15.5713 4.10257 15.5713 5.50604 15.5713C7.11085 15.5713 7.75439 15.8264 8.88232 16.9781C11.0603 19.2021 12.1494 20.3141 13.0747 19.9227C14 19.5313 14 17.9587 14 14.8135Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M17 9C17.6254 9.81968 18 10.8634 18 12C18 13.1366 17.6254 14.1803 17 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M20 7C21.2508 8.36613 22 10.1057 22 12C22 13.8943 21.2508 15.6339 20 17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-UserGroup" viewbox="0 0 24 24" fill="none">
+    <path d="M18.4995 20.5C18.2663 17.5685 15.8417 15.2477 12.808 15.0521L11.9995 15C11.7107 15.0076 11.4416 15.0178 11.1877 15.0298C8.18075 15.1723 5.7304 17.5974 5.49951 20.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M15.2495 9.25C15.2495 11.0449 13.7944 12.5 11.9995 12.5C10.2046 12.5 8.74952 11.0449 8.74952 9.25C8.74952 7.45507 10.2046 6 11.9995 6C13.7944 6 15.2495 7.45507 15.2495 9.25Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M5.50249 8.5C5.17908 7.99485 4.99158 7.39432 4.99158 6.75C4.99158 4.95507 6.44665 3.5 8.24157 3.5C8.68752 3.5 9.1125 3.58982 9.49939 3.75235" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M18.4963 8.5C18.8197 7.99485 19.0072 7.39432 19.0072 6.75C19.0072 4.95507 17.5521 3.5 15.7572 3.5C15.3113 3.5 14.8863 3.58982 14.4994 3.75235" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M22.0007 17.9996C21.8208 15.7374 19.9995 13.5 17.9995 13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M1.99927 17.9996C2.17923 15.7374 4.00049 13.5 6.00049 13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-WeightScale" viewbox="0 0 24 24" fill="none">
+    <path d="M6.68262 5C5.31812 5.06167 4.47505 5.2536 3.87868 5.851C3 6.73119 3 8.14783 3 10.9811V15.9897C3 18.823 3 20.2396 3.87868 21.1198C4.75736 22 6.17157 22 9 22H15C17.8284 22 19.2426 22 20.1213 21.1198C21 20.2396 21 18.823 21 15.9897V10.9811C21 8.14783 21 6.73119 20.1213 5.851C19.5249 5.2536 18.6819 5.06167 17.3174 5" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M7.02532 6.54026C6.54474 4.66034 6.30445 3.72039 6.69501 3.03089C6.79898 2.84733 6.93184 2.68092 7.08871 2.53776C7.67799 2 8.66873 2 10.6502 2H13.3498C15.3313 2 16.322 2 16.9113 2.53776C17.0682 2.68092 17.201 2.84733 17.305 3.03089C17.6955 3.72039 17.4553 4.66034 16.9747 6.54026C16.5915 8.03898 16.4 8.78834 15.8877 9.28153C15.7483 9.41576 15.5936 9.5339 15.4266 9.63362C14.8131 10 14.0233 10 12.4436 10H11.5564C9.97674 10 9.18689 10 8.5734 9.63362C8.40642 9.5339 8.2517 9.41576 8.11228 9.28153C7.60002 8.78834 7.40846 8.03898 7.02532 6.54026Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M10 18H14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M11.5 10L12.5 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-SourceCode" viewbox="0 0 24 24" fill="none">
+    <path d="M17 8L18.8398 9.85008C19.6133 10.6279 20 11.0168 20 11.5C20 11.9832 19.6133 12.3721 18.8398 13.1499L17 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M7 8L5.16019 9.85008C4.38673 10.6279 4 11.0168 4 11.5C4 11.9832 4.38673 12.3721 5.16019 13.1499L7 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M14.5 4L9.5 20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-SmartPhone01" viewbox="0 0 24 24" fill="none">
+    <path d="M13.5 2H10.5C8.14298 2 6.96447 2 6.23223 2.73223C5.5 3.46447 5.5 4.64298 5.5 7V17C5.5 19.357 5.5 20.5355 6.23223 21.2678C6.96447 22 8.14298 22 10.5 22H13.5C15.857 22 17.0355 22 17.7678 21.2678C18.5 20.5355 18.5 19.357 18.5 17V7C18.5 4.64298 18.5 3.46447 17.7678 2.73223C17.0355 2 15.857 2 13.5 2Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M12.125 19H12M12.25 19C12.25 19.1381 12.1381 19.25 12 19.25C11.8619 19.25 11.75 19.1381 11.75 19C11.75 18.8619 11.8619 18.75 12 18.75C12.1381 18.75 12.25 18.8619 12.25 19Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Store01" viewbox="0 0 24 24" fill="none">
+    <path d="M3.50002 10V15C3.50002 17.8284 3.50002 19.2426 4.37869 20.1213C5.25737 21 6.67159 21 9.50002 21H14.5C17.3284 21 18.7427 21 19.6213 20.1213C20.5 19.2426 20.5 17.8284 20.5 15V10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M17 7.50184C17 8.88255 15.8807 9.99997 14.5 9.99997C13.1193 9.99997 12 8.88068 12 7.49997C12 8.88068 10.8807 9.99997 9.50002 9.99997C8.1193 9.99997 7.00002 8.88068 7.00002 7.49997C7.00002 8.88068 5.82655 9.99997 4.37901 9.99997C3.59984 9.99997 2.90008 9.67567 2.42 9.16087C1.59462 8.2758 2.12561 6.97403 2.81448 5.98842L3.20202 5.45851C4.08386 4.2527 4.52478 3.6498 5.16493 3.32494C5.80508 3.00008 6.55201 3.00018 8.04587 3.00038L15.9551 3.00143C17.4485 3.00163 18.1952 3.00173 18.8351 3.32658C19.475 3.65143 19.9158 4.25414 20.7974 5.45957L21.1855 5.99029C21.8744 6.97589 22.4054 8.27766 21.58 9.16273C21.0999 9.67754 20.4002 10.0018 19.621 10.0018C18.1734 10.0018 17 8.88255 17 7.50184Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M14.9971 17C14.3133 17.6072 13.2247 18 11.9985 18C10.7723 18 9.68376 17.6072 9 17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Undo02" viewbox="0 0 24 24" fill="none">
+    <path d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C8.66873 3 5.76018 4.80989 4.20404 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M3 3V4.27816C3 6.47004 3 7.56599 3.70725 8.16512C4.4145 8.76425 5.49553 8.58408 7.6576 8.22373L9 8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Tag01" viewbox="0 0 24 24" fill="none">
+    <circle cx="1.5" cy="1.5" r="1.5" transform="matrix(1 0 0 -1 16 8.00024)" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></circle>
+    <path d="M2.77423 11.1439C1.77108 12.2643 1.7495 13.9546 2.67016 15.1437C4.49711 17.5033 6.49674 19.5029 8.85633 21.3298C10.0454 22.2505 11.7357 22.2289 12.8561 21.2258C15.8979 18.5022 18.6835 15.6559 21.3719 12.5279C21.6377 12.2187 21.8039 11.8397 21.8412 11.4336C22.0062 9.63798 22.3452 4.46467 20.9403 3.05974C19.5353 1.65481 14.362 1.99377 12.5664 2.15876C12.1603 2.19608 11.7813 2.36233 11.472 2.62811C8.34412 5.31646 5.49781 8.10211 2.77423 11.1439Z" stroke="currentColor" stroke-width="1.5"></path>
+    <path d="M7.00002 14.0002L10 17.0002" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Delete02" viewbox="0 0 24 24" fill="none">
+    <path d="M19.5 5.5L18.8803 15.5251C18.7219 18.0864 18.6428 19.3671 18.0008 20.2879C17.6833 20.7431 17.2747 21.1273 16.8007 21.416C15.8421 22 14.559 22 11.9927 22C9.42312 22 8.1383 22 7.17905 21.4149C6.7048 21.1257 6.296 20.7408 5.97868 20.2848C5.33688 19.3626 5.25945 18.0801 5.10461 15.5152L4.5 5.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+    <path d="M3 5.5H21M16.0557 5.5L15.3731 4.09173C14.9196 3.15626 14.6928 2.68852 14.3017 2.39681C14.215 2.3321 14.1231 2.27454 14.027 2.2247C13.5939 2 13.0741 2 12.0345 2C10.9688 2 10.436 2 9.99568 2.23412C9.8981 2.28601 9.80498 2.3459 9.71729 2.41317C9.32164 2.7167 9.10063 3.20155 8.65861 4.17126L8.05292 5.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+    <path d="M9.5 16.5L9.5 10.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+    <path d="M14.5 16.5L14.5 10.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Apple01" viewbox="0 0 24 24" fill="none">
+    <path d="M8 5C5.23858 5 3 8.0139 3 11.0278C3 14.544 3.5 17.0556 5.5 20.0695C7.02044 22.1062 9.05026 22.6168 11.2139 21.1903C11.6757 20.8859 12.3243 20.8859 12.7861 21.1903C14.9497 22.6168 16.9796 22.1062 18.5 20.0695C20.5 17.0556 21 14.544 21 11.0278C21 8.0139 18.7614 5 16 5C14.5746 5 13.2885 5.7849 12.3777 6.63254C12.166 6.82949 11.834 6.82949 11.6223 6.63254C10.7115 5.7849 9.42542 5 8 5Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M6 12C6 10.3665 6.82273 8.73298 8 8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M12 6C12 4.66667 12.6 2 15 2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-CheckList" viewbox="0 0 24 24" fill="none">
+    <path d="M11 6L21 6" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+    <path d="M11 12L21 12" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+    <path d="M11 18L21 18" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+    <path d="M3 7.39286C3 7.39286 4 8.04466 4.5 9C4.5 9 6 5.25 8 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M3 18.3929C3 18.3929 4 19.0447 4.5 20C4.5 20 6 16.25 8 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Share08" viewbox="0 0 24 24" fill="none">
+    <path d="M21 6.5C21 8.15685 19.6569 9.5 18 9.5C16.3431 9.5 15 8.15685 15 6.5C15 4.84315 16.3431 3.5 18 3.5C19.6569 3.5 21 4.84315 21 6.5Z" stroke="currentColor" stroke-width="1.5"></path>
+    <path d="M9 12C9 13.6569 7.65685 15 6 15C4.34315 15 3 13.6569 3 12C3 10.3431 4.34315 9 6 9C7.65685 9 9 10.3431 9 12Z" stroke="currentColor" stroke-width="1.5"></path>
+    <path d="M21 17.5C21 19.1569 19.6569 20.5 18 20.5C16.3431 20.5 15 19.1569 15 17.5C15 15.8431 16.3431 14.5 18 14.5C19.6569 14.5 21 15.8431 21 17.5Z" stroke="currentColor" stroke-width="1.5"></path>
+    <path d="M8.72852 10.7495L15.2285 7.75M8.72852 13.25L15.2285 16.2495" stroke="currentColor" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Puzzle" viewbox="0 0 24 24" fill="none">
+    <path d="M12.828 6.00096C12.9388 5.68791 12.999 5.35099 12.999 5C12.999 3.34315 11.6559 2 9.99904 2C8.34219 2 6.99904 3.34315 6.99904 5C6.99904 5.35099 7.05932 5.68791 7.17008 6.00096C4.88532 6.0093 3.66601 6.09039 2.87772 6.87868C2.08951 7.66689 2.00836 8.88603 2 11.1704C2.31251 11.06 2.64876 11 2.99904 11C4.6559 11 5.99904 12.3431 5.99904 14C5.99904 15.6569 4.6559 17 2.99904 17C2.64876 17 2.31251 16.94 2 16.8296C2.00836 19.114 2.08951 20.3331 2.87772 21.1213C3.66593 21.9095 4.88508 21.9907 7.16941 21.999C7.05908 21.6865 6.99904 21.3503 6.99904 21C6.99904 19.3431 8.34219 18 9.99904 18C11.6559 18 12.999 19.3431 12.999 21C12.999 21.3503 12.939 21.6865 12.8287 21.999C15.113 21.9907 16.3322 21.9095 17.1204 21.1213C17.9086 20.333 17.9897 19.1137 17.9981 16.829C18.3111 16.9397 18.648 17 18.999 17C20.6559 17 21.999 15.6569 21.999 14C21.999 12.3431 20.6559 11 18.999 11C18.648 11 18.3111 11.0603 17.9981 11.171C17.9897 8.88627 17.9086 7.66697 17.1204 6.87868C16.3321 6.09039 15.1128 6.0093 12.828 6.00096Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Video01" viewbox="0 0 24 24" fill="none">
+    <path d="M2 11C2 7.70017 2 6.05025 3.02513 5.02513C4.05025 4 5.70017 4 9 4H10C13.2998 4 14.9497 4 15.9749 5.02513C17 6.05025 17 7.70017 17 11V13C17 16.2998 17 17.9497 15.9749 18.9749C14.9497 20 13.2998 20 10 20H9C5.70017 20 4.05025 20 3.02513 18.9749C2 17.9497 2 16.2998 2 13V11Z" stroke="currentColor" stroke-width="1.5"></path>
+    <path d="M17 8.90585L17.1259 8.80196C19.2417 7.05623 20.2996 6.18336 21.1498 6.60482C22 7.02628 22 8.42355 22 11.2181V12.7819C22 15.5765 22 16.9737 21.1498 17.3952C20.2996 17.8166 19.2417 16.9438 17.1259 15.198L17 15.0941" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+    <circle cx="11.5" cy="9.5" r="1.5" stroke="currentColor" stroke-width="1.5"></circle>
+  </symbol>
+  <symbol id="i-ShoppingCart01" viewbox="0 0 24 24" fill="none">
+    <path d="M10.5 20.25C10.5 20.6642 10.1642 21 9.75 21C9.33579 21 9 20.6642 9 20.25C9 19.8358 9.33579 19.5 9.75 19.5C10.1642 19.5 10.5 19.8358 10.5 20.25Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M19 20.25C19 20.6642 18.6642 21 18.25 21C17.8358 21 17.5 20.6642 17.5 20.25C17.5 19.8358 17.8358 19.5 18.25 19.5C18.6642 19.5 19 19.8358 19 20.25Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M2 3H2.20664C3.53124 3 4.19354 3 4.6255 3.40221C5.05746 3.80441 5.10464 4.46503 5.19902 5.78626L5.45035 9.30496C5.5924 11.2936 5.66342 12.2879 5.96476 13.0961C6.62531 14.8677 8.08229 16.2244 9.89648 16.757C10.7241 17 11.7267 17 13.7317 17C15.8373 17 16.89 17 17.7417 16.7416C19.6593 16.1599 21.1599 14.6593 21.7416 12.7417C22 11.89 22 10.8433 22 8.75C22 8.05222 22 7.70333 21.9139 7.41943C21.72 6.78023 21.2198 6.28002 20.5806 6.08612C20.2967 6 19.9478 6 19.25 6H5.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M16 10V13M11 10V13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-PaintBoard" viewbox="0 0 24 24" fill="none">
+    <path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C12.8417 22 14 22.1163 14 21C14 20.391 13.6832 19.9212 13.3686 19.4544C12.9082 18.7715 12.4523 18.0953 13 17C13.6667 15.6667 14.7778 15.6667 16.4815 15.6667C17.3334 15.6667 18.3334 15.6667 19.5 15.5C21.601 15.1999 22 13.9084 22 12Z" stroke="currentColor" stroke-width="1.5"></path>
+    <circle cx="9.5" cy="8.5" r="1.5" stroke="currentColor" stroke-width="1.5"></circle>
+    <circle cx="16.5" cy="9.5" r="1.5" stroke="currentColor" stroke-width="1.5"></circle>
+    <path d="M7.125 15H7M7.25 15C7.25 15.1381 7.13807 15.25 7 15.25C6.86193 15.25 6.75 15.1381 6.75 15C6.75 14.8619 6.86193 14.75 7 14.75C7.13807 14.75 7.25 14.8619 7.25 15Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Key01" viewbox="0 0 24 24" fill="none">
+    <path d="M15.5 14.5C18.8137 14.5 21.5 11.8137 21.5 8.5C21.5 5.18629 18.8137 2.5 15.5 2.5C12.1863 2.5 9.5 5.18629 9.5 8.5C9.5 9.38041 9.68962 10.2165 10.0303 10.9697L2.5 18.5V21.5H5.5V19.5H7.5V17.5H9.5L13.0303 13.9697C13.7835 14.3104 14.6196 14.5 15.5 14.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M17.5 6.5L16.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-Notification01" viewbox="0 0 24 24" fill="none">
+    <path d="M15.5 18C15.5 19.933 13.933 21.5 12 21.5C10.067 21.5 8.5 19.933 8.5 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <path d="M19.2311 18H4.76887C3.79195 18 3 17.208 3 16.2311C3 15.762 3.18636 15.3121 3.51809 14.9803L4.12132 14.3771C4.68393 13.8145 5 13.0514 5 12.2558V9.5C5 5.63401 8.13401 2.5 12 2.5C15.866 2.5 19 5.634 19 9.5V12.2558C19 13.0514 19.3161 13.8145 19.8787 14.3771L20.4819 14.9803C20.8136 15.3121 21 15.762 21 16.2311C21 17.208 20.208 18 19.2311 18Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+  <symbol id="i-StarFill" viewbox="0 0 24 24" fill="currentColor">
+    <path d="M13.7276 3.44418L15.4874 6.99288C15.7274 7.48687 16.3673 7.9607 16.9073 8.05143L20.0969 8.58575C22.1367 8.92853 22.6167 10.4206 21.1468 11.8925L18.6671 14.3927C18.2471 14.8161 18.0172 15.6327 18.1471 16.2175L18.8571 19.3125C19.417 21.7623 18.1271 22.71 15.9774 21.4296L12.9877 19.6452C12.4478 19.3226 11.5579 19.3226 11.0079 19.6452L8.01827 21.4296C5.8785 22.71 4.57865 21.7522 5.13859 19.3125L5.84851 16.2175C5.97849 15.6327 5.74852 14.8161 5.32856 14.3927L2.84884 11.8925C1.389 10.4206 1.85895 8.92853 3.89872 8.58575L7.08837 8.05143C7.61831 7.9607 8.25824 7.48687 8.49821 6.99288L10.258 3.44418C11.2179 1.51861 12.7777 1.51861 13.7276 3.44418Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </symbol>
+</svg>
+<header class="nav" id="top"><div class="wrap"><div class="merran-header" data-astro-cid-fzpbxy5g=""><a class="merran-brand guide-brand" href="../index.html" aria-label="灶边首页" data-astro-cid-dx7awobn=""><img src="../logo.svg" alt="" width="36" height="36"><span class="word" data-astro-cid-dx7awobn="">灶边</span><span class="guide-label">· 功能导览</span></a><nav aria-label="导览及原作文档" data-astro-cid-fzpbxy5g=""><a href="#recipes" data-astro-cid-fzpbxy5g="">功能</a><a href="https://merran.app/docs/" data-astro-cid-fzpbxy5g="">文档</a><a href="https://merran.app/docs/api/" data-astro-cid-fzpbxy5g="">API</a></nav><div class="search" data-astro-cid-fzpbxy5g=""></div><div class="actions" data-astro-cid-fzpbxy5g=""><a class="github" href="https://github.com/merran-app/merran" data-astro-cid-fzpbxy5g=""><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" data-astro-cid-fzpbxy5g=""><path d="M9 19c-4 1-4-2-6-2m12 5v-4a3 3 0 0 0-.8-2.2c2.7-.3 5.5-1.3 5.5-6A4.7 4.7 0 0 0 18.4 6a4.3 4.3 0 0 0-.1-3.7S17.3 2 15 3.6a12.8 12.8 0 0 0-6 0C6.7 2 5.7 2.3 5.7 2.3A4.3 4.3 0 0 0 5.6 6a4.7 4.7 0 0 0-1.3 3.3c0 4.7 2.8 5.7 5.5 6A3 3 0 0 0 9 17.5V22" data-astro-cid-fzpbxy5g=""></path></svg><span data-astro-cid-fzpbxy5g="">GitHub</span></a><a class="install" href="../index.html" data-astro-cid-fzpbxy5g="">返回我的厨房</a></div></div></div></header><aside class="site-context" aria-label="项目状态">这份导览可用家常菜试排菜单、记采购和跟做。示例在本页独立运行，刷新即可重新体验。</aside><main id="main-content" tabindex="-1"><section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        
+        <p class="eyebrow" style="margin-bottom: 1.25rem">家庭厨房 · 交互示例</p><h1><span class="line">晚饭有安排。</span><span class="line">存粮心里有数。</span><span class="line"><em>采购有清单。</em></span></h1>
+      </div>
+      <div class="hero-side">
+        <p class="lede">从现有食材出发，挑菜、排菜单，再把缺的东西合成采购清单。先到库存看看哪几样该优先处理，也可以从头体验一周的做饭流程。</p>
+        <div class="ctas"><a class="btn btn-primary" href="#pantry">看库存示例</a><a class="btn btn-ghost" href="#recipes">从食谱开始</a></div>
+        
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-bar">
+        <span class="hint"><span class="pulse"></span>交互预览 · 示例数据</span>
+        <span class="theme-label"><span id="pal-name">鼠尾草与奶油白</span>
+          <span class="theme-ctl" role="group" aria-label="选择配色或切换明暗">
+            <button class="swatch" data-pal="sage" aria-pressed="true" title="鼠尾草与奶油白">
+              <span class="sw-sage"></span>
+            </button>
+            <button class="swatch" data-pal="paprika" aria-pressed="false" title="红椒与亚麻色">
+              <span class="sw-paprika"></span>
+            </button>
+            <button class="swatch" data-pal="castiron" aria-pressed="false" title="铸铁灰与藏红花">
+              <span class="sw-castiron"></span>
+            </button>
+            <span class="theme-sep"></span>
+            <button class="mode-btn" data-mode="" aria-label="切换浅色或深色">
+              <i data-i="Moon02"></i>
+            </button>
+          </span>
+        </span>
+      </div>
+
+      <div class="stage-row">
+        <div class="win ui" id="app">
+          <div class="win-bar">
+            <span class="win-dots"><i></i><i></i><i></i></span>
+            <span class="win-url"><i data-i="Shield01"></i>灶边 · 本页示例厨房</span>
+            <span style="width: 2.5rem"></span>
+          </div>
+          <div class="win-body">
+            <aside class="sb">
+              <div class="sb-logo">
+                <span class="logo" aria-label="灶边示例"><img class="kitchen-mark" src="../logo.svg" width="26" height="26" alt=""><span class="guide-sim-brand">灶边</span></span>
+              </div>
+              <nav aria-label="应用">
+                <button class="sb-item" aria-label="今天" data-go="today" aria-current="page">
+                  <i data-i="Home01"></i><span class="lbl">今天</span>
+                </button>
+                <button class="sb-item" aria-label="食谱" data-go="recipes">
+                  <i data-i="CookBook"></i><span class="lbl">食谱</span>
+                </button>
+                <button class="sb-item" aria-label="计划" data-go="plan">
+                  <i data-i="Calendar03"></i><span class="lbl">计划</span>
+                </button>
+                <button class="sb-item" aria-label="清单" data-go="list">
+                  <i data-i="ShoppingBasket01"></i><span class="lbl">清单</span>
+                </button>
+                <button class="sb-item" aria-label="食材库存" data-go="pantry">
+                  <i data-i="Fridge"></i><span class="lbl">食材库存</span>
+                </button>
+              </nav>
+              <div class="sb-foot">
+                <details class="demo-account sidebar-account">
+                  <summary aria-label="账户菜单">
+                    <span class="avatar">灶</span><span class="account-name"><strong>示例厨房</strong><small>我们的厨房</small></span><span class="account-chevron" aria-hidden="true">⌃</span>
+                  </summary>
+                  <div class="account-popup">
+                    <strong>示例厨房</strong><span class="t-xs mf">导览示例账户</span><button class="b b-ghost" data-mode="">
+                      <i data-i="Sun03"></i>切换浅色或深色</button><a href="https://merran.app/docs/get-started/setup/">设置指南 →</a>
+                    <p class="t-xs mf">
+                      此处仅作预览。请在自己的服务器上修改账户或退出登录。
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </aside>
+            <div class="inset">
+              <div class="topbar">
+                <button class="b b-ghost b-ic b-sm tb-side" data-sidebar-toggle="" aria-label="收起或展开侧栏" aria-expanded="true">
+                  <i data-i="SidebarLeft"></i>
+                </button>
+                <span class="tb-logo"><span class="logo" aria-label="灶边示例"><img class="kitchen-mark" src="../logo.svg" width="26" height="26" alt=""><span class="guide-sim-brand">灶边</span></span></span>
+                <div class="end">
+                  <button class="tchip" style="
+                      height: 2rem;
+                      padding: 0 0.625rem;
+                      font-size: 0.75rem;
+                    " type="button" data-jump="cook" aria-label="查看烹饪计时"><i data-i="Timer02"></i><span data-clock="">烹饪</span></button>
+                  <button class="b b-ghost b-sm demo-assistant" aria-label="体验助手示例" data-jump="assistant" title="可选 AI · 对话示例">
+                    <i data-i="Sparkles"></i><span>助手</span>
+                  </button>
+                  <details class="demo-account mobile-account">
+                    <summary aria-label="账户菜单">
+                      <span class="avatar">灶</span>
+                    </summary>
+                    <div class="account-popup">
+                      <strong>示例厨房</strong><span class="t-xs mf">导览示例账户</span><button class="b b-ghost" data-mode="">
+                        <i data-i="Sun03"></i>切换浅色或深色</button><a href="https://merran.app/docs/get-started/setup/">设置指南 →</a>
+                      <p class="t-xs mf">
+                        此处仅作预览。请在自己的服务器上修改账户或退出登录。
+                      </p>
+                    </div>
+                  </details>
+                </div>
+              </div>
+              <div class="main" id="app-main">
+                <!-- TODAY -->
+                <section class="scr" data-screen="today"></section>
+
+                <!-- RECIPES -->
+                <section class="scr" data-screen="recipes" hidden=""></section>
+
+                <!-- PLAN -->
+                <section class="scr" data-screen="plan" hidden=""></section>
+
+                <!-- LIST -->
+                <section class="scr" data-screen="list" hidden=""></section>
+
+                <!-- PANTRY -->
+                <section class="scr" data-screen="pantry" hidden=""></section>
+              </div>
+              <p class="demo-note" role="status" data-demo-note=""></p>
+              <nav class="bnav" aria-label="应用导航">
+                <button data-go="today" aria-current="page">
+                  <span><i data-i="Home01"></i></span>今天
+                </button>
+                <button data-go="recipes">
+                  <span><i data-i="CookBook"></i></span>食谱
+                </button>
+                <button data-go="plan">
+                  <span><i data-i="Calendar03"></i></span>计划
+                </button>
+                <button data-go="list">
+                  <span><i data-i="ShoppingBasket01"></i></span>清单
+                </button>
+                <button data-go="pantry">
+                  <span><i data-i="Fridge"></i></span>食材库存
+                </button>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap why-grid">
+    <div>
+      <h2>把一周的厨房琐事放在一起</h2>
+      <p>
+        同一份示例库存，串起挑菜、排菜单和采购。
+      </p>
+    </div>
+    <ul class="why-list">
+      <li>
+        <span class="lead">常做的菜，收在自己的食谱里。</span><span class="detail">看食材、口味和用时，挑一道适合今天的菜。</span>
+      </li>
+      <li>
+        <span class="lead">家里有什么，随时查看。</span><span class="detail">记录用量、食用期限和留给某顿饭的食材。单位能换算时，做完可按量扣除。</span>
+      </li>
+      <li>
+        <span class="lead">买完，就记到库存。</span><span class="detail">看食谱缺哪几样，勾选买好的食材，再放进库存。</span>
+      </li>
+      <li>
+        <span class="lead">做菜时，照步骤往下走。</span><span class="detail">以清蒸鲈鱼为例，核对食材，再计时留意火候。</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="loop">
+  <div class="wrap loop-grid">
+    <div>
+      <p class="eyebrow" style="margin-bottom: 1rem">一周怎么用</p>
+      <h2>从挑菜到吃饭，一步步试。</h2>
+      <p class="lede">
+        选好菜，按库存补齐采购清单，买回来再入库。做完计划中的一餐，标记已做，就会按记录扣掉食材。
+      </p>
+    </div>
+    <svg class="loop-svg" viewbox="0 0 400 400" role="img" aria-labelledby="loop-t">
+      <title id="loop-t">
+        从挑菜开始，依次试用各个环节
+      </title>
+      <defs>
+        <marker id="arr" viewbox="0 0 10 10" refx="7" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse">
+          <path d="M1 1 L8 5 L1 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary)"></path>
+        </marker>
+      </defs>
+      <circle class="ring" cx="200" cy="200" r="150" fill="none" stroke-width="1.5"></circle>
+      <g fill="none" stroke-width="2.5" stroke-linecap="round" class="arc">
+        <path class="arc" d="M246.4 57.3 A150 150 0 0 1 342.7 153.6" marker-end="url(#arr)"></path>
+        <path class="arc" d="M342.7 246.4 A150 150 0 0 1 246.4 342.7" marker-end="url(#arr)"></path>
+        <path class="arc" d="M153.6 342.7 A150 150 0 0 1 57.3 246.4" marker-end="url(#arr)"></path>
+        <path class="arc" d="M57.3 153.6 A150 150 0 0 1 153.6 57.3" marker-end="url(#arr)"></path>
+      </g>
+      <g stroke-width="1.5" class="spoke">
+        <line class="spoke" x1="200" y1="138" x2="200" y2="96"></line>
+        <line class="spoke" x1="262" y1="200" x2="304" y2="200"></line>
+        <line class="spoke" x1="200" y1="262" x2="200" y2="304"></line>
+        <line class="spoke" x1="138" y1="200" x2="96" y2="200"></line>
+      </g>
+      <a href="#recipes" class="node" tabindex="0">
+        <circle cx="200" cy="50" r="46" stroke-width="1.5"></circle>
+        <text class="n" x="200" y="40" text-anchor="middle">1</text>
+        <text x="200" y="60" text-anchor="middle">食谱</text>
+      </a>
+      <a href="#plan" class="node" tabindex="0">
+        <circle cx="350" cy="200" r="46" stroke-width="1.5"></circle>
+        <text class="n" x="350" y="190" text-anchor="middle">2</text>
+        <text x="350" y="210" text-anchor="middle">计划</text>
+      </a>
+      <a href="#shop" class="node" tabindex="0">
+        <circle cx="200" cy="350" r="46" stroke-width="1.5"></circle>
+        <text class="n" x="200" y="340" text-anchor="middle">3</text>
+        <text x="200" y="360" text-anchor="middle">采购</text>
+      </a>
+      <a href="#cook" class="node" tabindex="0">
+        <circle cx="50" cy="200" r="46" stroke-width="1.5"></circle>
+        <text class="n" x="50" y="190" text-anchor="middle">4</text>
+        <text x="50" y="210" text-anchor="middle">烹饪</text>
+      </a>
+      <a href="#assistant" class="hub" tabindex="0">
+        <circle cx="200" cy="200" r="62"></circle>
+        <text x="200" y="198" text-anchor="middle">助手</text>
+        <text class="sub" x="200" y="217" text-anchor="middle">
+          看选菜示例
+        </text>
+      </a>
+    </svg>
+  </div>
+</section>
+
+<!-- 1 · RECIPES -->
+<section class="chapter" id="recipes">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <p class="ch-kicker eyebrow">
+          <svg viewbox="0 0 24 24" aria-hidden="true">
+            <circle class="hub" cx="12" cy="12" r="3"></circle>
+            <circle class="on" cx="12" cy="3.5" r="2.5"></circle>
+            <circle cx="20.5" cy="12" r="2.5"></circle>
+            <circle cx="12" cy="20.5" r="2.5"></circle>
+            <circle cx="3.5" cy="12" r="2.5"></circle></svg>1 · 食谱
+        </p>
+        <h2>家里常做的菜</h2>
+      </div>
+      <p>每道都有成品图、用量和下锅顺序。先挑一道，再按吃饭人数备料。 <a href="https://merran.app/docs/use/recipes/">Merran 上游文档 →</a>
+      </p>
+    </div>
+    <div class="feat" data-tabs="">
+      <div>
+        <div class="tabs" role="tablist" aria-label="食谱功能">
+          <button class="tab" role="tab" id="t-r1" aria-controls="p-r1" aria-selected="true">
+            <b>看菜谱</b><span>先看成品和主要食材，再决定今晚做哪道。</span>
+          </button>
+          <button class="tab" role="tab" id="t-r2" aria-controls="p-r2" aria-selected="false" tabindex="-1">
+            <b>换一道菜</b><span>缺了牛肉末，可以换成家里能做的菜。</span>
+          </button>
+          <button class="tab" role="tab" id="t-r3" aria-controls="p-r3" aria-selected="false" tabindex="-1">
+            <b>按人数换算</b><span>选人数，食材用量跟着变；鸡蛋按个、油按毫升。</span>
+          </button>
+          <button class="tab" role="tab" id="t-r4" aria-controls="p-r4" aria-selected="false" tabindex="-1">
+            <b>看口味和做法</b><span>要吃辣、要清淡，先看做法和配料。</span>
+          </button>
+          <button class="tab" role="tab" id="t-r5" aria-controls="p-r5" aria-selected="false" tabindex="-1">
+            <b>找做法来源</b><span>每道菜都附有做法参考，方便对照原文。</span>
+          </button>
+        </div>
+        <p class="tab-note"></p>
+      </div>
+      <div class="panelwrap">
+        <div class="panel" role="tabpanel" id="p-r1" aria-labelledby="t-r1"><div class="ui vq guide-sample" data-example="r1"></div></div>
+
+        <div class="panel" role="tabpanel" id="p-r2" aria-labelledby="t-r2" hidden=""><div class="ui vq guide-sample" data-example="r2"></div></div>
+
+        <div class="panel" role="tabpanel" id="p-r3" aria-labelledby="t-r3" hidden=""><div class="ui vq guide-sample" data-example="r3"></div></div>
+
+        <div class="panel" role="tabpanel" id="p-r4" aria-labelledby="t-r4" hidden=""><div class="ui vq guide-sample" data-example="r4"></div></div>
+
+        <div class="panel" role="tabpanel" id="p-r5" aria-labelledby="t-r5" hidden=""><div class="ui vq guide-sample" data-example="r5"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · PLAN -->
+<section class="chapter" id="plan">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <p class="ch-kicker eyebrow">
+          <svg viewbox="0 0 24 24" aria-hidden="true">
+            <circle class="hub" cx="12" cy="12" r="3"></circle>
+            <circle cx="12" cy="3.5" r="2.5"></circle>
+            <circle class="on" cx="20.5" cy="12" r="2.5"></circle>
+            <circle cx="12" cy="20.5" r="2.5"></circle>
+            <circle cx="3.5" cy="12" r="2.5"></circle></svg>2 · 用餐计划
+        </p>
+        <h2>接下来几顿，先排一排</h2>
+      </div>
+      <p>从现有菜谱里补一顿。选过的菜会出现在本页上方的计划里。 <a href="https://merran.app/docs/use/planning/">Merran 上游文档 →</a>
+      </p>
+    </div>
+    <div class="feat" data-tabs="">
+      <div>
+        <div class="tabs" role="tablist" aria-label="用餐计划功能">
+          <button class="tab" role="tab" id="t-p1" aria-controls="p-p1" aria-selected="true">
+            <b>补一顿晚饭</b><span>从家常菜里挑一道，加到本页示例菜单。</span>
+          </button>
+          <button class="tab" role="tab" id="t-p2" aria-controls="p-p2" aria-selected="false" tabindex="-1">
+            <b>按做法找菜</b><span>想吃蒸菜，可以从鱼和鸡里挑。</span>
+          </button>
+          <button class="tab" role="tab" id="t-p3" aria-controls="p-p3" aria-selected="false" tabindex="-1">
+            <b>看已排的餐次</b><span>查看示例菜单中的菜、日期和份量。</span>
+          </button>
+        </div>
+        <p class="tab-note"></p>
+      </div>
+      <div class="panelwrap">
+        <div class="panel" role="tabpanel" id="p-p1" aria-labelledby="t-p1"><div class="ui vq guide-sample" data-example="p1"></div></div>
+        <div class="panel" role="tabpanel" id="p-p2" aria-labelledby="t-p2" hidden=""><div class="ui vq guide-sample" data-example="p2"></div></div>
+        <div class="panel" role="tabpanel" id="p-p3" aria-labelledby="t-p3" hidden=""><div class="ui vq guide-sample" data-example="p3"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · SHOP -->
+<section class="chapter" id="shop">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <p class="ch-kicker eyebrow">
+          <svg viewbox="0 0 24 24" aria-hidden="true">
+            <circle class="hub" cx="12" cy="12" r="3"></circle>
+            <circle cx="12" cy="3.5" r="2.5"></circle>
+            <circle cx="20.5" cy="12" r="2.5"></circle>
+            <circle class="on" cx="12" cy="20.5" r="2.5"></circle>
+            <circle cx="3.5" cy="12" r="2.5"></circle></svg>3 · 采购
+        </p>
+        <h2>缺什么买什么，买回家就入库</h2>
+      </div>
+      <p>试着把牛肉末记为已买，再放进冷藏。清单、库存和食谱的缺口会一起更新。 <a href="https://merran.app/docs/use/shopping-and-pantry/">Merran 上游文档 →</a>
+      </p>
+    </div>
+    <div class="feat" data-tabs="">
+      <div>
+        <div class="tabs" role="tablist" aria-label="采购与库存功能">
+          <button class="tab" role="tab" id="t-s1" aria-controls="p-s1" aria-selected="true">
+            <b>按食谱查缺口</b><span>先看麻婆豆腐要用多少，再核对家里还缺什么。</span>
+          </button>
+          <button class="tab" role="tab" id="t-s2" aria-controls="p-s2" aria-selected="false" tabindex="-1">
+            <b>买回来再入库</b><span>勾选已买的食材，再点入库，查看清单变化。</span>
+          </button>
+          <button class="tab" role="tab" id="t-s3" aria-controls="p-s3" aria-selected="false" tabindex="-1">
+            <b>核对采购结果</b><span>在库存里看新进的食材、数量和存放位置。</span>
+          </button>
+          <button class="tab" role="tab" id="t-s4" aria-controls="p-s4" aria-selected="false" tabindex="-1">
+            <b>做完扣库存</b><span>试做一份番茄炒蛋，对照做菜前后的用量。</span>
+          </button>
+        </div>
+        <p class="tab-note"></p>
+      </div>
+      <div class="panelwrap">
+        <div class="panel" role="tabpanel" id="p-s1" aria-labelledby="t-s1"><div class="ui vq guide-sample" data-example="s1"></div></div>
+        <div class="panel" role="tabpanel" id="p-s2" aria-labelledby="t-s2" hidden=""><div class="ui vq guide-sample" data-example="s2"></div></div>
+        <div class="panel" role="tabpanel" id="p-s3" aria-labelledby="t-s3" hidden=""><div class="ui vq guide-sample" data-example="s3"></div></div>
+        <div class="panel" role="tabpanel" id="p-s4" aria-labelledby="t-s4" hidden=""><div class="ui vq guide-sample" data-example="s4"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · COOK -->
+<section class="chapter" id="cook">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <p class="ch-kicker eyebrow">
+          <svg viewbox="0 0 24 24" aria-hidden="true">
+            <circle class="hub" cx="12" cy="12" r="3"></circle>
+            <circle cx="12" cy="3.5" r="2.5"></circle>
+            <circle cx="20.5" cy="12" r="2.5"></circle>
+            <circle cx="12" cy="20.5" r="2.5"></circle>
+            <circle class="on" cx="3.5" cy="12" r="2.5"></circle></svg>4 · 烹饪
+        </p>
+        <h2>手机立在料理台上，就能照着做</h2>
+      </div>
+      <p>从准备葱姜到端鱼上桌，按步骤往前翻。计时和笔记可以在本页试用。 <a href="https://merran.app/docs/use/cooking/">Merran 上游文档 →</a>
+      </p>
+    </div>
+    <div class="feat" data-tabs="" data-cook-tabs="">
+      <div>
+        <div class="tabs" role="tablist" aria-label="烹饪视图功能">
+          <button class="tab" role="tab" id="t-c1" aria-controls="p-c" aria-selected="false" tabindex="-1" data-mode="ready">
+            <b>备齐食材</b><span>清蒸鲈鱼按两人份备料，备好一样就勾一样。</span>
+          </button>
+          <button class="tab" role="tab" id="t-c2" aria-controls="p-c" aria-selected="true" data-mode="step">
+            <b>一次只看一步</b><span>蒸鱼时点步骤里的时间，提醒自己检查鱼肉。</span>
+          </button>
+          <button class="tab" role="tab" id="t-c3" aria-controls="p-c" aria-selected="false" tabindex="-1" data-mode="hands">
+            <b>免手翻页示例</b><span>演示如何跳到下一步。此处仅模拟指令。</span>
+          </button>
+          <button class="tab" role="tab" id="t-c4" aria-controls="p-c" aria-selected="false" tabindex="-1" data-mode="done">
+            <b>做完记一笔</b><span>打个分，记下这回蒸鱼的火候，下次有个参照。</span>
+          </button>
+        </div>
+        <p class="tab-note"></p>
+      </div>
+      <div class="panelwrap">
+        <div class="panel" role="tabpanel" id="p-c" aria-labelledby="t-c2">
+          <div class="phone" style="width: min(20rem, 100%)">
+            <div class="phone-screen" style="height: 38rem">
+              <span class="notch"></span>
+              <div class="ui" data-cook="chapter"></div>
+            </div>
+          </div>
+          <p class="panel-cap">清蒸鲈鱼 · 两人份。计时提醒检查熟度；评分和笔记只保留到本次页面关闭。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ASSISTANT -->
+<section class="assistant" id="assistant">
+  <div class="wrap as-grid">
+    <div>
+      <p class="ch-kicker eyebrow">
+        <svg viewbox="0 0 24 24" aria-hidden="true">
+          <circle class="on" cx="12" cy="12" r="3.5"></circle>
+          <circle cx="12" cy="3.5" r="2.5"></circle>
+          <circle cx="20.5" cy="12" r="2.5"></circle>
+          <circle cx="12" cy="20.5" r="2.5"></circle>
+          <circle cx="3.5" cy="12" r="2.5"></circle></svg>厨房助手
+      </p>
+      <h2>熟悉你家厨房的助手</h2>
+      <p class="cmp-note">根据本页的家常菜预设回答。</p>
+      <p>
+        <a href="https://merran.app/docs/run/ai-setup/">配置可选 AI →</a>
+        ·
+        <a href="https://merran.app/docs/project/ai-privacy/">查看哪些数据离开服务器 →</a>
+      </p>
+      <p class="lede">点一个问题，看看家常菜里有什么合适的。选“查看食谱”可打开对应菜谱。</p>
+      <div class="prompts" role="group" aria-label="选择一个对话示例">
+        <button class="prompt" data-convo="weekend" aria-pressed="true">想吃清淡的，做什么？</button>
+        <button class="prompt" data-convo="quick" aria-pressed="false">下班晚，哪道菜快？</button>
+        <button class="prompt" data-convo="spicy" aria-pressed="false">想吃点辣的呢？</button>
+        <button class="prompt" data-convo="noodles" aria-pressed="false">家里有一把小葱，怎么用？</button>
+        <button class="prompt" data-convo="chicken" aria-pressed="false">鸡腿肉和香菇能搭在一起吗？</button>
+      </div>
+      <ul class="as-points">
+        <li>对话采用固定样例，建议可跳过。</li>
+        </ul>
+    </div>
+    <div class="ui" style="display: grid; justify-items: center">
+      <div class="chat" aria-live="polite">
+        <div class="chat-h">
+          <b>助手</b><span class="b b-ghost b-ic b-sm"><i data-i="MessageMultiple01"></i></span><span class="b b-ghost b-ic b-sm"><i data-i="Add01"></i></span><span class="b b-ghost b-ic b-sm"><i data-i="Cancel01"></i></span>
+        </div>
+        <div class="chat-msgs" data-msgs=""></div>
+        <div class="chat-c">
+          <span class="ctx" data-ctx="" hidden=""></span>
+          <div class="composer">
+            <span>想问点什么厨房里的事？</span><span class="b b-pri b-ic b-sm"><i data-i="ArrowUp02"></i></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SMALL THINGS -->
+<section class="smalls">
+  <div class="wrap">
+    <p class="eyebrow" style="margin-bottom: 1rem">其他功能</p>
+    <h2>做菜时用得上的细节</h2>
+    <p class="smalls-intro">以下为 Merran 上游自托管版的功能说明，链接通往其文档。</p>
+    <div class="small-groups">
+      <details class="small-group">
+        <summary>
+          <span class="small-number">01</span><span class="small-heading"><strong>你的食谱本</strong><span>管理标签、计量单位和菜品搭配，也能找回以前的做法。</span></span><span class="small-count">6 项功能</span><span class="small-toggle" aria-hidden="true">+</span>
+        </summary>
+        <div class="sgrid">
+          <div class="sitem">
+            <i data-i="Leaf"></i>
+            <h3>按食材判断饮食标签</h3>
+            <p>
+              标签附有判断依据，可自行纠正。请亲自核对食材，标签不能作为过敏安全保证。
+              <a href="https://merran.app/docs/use/recipes/">食谱标签 →</a>
+            </p>
+          </div>
+          <div class="sitem">
+            <i data-i="WeightScale"></i>
+            <h3>烘焙用克数</h3>
+            <p>
+              已识别的食材与用量可在公制和美制间转换。有相应数据时按该食材的实际重量换算。
+              <a href="https://merran.app/docs/use/recipes/">份数与单位 →</a>
+            </p>
+          </div>
+          <div class="sitem">
+            <i data-i="Link01"></i>
+            <h3>搭配建议</h3>
+            <p>
+              给主菜搭酱汁、配菜。常做的主菜可以配不同蔬菜。
+              <a href="https://merran.app/docs/use/recipes/">菜品搭配 →</a>
+            </p>
+          </div>
+          <div class="sitem">
+            <i data-i="CheckList"></i>
+            <h3>批量操作</h3>
+            <p>
+              可对支持的食谱、餐次或清单项目批量处理。部分修改支持撤销。
+              <a href="https://merran.app/docs/use/recipes/">整理食谱 →</a>
+            </p>
+          </div>
+          <div class="sitem">
+            <i data-i="Delete02"></i>
+            <h3>最近删除</h3>
+            <p>
+              删除的食谱可在 30 天内恢复，之后会清理。恢复食谱不一定能恢复已删除的用餐安排。
+              <a href="https://merran.app/docs/use/recipes/">恢复食谱 →</a>
+            </p>
+          </div>
+          <div class="sitem">
+            <i data-i="Refresh"></i>
+            <h3>食谱版本</h3>
+            <p>
+              查看之前保存的版本，也可以恢复旧做法；当前版本仍留在历史中。
+              <a href="https://merran.app/docs/use/recipes/">编辑食谱 →</a>
+            </p>
+          </div>
+        </div>
+      </details>
+      <details class="small-group">
+        <summary>
+          <span class="small-number">02</span><span class="small-heading"><strong>日常厨房</strong><span>营养、成本，以及一起下厨的人。</span></span><span class="small-count">6 项功能</span><span class="small-toggle" aria-hidden="true">+</span>
+        </summary>
+        <div class="sgrid">
+          <div class="sitem">
+            <i data-i="Apple01"></i>
+            <h3>营养数据有出处</h3>
+            <p>
+              可保留导入值，配置密钥后可按 USDA 数据计算，也可由 AI 估算。每日总量取决于菜谱数据是否齐全及实际份数。
+              <a href="https://merran.app/docs/run/ai-setup/">营养数据要求 →</a>
+            </p>
+          </div>
+          <div class="sitem">
+            <i data-i="Tag01"></i>
+            <h3>算算要花多少钱</h3>
+            <p>
+              按已知商品价格估算每道菜的成本。本周预算会影响推荐，但不会限制支出。
+              <a href="https://merran.app/docs/use/shopping-and-pantry/">价格与预算 →</a>
+            </p>
+          </div>
+          <div class="sitem">
+            <i data-i="UserGroup"></i>
+            <h3>多个家庭</h3>
+            <p>
+              自己家和父母家可以共用服务器，各自管理食谱、计划和清单。
+              <a href="https://merran.app/docs/run/household-roles/">家庭成员角色 →</a>
+            </p>
+          </div>
+          <div class="sitem">
+            <i data-i="VolumeHigh"></i>
+            <h3>语音朗读</h3>
+            <p>
+              可使用系统语音、自托管 Kokoro，或配置付费的 OpenAI 语音。可选声音和效果取决于浏览器。
+              <a href="https://merran.app/docs/use/cooking/">语音设置 →</a>
+            </p>
+          </div>
+          <div class="sitem">
+            <i data-i="PaintBoard"></i>
+            <h3>三套配色</h3>
+            <p>可以在鼠尾草与奶油白、红椒与亚麻色、铸铁灰与藏红花之间切换。三套配色都支持明暗切换。</p>
+          </div>
+          <div class="sitem">
+            <i data-i="UserGroup"></i>
+            <h3>一起买菜</h3>
+            <p>
+              同一家庭的设备会同步更新清单和计划，也能看到谁在查看。
+              <a href="https://merran.app/docs/use/shopping-and-pantry/">共享采购 →</a>
+            </p>
+          </div>
+        </div>
+      </details>
+      <details class="small-group">
+        <summary>
+          <span class="small-number">03</span><span class="small-heading"><strong>按需扩展</strong><span>导入、接入外部服务，或在需要时启用 AI。</span></span><span class="small-count">6 项功能</span><span class="small-toggle" aria-hidden="true">+</span>
+        </summary>
+        <div class="sgrid">
+          <div class="sitem">
+            <i data-i="Puzzle"></i>
+            <h3>浏览器扩展</h3>
+            <p>
+              从当前网页导入可读内容。需安装扩展并授权访问网页；沃尔玛购物车填充可单独启用，目前为试验功能。
+              <a href="https://merran.app/docs/use/recipes/">导入方式 →</a>
+            </p>
+          </div>
+          <div class="sitem">
+            <i data-i="Share08"></i>
+            <h3>分享到 Merran</h3>
+            <p>
+              可用支持的安卓分享菜单，或设置 iPhone 快捷指令。AI 和视频导入仍需满足对应条件；小票入库前需要确认。
+              <a href="https://merran.app/docs/use/recipes/">分享与导入 →</a>
+            </p>
+          </div>
+          <div class="sitem">
+            <i data-i="ArrowDataTransferHorizontal"></i>
+            <h3>带走或迁入食谱</h3>
+            <p>
+              导入支持的 Mealie 或 Paprika 文件，也可导出 Merran 家庭归档。建议另外保存完整服务器备份。
+              <a href="https://merran.app/docs/run/updating-and-backups/">备份与恢复 →</a>
+            </p>
+          </div>
+          <div class="sitem">
+            <i data-i="SourceCode"></i>
+            <h3>给其他工具接入的 API</h3>
+            <p>
+              建立限定权限的 API 密钥，按接口文档开发集成。
+              <a href="https://merran.app/docs/api/">API 入门 →</a>
+            </p>
+          </div>
+          <div class="sitem">
+            <i data-i="Sparkles"></i>
+            <h3>检查食谱改进建议</h3>
+            <p>
+              可选的 AI 整理功能会提出修改建议，供你检查并采用。
+              <a href="https://merran.app/docs/use/assistant/">审核与确认 →</a>
+            </p>
+          </div>
+          <div class="sitem">
+            <i data-i="Sparkles"></i>
+            <h3>可选的食谱配图</h3>
+            <p>
+              可为没有图片的食谱生成风格统一的配图。默认关闭，需可用的 OpenAI 或 Google 服务，费用由服务商收取。
+              <a href="https://merran.app/docs/run/ai-setup/">AI 配置要求 →</a>
+            </p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="compare" id="compare">
+  <div class="wrap cmp-grid">
+    <div>
+      <p class="eyebrow" style="margin-bottom: 1rem">在用 Mealie？</p>
+      <h2>对照使用流程，再决定是否迁移</h2>
+      <p class="lede">
+        两者都有食谱、计划和采购功能。Merran 还把定量库存、可选商店购物车和助手建议串在一起；Mealie 也支持 AI 导入与多种集成方式。
+      </p>
+      <div class="move-card ui">
+        <div class="row">
+          <i data-i="ArrowDataTransferHorizontal" class="pri"></i>从 Mealie 迁入食谱
+        </div>
+        <p class="t-sm mf">
+          打开“设置 → 导入与导出 → 从其他应用导入”。家庭管理员可导入受支持文件；直接连接还需服务器管理员权限。
+        </p>
+        <p class="t-sm">
+          照片与元数据取决于原应用的导出内容，请核对导入摘要和几份样本食谱。本操作用于迁移，不持续同步。
+        </p>
+        <a href="https://merran.app/docs/use/recipes/#move-recipes-from-mealie">迁移步骤 →</a>
+      </div>
+    </div>
+    <div>
+      <div class="tscroll">
+        <table class="cmp">
+          <caption>
+            部分功能对照 · 文档核对日期为 2026 年 10 月 17 日
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">功能</th>
+              <th scope="col">Mealie 文档</th>
+              <th scope="col" class="us">Merran 的实现</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">食谱录入</th>
+              <td>
+                网站导入和手动录入；AI 可处理链接、视频、图片和文字
+              </td>
+              <td class="us">
+                网站导入和手动录入；可选 AI 支持文字、照片、PDF 和视频提取
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">用餐计划</th>
+              <td>日历、各餐份数、备注和计划规则</td>
+              <td class="us">
+                各餐份数、主题偏好、补全本周菜单，以及无需 AI 的定时安排
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">采购</th>
+              <td>与食谱关联的清单，支持编辑数量和标签</td>
+              <td class="us">
+                合并用量、扣除库存、采购入库及可选商店连接
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">家庭</th>
+              <td>不同群组互相隔离；同一群组的家庭共享食谱</td>
+              <td class="us">
+                各家庭有独立的食谱、计划、清单和库存，并区分所有者、管理员及成员
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">集成</th>
+              <td>API、通知服务、Webhook 和食谱操作</td>
+              <td class="us">
+                有权限范围的 API 密钥、自动生成的文档、分享导入与浏览器扩展
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">备份</th>
+              <td>内置系统备份管理</td>
+              <td class="us">
+                家庭归档方便迁移，完整服务器由部署者备份和恢复
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cmp-note">
+        资料来源：
+        <a href="https://mealie.io/documentation/getting-started/features/">Mealie 官方功能指南</a>
+        和
+        <a href="https://mealie.io/documentation/getting-started/installation/ai-providers/">AI 设置</a>; <a href="https://merran.app/docs/">Merran 功能指南（对照实现核验）</a>。此表仅列部分功能，不能代表所有特性或每一个发行版本。核心 alpha.1 已通过基础运行测试，其他验证仍在进行。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SELF-HOST -->
+<section class="host" id="self-host">
+  <div class="wrap host-grid">
+    <div>
+      <p class="eyebrow" style="margin-bottom: 1rem">自托管</p>
+      <h2>一个文件，一条 <code>docker compose up</code></h2>
+      <p class="lede">Merran 上游服务支持在 Linux AMD64 和 ARM64 的 Docker 主机上运行。默认容器使用 SQLite，也可单独部署 Postgres。数据存储在你的服务器上，可选外部服务会收到其处理所需的内容。已保存的服务商密钥不会返回浏览器。<a href="https://merran.app/docs/project/ai-privacy/">了解数据流向 →</a>
+      </p>
+      <ul class="stack">
+        <li>
+          <i data-i="ServerStack01"></i>
+          <div>
+            <b>Merran</b><span>网页应用、API 和 SQLite 打包为一个镜像。默认监听 3000 端口。</span>
+          </div>
+        </li>
+        <li>
+          <i data-i="Database01"></i>
+          <div>
+            <b>SQLite 或 Postgres</b><span>备份应用数据和密钥。Postgres 还需要一致的数据库备份，启动时会运行数据库迁移。</span>
+          </div>
+        </li>
+        <li>
+          <i data-i="VolumeHigh"></i>
+          <div>
+            <b>Kokoro<span class="opt">可选</span></b><span>自托管烹饪朗读服务。请启用
+              <code>--profile voice</code> 并在设置中填写 Kokoro 地址。</span>
+          </div>
+        </li>
+        <li>
+          <i data-i="Cloud"></i>
+          <div>
+            <b>Cloudflare Tunnel<span class="opt">可选</span></b><span>可选远程访问，无需做入站端口转发。配置隧道、主机名和令牌后启用
+              <code>--profile tunnel</code>.</span>
+          </div>
+        </li>
+        <li>
+          <i data-i="Notification01"></i>
+          <div>
+            <b>更新</b><span>有新版时，设置中会出现更新提示，附有更新说明和适用于当前部署的命令。</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <div class="term">
+        <div class="term-tabs">
+          <div class="term-tablist" role="tablist" aria-label="安装方式">
+            <button class="term-tab" role="tab" aria-selected="true" aria-controls="term-cli" id="tt-cli">
+              Compose
+            </button>
+            <button class="term-tab" role="tab" aria-selected="false" aria-controls="term-run" id="tt-run" tabindex="-1">
+              Docker run
+            </button>
+            <button class="term-tab" role="tab" aria-selected="false" aria-controls="term-dockge" id="tt-dockge" tabindex="-1">
+              Dockge 或 Portainer
+            </button>
+          </div>
+          <button class="term-copy" data-copy="">
+            <i data-i="Copy01"></i><span>复制</span>
+          </button>
+        </div>
+        <pre id="term-cli" role="tabpanel" aria-labelledby="tt-cli"><span class="c"># On your server</span>
+<span class="p">$ </span>mkdir merran &amp;&amp; cd merran
+<span class="p">$ </span>curl -fsSLO https://raw.githubusercontent.com/merran-app/merran/main/compose.yaml
+<span class="p">$ </span>docker compose up -d
+<span class="c"># Open http://&lt;your-server&gt;:3000. The setup code is in the log:</span>
+<span class="p">$ </span>docker compose logs merran</pre>
+        <pre id="term-run" role="tabpanel" aria-labelledby="tt-run" hidden=""><span class="c"># One container on SQLite, nothing to fill in</span>
+<span class="p">$ </span>mkdir data
+<span class="p">$ </span>docker run -d --name merran --restart unless-stopped -p 3000:3000 \
+    -v ./data:/data ghcr.io/merran-app/merran:next
+<span class="c"># Open http://&lt;your-server&gt;:3000. The setup code is in the log:</span>
+<span class="p">$ </span>docker logs merran</pre>
+        <ol id="term-dockge" role="tabpanel" aria-labelledby="tt-dockge" hidden="">
+          <li>新建一个服务栈，命名为 <code>merran</code>.</li>
+          <li>
+            将 <code>compose.yaml</code> 粘贴到 Compose 编辑器，.env 可留空。
+          </li>
+          <li>部署。系统会拉取镜像，无需自行构建。</li>
+          <li>
+            打开 <code>http://&lt;your-server&gt;:3000</code> 输入日志中的设置代码。
+          </li>
+        </ol>
+      </div>
+      <p class="cmp-note">
+        以下命令对应开发配置。alpha.1 已通过全新安装与恢复测试；如需复现该版，请固定相应镜像和配置。其他验证仍在进行。
+        <a href="https://merran.app/docs/get-started/install/">安装详情 →</a> ·
+        <a href="https://merran.app/docs/project/release-verification/">测试覆盖 →</a>
+        ·
+        <a href="https://merran.app/docs/run/updating-and-backups/">备份与恢复 →</a>
+      </p>
+      <div class="costs">
+        <h3>AI 要花多少钱</h3>
+        <p>
+          费用由选用的服务商或接口决定。Merran 只展示用量估算，额度并非支出上限。手动录入、结构化页面导入、计划、清单和库存都不依赖 AI。
+          <a href="https://merran.app/docs/run/ai-setup/#understand-limits-and-costs">费用和额度说明 →</a>
+        </p>
+        <table>
+          <tbody><tr>
+            <td>给没有照片的食谱配图</td>
+            <td>按图像服务收费</td>
+          </tr>
+          <tr>
+            <td>用助手上网找食谱</td>
+            <td>模型调用和搜索费用</td>
+          </tr>
+          <tr>
+            <td>用 AI 找菜谱</td>
+            <td>取决于搜索和阅读量</td>
+          </tr>
+          <tr>
+            <td>用 OpenAI 语音朗读整份食谱</td>
+            <td>取决于文字长度与服务定价</td>
+          </tr>
+          <tr>
+            <td>用 Kokoro 朗读</td>
+            <td>承担自托管成本，无 OpenAI 朗读费用</td>
+          </tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPEN SOURCE + FAQ -->
+<section class="oss" id="faq">
+  <div class="wrap oss-grid">
+    <div>
+      <p class="eyebrow" style="margin-bottom: 1rem">开源</p>
+      <h2>自由开源，自行部署。</h2>
+      <p class="lede">
+        Merran 按 GNU AGPL v3 发布。你可以将应用部署到自己的服务器上、创建账户。主机及可选的外部服务可能产生费用。
+      </p>
+      <div class="promise">
+        <div>
+          <i data-i="SourceCode"></i><span>使用、修改和分发的具体条款请参阅仓库许可证。</span>
+        </div>
+        <div>
+          <i data-i="Database01"></i><span>使用项目附带的 Compose 时，应用文件和 SQLite 数据存放在
+            <code>./data/app</code>。若启用 Postgres，请另外备份其本地或外部数据库。</span>
+        </div>
+        <div>
+          <i data-i="Github"></i><span>代码公开开发，欢迎反馈、建议或提交修改。</span>
+        </div>
+      </div>
+    </div>
+    <div class="faq">
+      <details open="">
+        <summary>一定要有 AI 密钥吗？</summary>
+        <p>
+          使用 AI 功能需有相应的服务商密钥或兼容接口。食谱、计划、清单和库存无需 AI；媒体处理可能另需配置。
+          <a href="https://merran.app/docs/run/ai-setup/#which-features-need-ai">查看功能要求 →</a>
+        </p>
+      </details>
+      <details>
+        <summary>支持哪些设备？</summary>
+        <p>
+          容器构建面向 Linux AMD64 和 ARM64，请核对所用版本的镜像与配置要求。内存取决于任务量和附加服务，项目未公布实测下限。
+        </p>
+      </details>
+      <details>
+        <summary>有手机版吗？</summary>
+        <p>
+          Merran 是网页应用。在支持的浏览器中，可以通过 HTTPS 安装到主屏幕。安卓分享取决于浏览器支持；iPhone 需配置快捷指令。安装到主屏幕不代表可以离线使用。
+        </p>
+      </details>
+      <details>
+        <summary>一家人能一起用吗？</summary>
+        <p>
+          可以。通过链接邀请家人，每个人各用自己的账号。一台服务器能容纳多个独立的家庭；允许时可用各家的 AI 密钥或共享服务器密钥。记录的用量上限并非实际账单上限。
+          <a href="https://merran.app/docs/run/household-roles/">角色和权限 →</a>
+        </p>
+      </details>
+      <details>
+        <summary>支持把清单发送给哪些商店？</summary>
+        <p>
+          支持的 Kroger 系商店需配置开发者应用并绑定家庭账户。Costco 等其他商店提供搜索链接。向沃尔玛购物车填入商品由扩展提供，需主动启用，目前仍在试验。结账在商店完成。
+        </p>
+      </details>
+      <details>
+        <summary>怎么从 Mealie 迁入？</summary>
+        <p>
+          打开“设置 → 导入与导出 → 从其他应用导入”。家庭管理员可导入备份或食谱文件；同时管理服务器与目标家庭的管理员，还可以用 Mealie 地址和 API 令牌直接连接。重复导入会跳过已有食谱，不会同步编辑。
+          <a href="https://merran.app/docs/use/recipes/#move-recipes-from-mealie">阅读迁移指南 →</a>
+        </p>
+      </details>
+      <details>
+        <summary>出门在外也能用吗？</summary>
+        <p>
+          配置隧道、VPN 或 HTTPS 反向代理，再设置公开网址和可信代理。家庭数据需要授权，但安装、登录和少数公开接口可在登录前访问。
+          <a href="https://merran.app/docs/run/configuration/">对外开放服务器前，请阅读</a>
+          配置指南。
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="final-card">
+      <h2>今晚，做顿 <em>好吃的。</em></h2>
+      <p>
+        如需在自己的服务器上运行完整的 Merran，可查阅上游的安装步骤和配置要求。
+      </p>
+      <div class="ctas">
+        <a class="btn btn-light" href="https://merran.app/docs/get-started/install/">阅读 Merran 安装指南</a><a class="btn btn-outline" href="https://github.com/merran-app/merran">Merran 上游源码</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main><footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="#top" aria-label="回到导览页首"><img class="kitchen-mark" src="../logo.svg" width="30" height="30" alt=""><span class="guide-sim-brand">灶边</span></a>
+      <p class="legal">导览基于 Merran 中文化改编。上游软件 © 2026 Kyle Johnson，按 GNU AGPL v3 发布。</p>
+    </div>
+    <div>
+      <h4>开始使用</h4>
+      <ul>
+        <li><a href="https://merran.app/docs/get-started/install/">安装</a></li>
+        <li><a href="https://merran.app/docs/get-started/setup/">初次运行</a></li>
+        <li><a href="https://merran.app/docs/run/configuration/">配置</a></li>
+        <li>
+          <a href="https://merran.app/docs/run/updating-and-backups/">更新与备份</a>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <h4>使用指南</h4>
+      <ul>
+        <li>
+          <a href="https://merran.app/docs/get-started/first-week/">第一周怎么用</a>
+        </li>
+        <li><a href="https://merran.app/docs/api/">API 入门</a></li>
+        <li><a href="https://merran.app/docs/project/contribute/">参与开发</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>项目</h4>
+      <ul>
+        <li><a href="https://merran.app/docs/project/roadmap/">路线图</a></li>
+        <li><a href="https://merran.app/telemetry/">遥测统计</a></li>
+        <li><a href="https://github.com/merran-app/merran">Merran 上游源码</a></li>
+        <li>
+          <a href="https://github.com/merran-app/merran/blob/main/LICENSE">许可证</a>
+        </li>
+        <li>
+          <a href="https://github.com/merran-app/merran/releases">版本发布</a>
+        </li>
+        <li>
+          <a href="https://github.com/merran-app/merran/issues">反馈问题</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script defer src="../chinese-recipes.js"></script><script defer src="../model.js"></script><script defer src="./samples.js"></script><script defer src="./guide.js"></script><script defer src="../../02-zh/pantry-link.js"></script></body></html>

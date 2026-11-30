@@ -1,0 +1,21 @@
+# 灶边的 AI 成品示意图
+
+这三张图是按本项目的菜谱生成的成品示意。每张均已缩至 1200 × 900 并转为 WebP。
+
+## 香菇蒸鸡
+
+文件 mushroom-chicken.webp。工具为 OpenAI ImageGen。
+
+Create one realistic food photograph for a Chinese home kitchen recipe card. Horizontal landscape composition, 4:3, softly lit from a window at 45° slightly above. Dish fills the middle of the image on a quiet pale gray tabletop with a warm natural cast, appetizing but convincingly home cooked, restrained styling and ordinary porcelain. All key ingredients readable even at thumbnail size. No text, logo, collage, watermark or hands. A shallow ivory porcelain rimmed plate piled with home-style Cantonese steamed chicken with shiitake mushrooms (香菇蒸鸡). Bite-size pieces of steamed chicken thigh, some with pale golden soft skin, a few irregular dark brown sliced or halved shiitake caps, thin ginger and a small scattering of green scallion. Glossy pale amber natural steaming juices, not a brown stew or soup, no seared browned exterior. No rice, carrots, corn or broccoli in the composition.
+
+## 蒜蓉菠菜
+
+文件 garlic-spinach.webp。工具为 OpenAI ImageGen。
+
+Create one realistic food photograph for a Chinese home kitchen recipe card. Horizontal landscape composition, 4:3, softly lit from a window at 45° slightly above. Dish fills the middle of the image on a quiet pale gray tabletop with a warm natural cast, appetizing but convincingly home cooked, restrained styling and ordinary porcelain. All key ingredients readable even at thumbnail size. No text, logo, collage, watermark or hands. Chinese home-style stir-fried ordinary mature spinach with minced garlic (蒜蓉菠菜) in a shallow ivory ceramic dish. Modest mound of tender wilted glossy deep green spinach leaves with fine long stems, pieces roughly finger-length, visible irregular pale minced garlic, very little liquid. No red chili, cheese, sesame, pepper, tomatoes, or meat. Leaves should look cooked not like salad, not hollow-stem water spinach.
+
+## 猪肉炖粉条
+
+文件 pork-vermicelli.webp。工具为 OpenAI ImageGen。
+
+Generate a realistic Chinese home cooking editorial food photograph. Final single image, horizontal landscape exactly 4:3. A close but full view of Northeastern Chinese 猪肉炖粉条 (dongbei pork belly slowly braised with thick sweet potato glass noodles). In a plain shallow ivory stoneware bowl on a modest warm kitchen tabletop, ample dark amber translucent long supple thick sweet potato vermicelli (not opaque wheat noodles), intersect a few chunky, recognizable layered pieces of skin-on pork belly, broth caramel-brown with natural highlights, sparse scallion. Clear distinction fat and lean layers. Dish looks simmered and moist, not a noodle soup, sauce just laps the bottom. Daylight, slight overhead three-quarter angle, centered bowl with margin. No eggs, no cabbage, no pak choi, no chili oil, no ramen toppings, no text, no human, no watermark, no props except a light tabletop. Should look like a family braise in northeast China.
