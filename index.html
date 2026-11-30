@@ -272,13 +272,21 @@
     .portfolio-articles { margin-bottom: 24px; }
     .portfolio-articles h3 { font-size: 15px; font-weight: 700; color: #255c34; margin: 0 0 12px; }
     .portfolio-articles h4 { margin-top: 4px; }
-    .portfolio-articles .card-meta { color: #555b56; }
-    .article-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; font-size: 14px; }
-    .article-links a { display: inline-block; padding: 4px 0; }
-    .article-read { color: #255c34; font-weight: 700; }
-    .article-source { color: #515851; }
-    .portfolio-articles a:hover { text-decoration: underline; }
-    .portfolio-articles a:focus-visible { outline: 2px solid #255c34; outline-offset: 3px; }
+    .portfolio-articles .card-meta { justify-content: space-between; align-items: baseline; color: #555b56; }
+    .portfolio-articles .card-body { padding-bottom: 0; }
+    .article-permalink { color: #4c5951; text-decoration: underline; text-underline-offset: 3px; }
+    .inline-article summary, .article-collapse { display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+      color: #255c34; line-height: 1.5; font-family: inherit; font-size: 14px; font-weight: 600; }
+    .inline-article summary { list-style: none; margin: 8px 24px 12px; padding: 6px 0; }
+    .inline-article summary::-webkit-details-marker { display: none; }
+    .inline-article .hide-text, .inline-article[open] .show-text { display: none; }
+    .inline-article[open] .hide-text { display: inline; }
+    .inline-article[open] .article-arrow { transform: rotate(180deg); }
+    .inline-body { border-top: 1px solid var(--border); }
+    .inline-reader { display: block; width: 100%; height: 65vh; border: 0; }
+    .article-collapse { background: none; border: 0; margin: 4px 24px 12px; padding: 8px 0; }
+    .portfolio-articles :is(a,summary,button):focus-visible { outline: 2px solid #255c34; outline-offset: 3px; }
+    .portfolio-articles :is(a,summary,button):hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -653,18 +661,30 @@
     <p class="section-subtitle">AI 行业分析 · 技术深度解析 · 商业洞察</p>
 
     <div class="portfolio-articles"><h3>揽岳 · 产品评测与开发者案例</h3><div class="card-grid">
-      <article class="card"><div class="card-body">
-        <div class="card-meta">产品评测</div>
-        <h4 class="card-title"><a href="articles/web-fetch.html">Moli 以 89.8% 通过率拿下 Web Fetch 第一</a></h4>
-        <p class="card-desc">对比五款工具在真实网站和公开基准上的表现，分别考察网页能否成功获取、提取后的正文是否完整。</p>
-        <div class="article-links"><a class="article-read" href="articles/web-fetch.html" aria-label="阅读全文：Moli 以 89.8% 通过率拿下 Web Fetch 第一">阅读全文</a><a class="article-source" href="https://yours.lexmount.cn/artifact-site/s/sBygxmqjB5wc" target="_blank" rel="noopener noreferrer">Yours 原文</a></div>
-      </div></article>
-      <article class="card"><div class="card-body">
-        <div class="card-meta">开发者案例</div>
-        <h4 class="card-title"><a href="articles/bilibili-comments.html">用 Lexmount 云浏览器采集 B 站评论，构建可搜索的问题库</a></h4>
-        <p class="card-desc">从一条 DLL 报错和两条补充回复入手，记录开发者如何把 133 个教程视频下的评论整理成可检索的问题库，附原讨论回查实录。</p>
-        <div class="article-links"><a class="article-read" href="articles/bilibili-comments.html" aria-label="阅读全文：用 Lexmount 云浏览器采集 B 站评论，构建可搜索的问题库">阅读全文</a><a class="article-source" href="https://app.notion.com/p/lexmount/Lexmount-B-421e7e998fb281f398cfc23295885b46" target="_blank" rel="noopener noreferrer">Notion 原页（需登录）</a></div>
-      </div></article>
+      <article class="card">
+        <div class="card-body">
+          <div class="card-meta"><span>产品评测</span><a class="article-permalink" href="articles/web-fetch.html" aria-label="单篇链接：Moli 以 89.8% 通过率拿下 Web Fetch 第一">单篇链接</a></div>
+          <h4 class="card-title">Moli 以 89.8% 通过率拿下 Web Fetch 第一</h4>
+          <p class="card-desc">对比五款工具在真实网站和公开基准上的表现，分别考察网页能否成功获取、提取后的正文是否完整。</p>
+        </div>
+        <details class="inline-article" data-article="web-fetch">
+          <summary><span class="show-text">展开全文</span><span class="hide-text">收起全文</span><span class="article-arrow" aria-hidden="true">▾</span></summary>
+          <div class="inline-body"><noscript><a href="articles/web-fetch.html">阅读完整文章</a></noscript></div>
+          <button class="article-collapse" type="button">收起全文 ▴</button>
+        </details>
+      </article>
+      <article class="card">
+        <div class="card-body">
+          <div class="card-meta"><span>开发者案例</span><a class="article-permalink" href="articles/bilibili-comments.html" aria-label="单篇链接：用 Lexmount 云浏览器采集 B 站评论，构建可搜索的问题库">单篇链接</a></div>
+          <h4 class="card-title">用 Lexmount 云浏览器采集 B 站评论，构建可搜索的问题库</h4>
+          <p class="card-desc">从一条 DLL 报错和两条补充回复入手，记录开发者如何把 133 个教程视频下的评论整理成可检索的问题库，附原讨论回查实录。</p>
+        </div>
+        <details class="inline-article" data-article="bilibili-comments">
+          <summary><span class="show-text">展开全文</span><span class="hide-text">收起全文</span><span class="article-arrow" aria-hidden="true">▾</span></summary>
+          <div class="inline-body"><noscript><a href="articles/bilibili-comments.html">阅读完整文章</a></noscript></div>
+          <button class="article-collapse" type="button">收起全文 ▴</button>
+        </details>
+      </article>
     </div></div>
 
     <div style="margin-bottom:16px;padding:12px 16px;background:linear-gradient(135deg,#f1f8e9 0%,#e8f5e9 100%);border-radius:10px;border-left:3px solid #43a047;font-size:13px;color:#2e7d32;">
@@ -996,6 +1016,76 @@
 </footer>
 
 <script>
+  document.querySelectorAll('details.inline-article').forEach(details => {
+    const card = details.closest('.card');
+    const summary = details.querySelector('summary');
+    const permalink = card.querySelector('.article-permalink');
+    const container = details.querySelector('.inline-body');
+    let frame;
+    let observer;
+    let articleDocument;
+
+    function fitArticle() {
+      if (!details.open || !articleDocument?.body) return;
+      const height = Math.ceil(articleDocument.body.getBoundingClientRect().height);
+      if (height && frame.style.height !== height + 'px') frame.style.height = height + 'px';
+    }
+
+    function prepareArticle() {
+      observer?.disconnect();
+      articleDocument = frame.contentDocument;
+      if (!articleDocument?.body || articleDocument.URL === 'about:blank') return;
+      const style = articleDocument.createElement('style');
+      style.textContent = `
+        body { display: flow-root; margin: 0; }
+        nav[aria-label="文章导航"], header:has(nav[aria-label="文章导航"]), footer:has(nav[aria-label="文章导航"]),
+        .portfolio-article-links a:first-child { display: none; }
+        .lsw { position: static; width: max-content; margin: 10px 18px 6px auto; }
+        nav.toc { position: static; }
+        nav.toc .wrap { padding-right: 18px; }
+        header.hero { padding-top: 20px; }
+      `;
+      articleDocument.head.append(style);
+      for (const image of articleDocument.images) image.loading = 'eager';
+      for (const link of articleDocument.querySelectorAll('a[href]')) {
+        if (link.getAttribute('href').startsWith('#')) continue;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+      observer = new ResizeObserver(fitArticle);
+      observer.observe(articleDocument.body);
+      fitArticle();
+    }
+
+    details.addEventListener('toggle', () => {
+      if (!details.open) {
+        articleDocument?.querySelectorAll('video, audio').forEach(media => media.pause());
+        return;
+      }
+      if (frame) { fitArticle(); return; }
+      frame = document.createElement('iframe');
+      frame.className = 'inline-reader';
+      frame.title = card.querySelector('.card-title').textContent.trim();
+      frame.allowFullscreen = true;
+      frame.addEventListener('load', prepareArticle);
+      const packedPage = window.portfolioInlinePage?.(details.dataset.article);
+      if (packedPage) {
+        frame.srcdoc = packedPage;
+      } else {
+        const url = new URL(permalink.href);
+        if (details.dataset.article === 'web-fetch') url.searchParams.set('lang', 'zh');
+        frame.src = url.href;
+      }
+      container.append(frame);
+    });
+
+    details.querySelector('.article-collapse').addEventListener('click', () => {
+      details.open = false;
+      summary.focus({preventScroll: true});
+      summary.scrollIntoView({block: 'center'});
+    });
+  });
+
   function toggleExpand(id) {
     const el = document.getElementById(id);
     const arrow = document.getElementById('arrow' + id.replace('article',''));

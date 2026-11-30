@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>用 Lexmount 云浏览器采集 B 站评论，构建可搜索的问题库</title><style>*{box-sizing:border-box}html{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#24282c;background:#fff}body{margin:0}header,main,footer{width:min(750px,100%);margin:auto;padding-inline:22px}header{margin-top:24px}nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;border-bottom:1px solid #d9dde1;padding:6px 0 18px;font-size:14px}a{color:#285777;text-underline-offset:3px}a:focus-visible{outline:2px solid currentColor;outline-offset:4px}h1{font-size:clamp(30px,4.7vw,46px);line-height:1.27;letter-spacing:-.035em;margin:44px 0 30px}h2{margin:46px 0 14px;font-size:clamp(22px,3vw,29px);letter-spacing:-.02em;line-height:1.4}p{margin:16px 0;font-size:17px;line-height:1.95;overflow-wrap:anywhere}figure{margin:30px 0}img,video{display:block;width:100%;height:auto;max-width:100%;border-radius:6px}figure>a{display:block}figcaption{color:#555f69;font-size:14px;line-height:1.65;margin-top:9px;text-align:center;overflow-wrap:anywhere}footer{margin:48px auto 32px}footer nav{border-block:1px solid #d9dde1;padding:16px 0}@media(max-width:500px){header,main,footer{padding-inline:17px}h1{margin-top:30px}p{font-size:16px}figure{margin-block:22px}}</style></head><body>
-<header><nav aria-label="文章导航"><a href="../index.html#writing">← 返回作品集文章</a><a href="https://app.notion.com/p/lexmount/Lexmount-B-421e7e998fb281f398cfc23295885b46" target="_blank" rel="noopener noreferrer">Notion 原始链接（需登录） ↗</a></nav><h1>用 Lexmount 云浏览器采集 B 站评论，构建可搜索的问题库</h1></header>
+<header><nav aria-label="文章导航"><a href="../index.html#writing">← 返回作品集文章</a></nav><h1>用 Lexmount 云浏览器采集 B 站评论，构建可搜索的问题库</h1></header>
 <main><article>
 <p>在 UP 主“技术爬爬虾”的 WeChatMsg 教程下，一位观众反馈启动软件时提示缺少 DLL 文件，后来又在回复中补充：无法运行的是 Win7 电脑，Win10 电脑则正常。只保存最初的提问，就不会留下这条系统差异。采集这类讨论，需要把提问和对应回复一起读出：滚动页面加载更多评论，回复处于折叠状态时，再点击展开。</p>
 <p>开发者 jiagit 把这些教程讨论整理成了一个可以搜索的问题库。输入报错关键词，可以查找已收录的提问和回复。</p>
@@ -37,4 +37,4 @@
 <p>对于需要操作页面、等待内容加载后再读取数据的任务，可以沿用本文的分工：本地 Agent 或脚本通过 Lexmount 调用云浏览器取得内容，再在本地整理和搜索。具体的选择器和加载方式，仍要按目标站点重写。</p>
 <p>要尝试用代码调用云浏览器，可以进入 <a href="https://browser.lexmount.cn/playground" target="_blank" rel="noopener noreferrer">Lexmount 云浏览器试验场</a>，登录后运行“打开 Bilibili”示例，先看代码怎样在云端打开 B 站首页。</p>
 </article></main>
-<footer><nav aria-label="文章导航"><a href="../index.html#writing">← 返回作品集文章</a><a href="https://app.notion.com/p/lexmount/Lexmount-B-421e7e998fb281f398cfc23295885b46" target="_blank" rel="noopener noreferrer">Notion 原始链接（需登录） ↗</a></nav></footer></body></html>
+<footer><nav aria-label="文章导航"><a href="../index.html#writing">← 返回作品集文章</a></nav></footer></body></html>
