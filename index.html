@@ -287,6 +287,29 @@
     .article-collapse { background: none; border: 0; margin: 4px 24px 12px; padding: 8px 0; }
     .portfolio-articles :is(a,summary,button):focus-visible { outline: 2px solid #255c34; outline-offset: 3px; }
     .portfolio-articles :is(a,summary,button):hover { text-decoration: underline; }
+    .film-icon { background: #2d4f54; color: white; }
+    .film-list { display: grid; gap: 12px; }
+    .film-card { border: 1px solid var(--border); border-radius: var(--radius); background: white; overflow: hidden; }
+    .film-card summary { display: grid; grid-template-columns: clamp(96px,21%,160px) minmax(0,1fr) 20px; gap: 16px; align-items: center; padding: 16px; cursor: pointer; list-style: none; }
+    .film-card summary::-webkit-details-marker { display: none; }
+    .film-card summary:focus-visible { outline: 2px solid #2d4f54; outline-offset: -3px; }
+    .film-card summary:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+    .film-card summary img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; border: 1px solid var(--border); border-radius: 5px; background: #f5f5f3; }
+    .film-copy { display: grid; gap: 4px; }
+    .film-meta { font-size: 12px; color: #526065; }
+    .film-copy strong { font-size: 16px; line-height: 1.5; }
+    .film-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.65; }
+    .film-toggle { width: 18px; height: 18px; display: grid; place-content: center; color: #2d4f54; }
+    .film-toggle::after { content: '▶'; font-size: 12px; }
+    .film-card[open] .film-toggle::after { content: '▴'; }
+    .film-player { padding: 0 16px 16px; }
+    .film-player video { display: block; width: 100%; aspect-ratio: 16/9; background: #111; border-radius: 7px; }
+    @media (max-width: 540px) {
+      .film-card summary { grid-template-columns: 80px minmax(0,1fr) 12px; gap: 10px; padding: 12px; }
+      .film-copy strong { font-size: 15px; }
+      .film-copy .film-desc { font-size: 13px; }
+      .film-player { padding: 0 8px 8px; }
+    }
   </style>
 </head>
 <body>
@@ -307,6 +330,7 @@
       <span class="badge">Prompt 工程</span>
     </div>
     <div class="hero-links">
+      <a class="hero-link" href="#videos">视频作品</a>
       <a class="hero-link" href="#">191-4512-6826</a>
       <a class="hero-link" href="mailto:821401030@qq.com">821401030@qq.com</a>
       <a class="hero-link" href="#">GitHub</a>
@@ -651,6 +675,25 @@
       这两个作品均由 AI Agent（Gemini / Claude）协作完成，体现了<strong>「人机协同创作」</strong>的工作方式——我负责创意方向、产品架构与需求定义，AI 负责代码生成与细节实现，最终由我进行整合调试与体验优化。
     </blockquote>
   </section>
+
+<section class="section" id="videos">
+  <h2 class="section-title"><span class="icon film-icon" aria-hidden="true">▶</span>视频作品</h2>
+  <p class="section-subtitle">揽岳 · 产品教程与业务演示，三条均为无声字幕视频。</p>
+  <div class="film-list">
+    <details class="film-card" id="video-moli">
+      <summary><img src="videos/media/01.jpg" width="160" height="90" loading="lazy" alt=""><span class="film-copy"><span class="film-meta">产品入门 · 1分55秒</span><strong>Moli 中文入门：从安装到网页读取与预览</strong><span class="film-desc">把安装验证、读取网页和查看预览剪成一条连续教程，配上中文字幕，让新用户可以跟着完成第一次操作。</span></span><span class="film-toggle" aria-hidden="true"></span></summary>
+      <div class="film-player"><video controls playsinline preload="none" poster="videos/media/01.jpg" aria-label="Moli 中文入门教程" src="videos/media/01.mp4"></video></div>
+    </details>
+    <details class="film-card" id="video-python">
+      <summary><img src="videos/media/02.jpg" width="160" height="90" loading="lazy" alt=""><span class="film-copy"><span class="film-meta">挑战赛教程 · 2分钟</span><strong>用云浏览器比较三门 Python 入门课</strong><span class="film-desc">为参赛者设计选课任务，录制搜索课程、打开详情、比较结果的完整过程，作为活动群的上手教材。</span></span><span class="film-toggle" aria-hidden="true"></span></summary>
+      <div class="film-player"><video controls playsinline preload="none" poster="videos/media/02.jpg" aria-label="挑战赛 Python 选课教程" src="videos/media/02.mp4"></video></div>
+    </details>
+    <details class="film-card" id="video-evolution">
+      <summary><img src="videos/media/03.jpg" width="160" height="90" loading="lazy" alt=""><span class="film-copy"><span class="film-meta">业务演示 · 3分48秒</span><strong>Lexmount Evolution：合同业务演示</strong><span class="film-desc">将团队录屏编排为五段，用动态字幕和转场串起需求、配置与人工审核，呈现一项合同业务如何配置和验证。</span></span><span class="film-toggle" aria-hidden="true"></span></summary>
+      <div class="film-player"><video controls playsinline preload="none" poster="videos/media/03.jpg" aria-label="Lexmount Evolution 合同业务演示" src="videos/media/03.mp4"></video></div>
+    </details>
+  </div>
+</section>
 
   <!-- 文字深度作品 -->
   <section class="section" id="writing">
@@ -1097,6 +1140,30 @@
       summary.scrollIntoView({block: 'center'});
     });
   });
+  const portfolioFilms = document.querySelectorAll('#videos details.film-card');
+  portfolioFilms.forEach(film => {
+    const video = film.querySelector('video');
+    film.querySelector('summary').addEventListener('click', () => {
+      if (!film.open) {
+        window.preparePortfolioVideo?.(video);
+        video.play().catch(() => {});
+      }
+    });
+  });
+  portfolioFilms.forEach(film => film.addEventListener('toggle', () => {
+    if (!film.open) {
+      film.querySelector('video').pause();
+      return;
+    }
+    window.preparePortfolioVideo?.(film.querySelector('video'));
+    portfolioFilms.forEach(other => { if (other !== film && other.open) other.open = false; });
+  }));
+  function showLinkedFilm() {
+    const film = document.getElementById(location.hash.slice(1));
+    if (film?.matches('#videos .film-card')) film.open = true;
+  }
+  window.addEventListener('hashchange', showLinkedFilm);
+  showLinkedFilm();
 
   function toggleExpand(id) {
     const el = document.getElementById(id);
