@@ -929,6 +929,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 
 </style>
+<style>
+#travel-photo-wall { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr); align-items:center; scroll-margin-top:76px; }
+#travel-photo-wall .travel-wall-cover img { display:block; width:100%; height:auto; }
+#travel-photo-wall .card-cta + span, #travel-photo-wall .card-cta ~ a { color:var(--archive-muted); font-size:13px; }
+@media(max-width:760px) { #travel-photo-wall { grid-template-columns:1fr; } }
+</style>
 </head>
 <body>
 
@@ -1331,6 +1337,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     </div>
     <blockquote class="quote-block">两个作品均由我与 AI Agent（Gemini／Claude）协作完成。我负责创意方向、产品架构与需求定义，由 AI 生成代码并实现细节，最后由我整合调试、优化体验。</blockquote>
+
+    <article class="card" id="travel-photo-wall" style="margin-top: 20px">
+      <div class="travel-wall-cover"><img src="tutorial/travel-photo-wall/cover.jpg" alt="大理旅行照片排成的六框示例墙" loading="lazy" decoding="async"></div>
+      <div class="card-body">
+        <div class="card-header"><div>
+          <h3 class="card-title">归途 · 旅行照片墙</h3>
+          <div class="card-meta"><span>中文改编与功能设计</span><span>旅行摄影 · 本地相册</span></div>
+        </div></div>
+        <p class="card-desc">把旅途中横拍的风景、竖拍的人像排在同一面墙上。可以按家里墙面的尺寸调整相框和取景，导出效果图和挂点图。每趟旅行单独存一本，下次换照片还能沿用原来的挂点。</p>
+        <a class="card-cta" href="tutorial/travel-photo-wall/" target="_blank" rel="noopener noreferrer">打开旅行照片墙</a>
+        <span aria-hidden="true"> · </span><a href="tutorial/travel-photo-wall/photo-credits.html" target="_blank" rel="noopener noreferrer">示例照片署名</a>
+      </div>
+    </article>
   </section>
 
 <section class="section portfolio-archive-section" id="videos">
