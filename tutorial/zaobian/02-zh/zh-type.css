@@ -1,0 +1,7 @@
+/* Preserve Merran's interface scale and palette, with matching Chinese typefaces. */
+:root {
+  --sans: "Figtree Variable", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --serif: "Fraunces Variable", "Songti SC", "STSong", "Noto Serif CJK SC", SimSun, serif;
+}
+:lang(zh-CN) { line-break: strict; }
+.soon-card span { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
