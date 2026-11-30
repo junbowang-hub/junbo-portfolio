@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" font-family="Segoe UI, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a2a35"/>
+      <stop offset="100%" stop-color="#1e1e28"/>
+    </linearGradient>
+    <linearGradient id="nodeLoad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a3a2a"/><stop offset="100%" stop-color="#3a2a1a"/>
+    </linearGradient>
+    <linearGradient id="nodeClip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a3a4a"/><stop offset="100%" stop-color="#1a2a3a"/>
+    </linearGradient>
+    <linearGradient id="nodeModel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a2a4a"/><stop offset="100%" stop-color="#3a1a3a"/>
+    </linearGradient>
+    <linearGradient id="nodeCtrl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a4a3a"/><stop offset="100%" stop-color="#1a3a2a"/>
+    </linearGradient>
+    <linearGradient id="nodeVae" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a4a2a"/><stop offset="100%" stop-color="#3a3a1a"/>
+    </linearGradient>
+    <linearGradient id="nodeSave" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a2a3a"/><stop offset="100%" stop-color="#1a1a2a"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="2"/></filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="620" fill="url(#bg)" rx="8"/>
+
+  <!-- Top bar -->
+  <rect x="0" y="0" width="1000" height="36" fill="#15151c" rx="8"/>
+  <rect x="0" y="28" width="1000" height="8" fill="#15151c"/>
+  <circle cx="18" cy="18" r="5" fill="#ff5f57"/><circle cx="36" cy="18" r="5" fill="#febc2e"/><circle cx="54" cy="18" r="5" fill="#28c840"/>
+  <text x="500" y="23" text-anchor="middle" fill="#aaa" font-size="12">ComfyUI — 电商视频自动化工作流.json</text>
+  <text x="970" y="23" text-anchor="end" fill="#666" font-size="11">Queue Prompt ▶</text>
+
+  <!-- Left panel: workflow library -->
+  <rect x="0" y="36" width="160" height="584" fill="#1a1a22"/>
+  <text x="14" y="56" fill="#888" font-size="10" letter-spacing="1">WORKFLOWS</text>
+  <rect x="8" y="68" width="144" height="24" rx="3" fill="#2a2a35"/>
+  <text x="16" y="84" fill="#e8c07a" font-size="11">📁 电商视频_主流程</text>
+  <text x="16" y="108" fill="#777" font-size="11">📁 风格迁移_商品图</text>
+  <text x="16" y="128" fill="#777" font-size="11">📁 自动剪辑_批量分发</text>
+  <text x="16" y="148" fill="#777" font-size="11">📁 人像风格化</text>
+  <text x="16" y="168" fill="#777" font-size="11">📁 公众号封面图</text>
+  <text x="16" y="188" fill="#777" font-size="11">📁 电商海报生成</text>
+  <text x="16" y="218" fill="#888" font-size="10" letter-spacing="1">MODELS</text>
+  <text x="16" y="238" fill="#777" font-size="11"> SD 1.5 (电商)</text>
+  <text x="16" y="258" fill="#777" font-size="11"> SDXL Base</text>
+  <text x="16" y="278" fill="#777" font-size="11"> ControlNet OpenPose</text>
+  <text x="16" y="298" fill="#777" font-size="11"> LoRA_商品风格v3</text>
+  <text x="16" y="328" fill="#888" font-size="10" letter-spacing="1">OUTPUTS</text>
+  <text x="16" y="348" fill="#777" font-size="11"> 200+ videos</text>
+  <text x="16" y="368" fill="#777" font-size="11"> 50+ prompts</text>
+
+  <!-- Canvas grid -->
+  <g opacity="0.15" stroke="#3a3a45" stroke-width="0.5">
+    <line x1="160" y1="36" x2="160" y2="620"/><line x1="260" y1="36" x2="260" y2="620"/>
+    <line x1="360" y1="36" x2="360" y2="620"/><line x1="460" y1="36" x2="460" y2="620"/>
+    <line x1="560" y1="36" x2="560" y2="620"/><line x1="660" y1="36" x2="660" y2="620"/>
+    <line x1="760" y1="36" x2="760" y2="620"/><line x1="860" y1="36" x2="860" y2="620"/>
+  </g>
+
+  <!-- ===== NODE 1: Load Image ===== -->
+  <g transform="translate(180,80)">
+    <rect width="150" height="80" rx="6" fill="url(#nodeLoad)" stroke="#6a5a3a" stroke-width="1"/>
+    <rect width="150" height="22" rx="6" fill="#5a4a2a"/>
+    <rect y="16" width="150" height="6" fill="#5a4a2a"/>
+    <text x="10" y="15" fill="#e8c07a" font-size="11" font-weight="600">Load Image</text>
+    <text x="10" y="40" fill="#aaa" font-size="10">image</text>
+    <text x="10" y="56" fill="#888" font-size="9">product_001.jpg</text>
+    <rect x="140" y="34" width="8" height="8" rx="2" fill="#7a6a4a"/>
+    <rect x="140" y="54" width="8" height="8" rx="2" fill="#7a6a4a"/>
+    <image x="10" y="62" width="40" height="14" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14'%3E%3Crect width='40' height='14' fill='%2388'/%3E%3C/svg%3E" opacity="0.4"/>
+  </g>
+
+  <!-- ===== NODE 2: CLIP Text Encode (Prompt) ===== -->
+  <g transform="translate(380,80)">
+    <rect width="170" height="120" rx="6" fill="url(#nodeClip)" stroke="#3a5a7a" stroke-width="1"/>
+    <rect width="170" height="22" rx="6" fill="#2a4a6a"/>
+    <rect y="16" width="170" height="6" fill="#2a4a6a"/>
+    <text x="10" y="15" fill="#7ac0e8" font-size="11" font-weight="600">CLIP Text Encode (Prompt)</text>
+    <rect x="8" y="30" width="154" height="56" rx="3" fill="#0a1a2a" stroke="#2a3a4a"/>
+    <text x="14" y="44" fill="#9ad" font-size="9">商品图, 电商风格, 高清,</text>
+    <text x="14" y="56" fill="#9ad" font-size="9">柔和灯光, 浅色背景,</text>
+    <text x="14" y="68" fill="#9ad" font-size="9">细节丰富, 8k,  professional</text>
+    <text x="14" y="80" fill="#9ad" font-size="9">product photography</text>
+    <text x="10" y="104" fill="#888" font-size="10">CLIP_TEXT</text>
+    <rect x="160" y="98" width="8" height="8" rx="2" fill="#5a7a9a"/>
+    <rect x="-8" y="50" width="8" height="8" rx="2" fill="#5a7a9a"/>
+  </g>
+
+  <!-- ===== NODE 3: Load Checkpoint (SD Model) ===== -->
+  <g transform="translate(180,210)">
+    <rect width="150" height="90" rx="6" fill="url(#nodeModel)" stroke="#6a3a6a" stroke-width="1"/>
+    <rect width="150" height="22" rx="6" fill="#5a2a5a"/>
+    <rect y="16" width="150" height="6" fill="#5a2a5a"/>
+    <text x="10" y="15" fill="#d77ad7" font-size="11" font-weight="600">Load Checkpoint</text>
+    <text x="10" y="40" fill="#aaa" font-size="10">ckpt_name</text>
+    <text x="10" y="56" fill="#a8a" font-size="9">SD1.5_ecom_v3.safetensors</text>
+    <text x="10" y="72" fill="#888" font-size="9">+ LoRA_商品风格</text>
+    <rect x="140" y="34" width="8" height="8" rx="2" fill="#8a5a8a"/>
+    <rect x="140" y="54" width="8" height="8" rx="2" fill="#8a5a8a"/>
+    <rect x="140" y="74" width="8" height="8" rx="2" fill="#8a5a8a"/>
+  </g>
+
+  <!-- ===== NODE 4: KSampler ===== -->
+  <g transform="translate(400,250)">
+    <rect width="180" height="150" rx="6" fill="url(#nodeModel)" stroke="#7a4a7a" stroke-width="1.5"/>
+    <rect width="180" height="22" rx="6" fill="#6a3a6a"/>
+    <rect y="16" width="180" height="6" fill="#6a3a6a"/>
+    <text x="10" y="15" fill="#e87ae8" font-size="11" font-weight="600">KSampler</text>
+    <text x="10" y="38" fill="#bbb" font-size="9">seed: 1568320451</text>
+    <text x="10" y="54" fill="#bbb" font-size="9">steps: 25</text>
+    <text x="10" y="70" fill="#bbb" font-size="9">cfg: 7.5</text>
+    <text x="10" y="86" fill="#bbb" font-size="9">sampler: dpmpp_2m</text>
+    <text x="10" y="102" fill="#bbb" font-size="9">scheduler: karras</text>
+    <text x="10" y="118" fill="#bbb" font-size="9">denoise: 0.85</text>
+    <rect x="170" y="34" width="8" height="8" rx="2" fill="#a86aa8"/>
+    <rect x="-8" y="34" width="8" height="8" rx="2" fill="#a86aa8"/>
+    <rect x="-8" y="54" width="8" height="8" rx="2" fill="#a86aa8"/>
+    <rect x="-8" y="74" width="8" height="8" rx="2" fill="#a86aa8"/>
+    <rect x="-8" y="94" width="8" height="8" rx="2" fill="#a86aa8"/>
+  </g>
+
+  <!-- ===== NODE 5: ControlNet (Apply) ===== -->
+  <g transform="translate(180,340)">
+    <rect width="170" height="100" rx="6" fill="url(#nodeCtrl)" stroke="#3a7a5a" stroke-width="1"/>
+    <rect width="170" height="22" rx="6" fill="#2a5a4a"/>
+    <rect y="16" width="170" height="6" fill="#2a5a4a"/>
+    <text x="10" y="15" fill="#7ae8b0" font-size="11" font-weight="600">Apply ControlNet</text>
+    <text x="10" y="40" fill="#aaa" font-size="10">control_net</text>
+    <text x="10" y="56" fill="#8a8" font-size="9">OpenPose (姿态控制)</text>
+    <text x="10" y="72" fill="#888" font-size="9">strength: 0.75</text>
+    <text x="10" y="88" fill="#888" font-size="9">range: 0.0 - 0.8</text>
+    <rect x="160" y="34" width="8" height="8" rx="2" fill="#5aa87a"/>
+    <rect x="-8" y="50" width="8" height="8" rx="2" fill="#5aa87a"/>
+    <rect x="-8" y="70" width="8" height="8" rx="2" fill="#5aa87a"/>
+  </g>
+
+  <!-- ===== NODE 6: VAE Decode ===== -->
+  <g transform="translate(620,260)">
+    <rect width="140" height="70" rx="6" fill="url(#nodeVae)" stroke="#7a7a3a" stroke-width="1"/>
+    <rect width="140" height="22" rx="6" fill="#6a6a2a"/>
+    <rect y="16" width="140" height="6" fill="#6a6a2a"/>
+    <text x="10" y="15" fill="#e8e87a" font-size="11" font-weight="600">VAE Decode</text>
+    <text x="10" y="40" fill="#aaa" font-size="10">samples → IMAGE</text>
+    <text x="10" y="56" fill="#888" font-size="9">latent → pixel</text>
+    <rect x="-8" y="34" width="8" height="8" rx="2" fill="#a8a85a"/>
+    <rect x="130" y="50" width="8" height="8" rx="2" fill="#a8a85a"/>
+  </g>
+
+  <!-- ===== NODE 7: AnimateDiff ===== -->
+  <g transform="translate(620,360)">
+    <rect width="160" height="90" rx="6" fill="url(#nodeVae)" stroke="#8a8a4a" stroke-width="1"/>
+    <rect width="160" height="22" rx="6" fill="#7a7a3a"/>
+    <rect y="16" width="160" height="6" fill="#7a7a3a"/>
+    <text x="10" y="15" fill="#f0f07a" font-size="11" font-weight="600">AnimateDiff Sampler</text>
+    <text x="10" y="38" fill="#aaa" font-size="9">motion_model: mm_sd_v15</text>
+    <text x="10" y="54" fill="#aaa" font-size="9">frames: 32</text>
+    <text x="10" y="70" fill="#888" font-size="9">fps: 8 → 视频时长 4s</text>
+    <text x="10" y="84" fill="#888" font-size="9">context_length: 16</text>
+    <rect x="-8" y="50" width="8" height="8" rx="2" fill="#b8b85a"/>
+    <rect x="150" y="50" width="8" height="8" rx="2" fill="#b8b85a"/>
+  </g>
+
+  <!-- ===== NODE 8: Save Video (FFmpeg) ===== -->
+  <g transform="translate(810,300)">
+    <rect width="160" height="100" rx="6" fill="url(#nodeSave)" stroke="#4a4a6a" stroke-width="1"/>
+    <rect width="160" height="22" rx="6" fill="#3a3a5a"/>
+    <rect y="16" width="160" height="6" fill="#3a3a5a"/>
+    <text x="10" y="15" fill="#9a9adc" font-size="11" font-weight="600">Save Video (FFmpeg)</text>
+    <text x="10" y="40" fill="#aaa" font-size="9">format: mp4 (h264)</text>
+    <text x="10" y="56" fill="#aaa" font-size="9">crf: 20 / preset: fast</text>
+    <text x="10" y="72" fill="#888" font-size="9">output: batch_001/</text>
+    <text x="10" y="88" fill="#6a6" font-size="9">▶ 输出至多平台</text>
+    <rect x="-8" y="50" width="8" height="8" rx="2" fill="#6a6a9a"/>
+  </g>
+
+  <!-- ===== NODE 9: Batch Distribute ===== -->
+  <g transform="translate(810,430)">
+    <rect width="160" height="80" rx="6" fill="url(#nodeSave)" stroke="#5a5a7a" stroke-width="1"/>
+    <rect width="160" height="22" rx="6" fill="#4a4a6a"/>
+    <rect y="16" width="160" height="6" fill="#4a4a6a"/>
+    <text x="10" y="15" fill="#aa9adc" font-size="11" font-weight="600">Batch Distribute</text>
+    <text x="10" y="40" fill="#aaa" font-size="9">▶ 抖音 / 小红书 / 视频号</text>
+    <text x="10" y="56" fill="#aaa" font-size="9">▶ 自动标题 (Prompt生成)</text>
+    <text x="10" y="72" fill="#888" font-size="9">▶ 定时发布队列</text>
+    <rect x="-8" y="50" width="8" height="8" rx="2" fill="#7a7aaa"/>
+  </g>
+
+  <!-- ===== CONNECTIONS (Bezier curves) ===== -->
+  <g fill="none" stroke-width="2" opacity="0.85">
+    <!-- Load Image → CLIP Text (image input not standard, skip) -->
+    <!-- Load Image → ControlNet -->
+    <path d="M 330,140 C 360,140 150,390 180,390" stroke="#7a6a4a"/>
+    <!-- Load Image → KSampler (latent image) -->
+    <path d="M 330,130 C 360,230 370,290 400,290" stroke="#7a6a4a"/>
+    <!-- Load Checkpoint → KSampler -->
+    <path d="M 330,250 C 360,280 370,284 400,284" stroke="#8a5a8a"/>
+    <!-- Load Checkpoint → CLIP Text (positive) -->
+    <path d="M 330,235 C 360,180 370,140 380,134" stroke="#8a5a8a"/>
+    <!-- Load Checkpoint → VAE Decode -->
+    <path d="M 330,275 C 460,275 500,290 620,290" stroke="#8a5a8a" opacity="0.5"/>
+    <!-- CLIP Text → KSampler (positive) -->
+    <path d="M 550,130 C 580,200 380,280 400,284" stroke="#5a7a9a"/>
+    <!-- ControlNet → KSampler -->
+    <path d="M 350,390 C 380,340 380,310 400,304" stroke="#5aa87a"/>
+    <!-- KSampler → VAE Decode -->
+    <path d="M 580,300 C 600,295 610,290 620,290" stroke="#a86aa8"/>
+    <!-- VAE Decode → AnimateDiff -->
+    <path d="M 690,330 C 690,345 690,350 700,360" stroke="#a8a85a"/>
+    <!-- AnimateDiff → Save Video -->
+    <path d="M 780,400 C 800,380 805,360 810,350" stroke="#b8b85a"/>
+    <!-- Save Video → Batch Distribute -->
+    <path d="M 890,400 C 890,410 890,420 890,430" stroke="#6a6a9a"/>
+  </g>
+
+  <!-- Animated flow dots (decorative) -->
+  <g fill="#ffcc66" opacity="0.9">
+    <circle cx="365" cy="285" r="2.5"><animate attributeName="cx" values="330;400" dur="2s" repeatCount="indefinite"/><animate attributeName="cy" values="250;285" dur="2s" repeatCount="indefinite"/></circle>
+    <circle cx="565" cy="200" r="2.5"><animate attributeName="cx" values="550;580" dur="1.8s" repeatCount="indefinite"/><animate attributeName="cy" values="130;285" dur="1.8s" repeatCount="indefinite"/></circle>
+    <circle cx="600" cy="295" r="2.5"><animate attributeName="cx" values="580;620" dur="1.2s" repeatCount="indefinite"/></circle>
+    <circle cx="795" cy="375" r="2.5"><animate attributeName="cx" values="780;810" dur="1.5s" repeatCount="indefinite"/><animate attributeName="cy" values="400;350" dur="1.5s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- Bottom status bar -->
+  <rect x="0" y="596" width="1000" height="24" fill="#15151c"/>
+  <text x="14" y="612" fill="#6a6" font-size="10">● Ready</text>
+  <text x="180" y="612" fill="#888" font-size="10">Nodes: 9</text>
+  <text x="260" y="612" fill="#888" font-size="10">|</text>
+  <text x="280" y="612" fill="#888" font-size="10">Avg render: 15min/video</text>
+  <text x="440" y="612" fill="#888" font-size="10">|</text>
+  <text x="460" y="612" fill="#888" font-size="10">Output: 200+ videos</text>
+  <text x="970" y="612" text-anchor="end" fill="#666" font-size="10">GPU: RTX 4090 · 24GB · CUDA 12.1</text>
+
+  <!-- Label -->
+  <text x="500" y="580" text-anchor="middle" fill="#555" font-size="10" font-style="italic">界面示意图 · 基于实际工作流节点拓扑还原</text>
+</svg>

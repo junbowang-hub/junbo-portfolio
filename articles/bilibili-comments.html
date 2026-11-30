@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用 Lexmount 云浏览器采集 B 站评论，构建可搜索的问题库</title><style>*{box-sizing:border-box}html{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#24282c;background:#fff}body{margin:0}header,main,footer{width:min(750px,100%);margin:auto;padding-inline:22px}header{margin-top:24px}nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;border-bottom:1px solid #d9dde1;padding:6px 0 18px;font-size:14px}a{color:#285777;text-underline-offset:3px}a:focus-visible{outline:2px solid currentColor;outline-offset:4px}h1{font-size:clamp(30px,4.7vw,46px);line-height:1.27;letter-spacing:-.035em;margin:44px 0 30px}h2{margin:46px 0 14px;font-size:clamp(22px,3vw,29px);letter-spacing:-.02em;line-height:1.4}p{margin:16px 0;font-size:17px;line-height:1.95;overflow-wrap:anywhere}figure{margin:30px 0}img,video{display:block;width:100%;height:auto;max-width:100%;border-radius:6px}figure>a{display:block}figcaption{color:#555f69;font-size:14px;line-height:1.65;margin-top:9px;text-align:center;overflow-wrap:anywhere}footer{margin:48px auto 32px}footer nav{border-block:1px solid #d9dde1;padding:16px 0}@media(max-width:500px){header,main,footer{padding-inline:17px}h1{margin-top:30px}p{font-size:16px}figure{margin-block:22px}}</style></head><body>
+<header><nav aria-label="文章导航"><a href="../index.html#writing">← 返回作品集文章</a><a href="https://app.notion.com/p/lexmount/Lexmount-B-421e7e998fb281f398cfc23295885b46" target="_blank" rel="noopener noreferrer">Notion 原始链接（需登录） ↗</a></nav><h1>用 Lexmount 云浏览器采集 B 站评论，构建可搜索的问题库</h1></header>
+<main><article>
+<p>在 UP 主“技术爬爬虾”的 WeChatMsg 教程下，一位观众反馈启动软件时提示缺少 DLL 文件，后来又在回复中补充：无法运行的是 Win7 电脑，Win10 电脑则正常。只保存最初的提问，就不会留下这条系统差异。采集这类讨论，需要把提问和对应回复一起读出：滚动页面加载更多评论，回复处于折叠状态时，再点击展开。</p>
+<p>开发者 jiagit 把这些教程讨论整理成了一个可以搜索的问题库。输入报错关键词，可以查找已收录的提问和回复。</p>
+<p>据他公开的作品说明，参赛时，本地 Kimi Work Agent 通过 Lexmount 的命令行接口（CLI）发送指令，由云浏览器操作页面、执行 JavaScript 提取评论。数据回到本地，再由本地处理脚本和 Agent 筛选、整理，保留主评论与回复的对应关系，以及原评论的出处。</p>
+<figure><a href="media/search-results.png" aria-label="查看原图" target="_blank" rel="noopener"><img src="media/search-results.png" alt="问题库的文件名检索结果（重绘）" loading="lazy"></a><figcaption>问题库的文件名检索结果（重绘）</figcaption></figure>
+<figure><video controls playsinline preload="metadata" poster="media/discussion-poster.png" aria-label="回查 DLL 原讨论实录"><source src="media/discussion-demo.mp4" type="video/mp4"></video><figcaption>编辑用 CLI 回查 DLL 原讨论的实录；等待段已加速，展开保持原速。来源 BV1zu4y1T7JD（提问 2023-12-30，回复 2024-01-11）。 <a href="media/discussion-demo.mp4">打开视频文件</a></figcaption></figure>
+<h2>用云浏览器加载并读取评论</h2>
+<p>作品完成后，jiagit 把评论采集过程封装成 Python 脚本 bili_comments.py，代码放在<a href="https://github.com/3041693476xyj-glitch/lexmount-real-task-challenge1" target="_blank" rel="noopener noreferrer">公开仓库</a>里。脚本用 Lexmount CLI 的 action eval 调用云浏览器：--session-id 指定会话，--expression 传入要执行的 JavaScript。滚动和读取都在同一个页面上完成，不会新开页面——每滚一次，等评论加载出来，再读一遍。结果回传本地，脚本检查 ok 字段，再从 data 里取出内容解析。</p>
+<figure><a href="media/collection-flow.png" aria-label="查看原图" target="_blank" rel="noopener"><img src="media/collection-flow.png" alt="采集调用流程示意" loading="lazy"></a><figcaption>采集调用流程示意</figcaption></figure>
+<p>开始提取前，脚本先查找评论组件 bili-comments，检查能否取得它的 shadowRoot，也就是查询组件内部节点的入口。检查未通过时，云浏览器继续向下滚动，等待后重查。这一步设有 75 秒的重查期限；循环结束仍未通过，就报错并停止当前视频的采集。检查通过后，脚本进入采集循环。</p>
+<p>采集循环默认最多执行 60 轮（max_scrolls），每轮滚动后等待 2 秒（pause）再提取。每轮提取后，脚本统计返回的主评论条目数；只有数量超过此前最高值，才更新保留结果。连续至少四轮未超过这一最高值，且当前页面总高度与上一轮相同，就提前结束；否则执行到轮数上限。这套规则没有检查回复是否仍在增加，因此不能据此认定评论和回复已全部采集。</p>
+<h2>在 Shadow DOM 中定位评论节点</h2>
+<p>评论加载到页面后，脚本还要进入组件内部查找正文。组件的内部节点组织在一棵独立的节点树里，页面文档中的选择器不会穿透进去——这套机制叫 Shadow DOM。要读这些节点，得先取到组件的 shadowRoot；这条路径只在 open 模式下成立，closed 模式下该属性返回 null。本次核查的 DLL 讨论中，评论组件为 open 模式。</p>
+<p>脚本先定位评论区组件 bili-comments，取其中已加载的讨论组件 bili-comment-thread-renderer，再逐条调用 qd() 查找正文节点 #contents。qd() 先在当前范围内查询，未命中就依次进入内部组件可访问的节点树，命中即返回。范围查完仍未找到，返回 null——调用方仍保留这条记录，将正文记为 null。</p>
+<p>本次核查的 DLL 讨论里，主评论和两条回复各有一个 #contents，分处三个 Shadow DOM。遍历时先进入主评论组件，命中正文立即返回；函数不校验节点归属，这次命中的是主评论，取决于当时的组件结构与遍历顺序。回复由另一处查询处理，那段代码没有进入回复容器的内层结构，两条已显示的回复未出现在返回结果中。</p>
+<figure><a href="media/comment-query.png" aria-label="查看原图" target="_blank" rel="noopener"><img src="media/comment-query.png" alt="作者公开脚本第 309—339 行（非连续）：317 定位正文，336 读取文字。提交 09c9ae7；2026-11-27 页面核查" loading="lazy"></a><figcaption>作者公开脚本第 309—339 行（非连续）：317 定位正文，336 读取文字。提交 <a href="https://github.com/3041693476xyj-glitch/lexmount-real-task-challenge1/blob/09c9ae7e1c0cb120e849a93d4241ff94a475fcaa/bili_comments.py" target="_blank" rel="noopener noreferrer">09c9ae7</a>；2026-11-27 页面核查</figcaption></figure>
+<figure><a href="media/nested-nodes.png" aria-label="查看原图" target="_blank" rel="noopener"><img src="media/nested-nodes.png" alt="同一脚本第 287—295 行：292 递归进入 shadowRoot" loading="lazy"></a><figcaption>同一脚本第 287—295 行：292 递归进入 shadowRoot</figcaption></figure>
+<p>脚本用 textContent.trim() 读取正文并去除首尾空白，再用 slice(0, 500) 截取字符串；长评论可能只保留前一部分。作者、时间和点赞数另存为字段，评论编号 rpid 从原评论链接的 #reply 后解析。回复从页面中已展开的回复组件读取；读取未展开的回复前，仍需先在页面上展开。</p>
+<h2>把主评论和回复整理成可搜索的记录</h2>
+<p>评论回到本地后，先按讨论关系存下来。jiagit 在作品仓库里公开了比赛期间采集的 JSON 节选，下面那条容器部署教程的记录就取自其中。记录用 bv 标明来源视频，主评论收在 items 里，每条主评论的 replies 数组保存它下面的回复。主评论和回复各自带 rpid；嵌套结构留下讨论关系，bv 加 rpid 就能拼回原评论</p>
+<figure><a href="media/discussion-record.png" aria-label="查看原图" target="_blank" rel="noopener"><img src="media/discussion-record.png" alt="作者仓库《抓取原始样例.json》节选（比赛期间）；省略时间与计数字段，外层 bv 与 items 未显示。" loading="lazy"></a><figcaption>作者仓库《抓取原始样例.json》节选（比赛期间）；省略时间与计数字段，外层 bv 与 items 未显示。</figcaption></figure>
+<p>前文的公开采集脚本用 rcount 记录页面标示的回复数，用 replies 保存本次实际读到的回复。页面显示的回复总数不能直接作为本次采集数量。</p>
+<p>据 jiagit 的作品说明，数据回到本地后，本地脚本和 Agent 先筛选、再整理。短评、只表达情绪的评论、邀请码引流，都在过滤范围内。成品按内容打标签——解答、勘误、资源、教程推荐。同一条记录可以带多个标签。记录分三类：人工精选、程序把提问和回复组合成的条目、单独收录的回复。第三类会带上所属主评论的文字，方便回看讨论背景。</p>
+<p>例如，前面那条容器部署教程的主评论谈的是免费账户的流量额度，回复中有人提出了 403“凭证错误”的求助。这条记录里，成品用 q 保存主评论，a 保存这条求助回复，author 记录回复作者。主评论和这条回复虽属同一条讨论，但并不构成问答。</p>
+<p>记录存下来之后，搜索在本地做：程序先去掉关键词两端的空白，再用 includes() 在这三个字段里找，另外可以按视频合集、记录来源和问题主题筛选。输入“凭证错误”，能找到这条求助，也能看到它所属的主评论。匹配区分英文字母大小写，也不会自动扩展同义词。</p>
+<figure><a href="media/retrieved-question.png" aria-label="查看原图" target="_blank" rel="noopener"><img src="media/retrieved-question.png" alt="以「凭证错误」搜索的结果（重绘）；回复编号 262003810273，与 JSON 样例一致。这条求助没有解法。" loading="lazy"></a><figcaption>以「凭证错误」搜索的结果（重绘）；回复编号 262003810273，与 JSON 样例一致。这条求助没有解法。</figcaption></figure>
+<h2>从单个视频扩展到批量任务</h2>
+<p>批量采集时，浏览器会话可能需要重建。据 jiagit 的《投稿说明》，他通过 Lexmount 的持久浏览器上下文（Context），在新会话中复用仍然有效的 B 站登录状态，减少重复扫码。后续公开脚本在同一会话内依次处理多个视频。创建或重建会话时，若已有 Context 编号，就通过 --context-id 关联它，并指定 read_write 读写模式。</p>
+<figure><a href="media/browser-session.png" aria-label="查看原图" target="_blank" rel="noopener"><img src="media/browser-session.png" alt="创建会话时的 Context 配置（作者公开脚本）。" loading="lazy"></a><figcaption>创建会话时的 Context 配置（作者公开脚本）。</figcaption></figure>
+<p>采集结果存在本地。每完成一个视频，就把结果单独写成一个 JSON。批次结束后，再生成 summary.json，记下本轮存了哪些文件、哪些视频失败，方便检查后补跑。重跑会产生同名文件，覆盖旧结果。</p>
+<p>这些文件还能继续用：调整分类、排序或页面展示，不用回到网页重采。jiagit 把整理后的条目连同搜索逻辑一起放进了 HTML 文件。作者报告，参赛阶段从 133 个视频采集了 22,300 条主评论与回复。公开成品共 878 条，包括编辑精选、自动配对和单独收录的回复。</p>
+<h2>从用代码打开网页开始</h2>
+<p>对于需要操作页面、等待内容加载后再读取数据的任务，可以沿用本文的分工：本地 Agent 或脚本通过 Lexmount 调用云浏览器取得内容，再在本地整理和搜索。具体的选择器和加载方式，仍要按目标站点重写。</p>
+<p>要尝试用代码调用云浏览器，可以进入 <a href="https://browser.lexmount.cn/playground" target="_blank" rel="noopener noreferrer">Lexmount 云浏览器试验场</a>，登录后运行“打开 Bilibili”示例，先看代码怎样在云端打开 B 站首页。</p>
+</article></main>
+<footer><nav aria-label="文章导航"><a href="../index.html#writing">← 返回作品集文章</a><a href="https://app.notion.com/p/lexmount/Lexmount-B-421e7e998fb281f398cfc23295885b46" target="_blank" rel="noopener noreferrer">Notion 原始链接（需登录） ↗</a></nav></footer></body></html>

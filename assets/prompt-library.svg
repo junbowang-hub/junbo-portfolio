@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" font-family="Segoe UI, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="notionBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbfbfa"/><stop offset="100%" stop-color="#f5f5f3"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1000" height="620" fill="url(#notionBg)" rx="8"/>
+
+  <!-- Title bar (browser-ish) -->
+  <rect x="0" y="0" width="1000" height="32" fill="#e8e8e4" rx="8"/>
+  <rect x="0" y="24" width="1000" height="8" fill="#e8e8e4"/>
+  <circle cx="18" cy="16" r="5" fill="#ff5f57"/><circle cx="36" cy="16" r="5" fill="#febc2e"/><circle cx="54" cy="16" r="5" fill="#28c840"/>
+  <rect x="180" y="6" width="640" height="20" rx="10" fill="#fbfbfa" stroke="#d0d0cc"/>
+  <text x="500" y="20" text-anchor="middle" fill="#888" font-size="10">notion.so/wangjunbo-ai-prompt-library · 🔒 Share to web</text>
+
+  <!-- Top nav bar -->
+  <rect x="0" y="32" width="1000" height="40" fill="#ffffff"/>
+  <text x="20" y="56" fill="#333" font-size="14" font-weight="600">🤖 王君博 · AIGC Prompt 模板库</text>
+  <text x="220" y="56" fill="#999" font-size="11">50+ templates · 文案 / 视觉 / 视频 / 工作流</text>
+  <rect x="820" y="42" width="160" height="22" rx="11" fill="#f0efeb"/>
+  <text x="900" y="57" text-anchor="middle" fill="#666" font-size="10">🔍 Search templates...</text>
+  <line x1="0" y1="72" x2="1000" y2="72" stroke="#e8e6e0"/>
+
+  <!-- Left sidebar -->
+  <rect x="0" y="72" width="220" height="548" fill="#fbfbfa"/>
+  <line x1="220" y1="72" x2="220" y2="620" stroke="#e8e6e0"/>
+
+  <text x="20" y="94" fill="#999" font-size="9" letter-spacing="1.5">PRIVATE</text>
+  <g font-size="12">
+    <rect x="8" y="102" width="204" height="28" rx="4" fill="#ece9e0"/>
+    <text x="20" y="120" fill="#37352f">📖 全部模板</text>
+    <text x="200" y="120" text-anchor="end" fill="#999" font-size="10">50</text>
+
+    <text x="20" y="148" fill="#999" font-size="9" letter-spacing="1.5">CATEGORIES</text>
+    <text x="20" y="170" fill="#37352f">📝 文案类 Prompt</text>
+    <text x="200" y="170" text-anchor="end" fill="#999" font-size="10">15</text>
+    <text x="20" y="192" fill="#37352f">🎨 视觉类 Prompt</text>
+    <text x="200" y="192" text-anchor="end" fill="#999" font-size="10">12</text>
+    <text x="20" y="214" fill="#37352f">🎬 视频类 Prompt</text>
+    <text x="200" y="214" text-anchor="end" fill="#999" font-size="10">13</text>
+    <text x="20" y="236" fill="#37352f">⚙️ 工作流类 Prompt</text>
+    <text x="200" y="236" text-anchor="end" fill="#999" font-size="10">10</text>
+
+    <text x="20" y="270" fill="#999" font-size="9" letter-spacing="1.5">TOOLS</text>
+    <text x="20" y="292" fill="#666" font-size="11">💬 ChatGPT</text>
+    <text x="200" y="292" text-anchor="end" fill="#999" font-size="10">18</text>
+    <text x="20" y="314" fill="#666" font-size="11">🎨 MidJourney</text>
+    <text x="200" y="314" text-anchor="end" fill="#999" font-size="10">10</text>
+    <text x="20" y="336" fill="#666" font-size="11">🎬 ComfyUI</text>
+    <text x="200" y="336" text-anchor="end" fill="#999" font-size="10">12</text>
+    <text x="20" y="358" fill="#666" font-size="11">🤖 WorkBuddy</text>
+    <text x="200" y="358" text-anchor="end" fill="#999" font-size="10">8</text>
+    <text x="20" y="380" fill="#666" font-size="11">🔧 OpenClaw</text>
+    <text x="200" y="380" text-anchor="end" fill="#999" font-size="10">2</text>
+
+    <text x="20" y="414" fill="#999" font-size="9" letter-spacing="1.5">FREQUENCY</text>
+    <text x="20" y="436" fill="#37352f">🔥 高频使用 (200+)</text>
+    <text x="200" y="436" text-anchor="end" fill="#999" font-size="10">8</text>
+    <text x="20" y="458" fill="#37352f">⚡ 中频使用 (50-200)</text>
+    <text x="200" y="458" text-anchor="end" fill="#999" font-size="10">24</text>
+    <text x="20" y="480" fill="#37352f">🌱 低频使用 (&lt;50)</text>
+    <text x="200" y="480" text-anchor="end" fill="#999" font-size="10">18</text>
+  </g>
+
+  <!-- Main content: template grid -->
+  <rect x="240" y="88" width="744" height="40" rx="6" fill="#ffffff" stroke="#e8e6e0"/>
+  <text x="252" y="112" fill="#37352f" font-size="13" font-weight="600">📝 文案类 Prompt</text>
+  <text x="380" y="112" fill="#999" font-size="11">15 个模板 · 按使用频率排序</text>
+  <rect x="900" y="96" width="76" height="24" rx="4" fill="#f0efeb"/>
+  <text x="938" y="112" text-anchor="middle" fill="#666" font-size="10">+ 新建</text>
+
+  <!-- Template cards grid (2 rows x 3 cols) -->
+  <!-- Row 1 -->
+  <g transform="translate(252,140)">
+    <rect width="232" height="170" rx="8" fill="#ffffff" stroke="#e8e6e0"/>
+    <rect width="232" height="4" rx="2" fill="#e8a44a"/>
+    <text x="14" y="26" fill="#e8a44a" font-size="9" font-weight="600">文案 · 高频</text>
+    <text x="14" y="48" fill="#37352f" font-size="13" font-weight="600">抖音爆款标题生成器</text>
+    <text x="14" y="66" fill="#999" font-size="10">生成游戏类短视频高点击标题</text>
+    <rect x="14" y="78" width="204" height="48" rx="4" fill="#f8f7f4"/>
+    <text x="20" y="92" fill="#666" font-size="9" font-family="monospace">你是一位抖音爆款标题专家...</text>
+    <text x="20" y="104" fill="#666" font-size="9" font-family="monospace">【游戏名称】【核心看点】</text>
+    <text x="20" y="116" fill="#666" font-size="9" font-family="monospace">要求：悬念+情绪共鸣...</text>
+    <text x="14" y="146" fill="#999" font-size="9">💬 ChatGPT</text>
+    <rect x="160" y="138" width="58" height="18" rx="9" fill="#e8f5e8"/>
+    <text x="189" y="150" text-anchor="middle" fill="#4a8a4a" font-size="9">200+ 次</text>
+  </g>
+
+  <g transform="translate(496,140)">
+    <rect width="232" height="170" rx="8" fill="#ffffff" stroke="#e8e6e0"/>
+    <rect width="232" height="4" rx="2" fill="#e8a44a"/>
+    <text x="14" y="26" fill="#e8a44a" font-size="9" font-weight="600">文案 · 高频</text>
+    <text x="14" y="48" fill="#37352f" font-size="13" font-weight="600">小红书种草文案框架</text>
+    <text x="14" y="66" fill="#999" font-size="10">三段式种草：痛点-解决方案-效果</text>
+    <rect x="14" y="78" width="204" height="48" rx="4" fill="#f8f7f4"/>
+    <text x="20" y="92" fill="#666" font-size="9" font-family="monospace">角色：小红书种草达人...</text>
+    <text x="20" y="104" fill="#666" font-size="9" font-family="monospace">【品类】【目标人群】</text>
+    <text x="20" y="116" fill="#666" font-size="9" font-family="monospace">公式：钩子+测评+CTA...</text>
+    <text x="14" y="146" fill="#999" font-size="9">🤖 WorkBuddy</text>
+    <rect x="160" y="138" width="58" height="18" rx="9" fill="#e8f5e8"/>
+    <text x="189" y="150" text-anchor="middle" fill="#4a8a4a" font-size="9">150+ 次</text>
+  </g>
+
+  <g transform="translate(740,140)">
+    <rect width="232" height="170" rx="8" fill="#ffffff" stroke="#e8e6e0"/>
+    <rect width="232" height="4" rx="2" fill="#5a9aed"/>
+    <text x="14" y="26" fill="#5a9aed" font-size="9" font-weight="600">视觉 · 中频</text>
+    <text x="14" y="48" fill="#37352f" font-size="13" font-weight="600">MidJourney商品主图</text>
+    <text x="14" y="66" fill="#999" font-size="10">电商主图风格化生成</text>
+    <rect x="14" y="78" width="204" height="48" rx="4" fill="#f8f7f4"/>
+    <text x="20" y="92" fill="#666" font-size="9" font-family="monospace">[product], e-commerce style,</text>
+    <text x="20" y="104" fill="#666" font-size="9" font-family="monospace">soft lighting, light background,</text>
+    <text x="20" y="116" fill="#666" font-size="9" font-family="monospace">8k, professional --ar 1:1</text>
+    <text x="14" y="146" fill="#999" font-size="9">🎨 MidJourney</text>
+    <rect x="160" y="138" width="58" height="18" rx="9" fill="#fff4e0"/>
+    <text x="189" y="150" text-anchor="middle" fill="#c88a3a" font-size="9">80+ 次</text>
+  </g>
+
+  <!-- Row 2 -->
+  <g transform="translate(252,324)">
+    <rect width="232" height="170" rx="8" fill="#ffffff" stroke="#e8e6e0"/>
+    <rect width="232" height="4" rx="2" fill="#a86ae8"/>
+    <text x="14" y="26" fill="#a86ae8" font-size="9" font-weight="600">视频 · 高频</text>
+    <text x="14" y="48" fill="#37352f" font-size="13" font-weight="600">ComfyUI视频风格迁移</text>
+    <text x="14" y="66" fill="#999" font-size="10">视频风格统一化节点链Prompt</text>
+    <rect x="14" y="78" width="204" height="48" rx="4" fill="#f8f7f4"/>
+    <text x="20" y="92" fill="#666" font-size="9" font-family="monospace">style_ref: [参考图URL]</text>
+    <text x="20" y="104" fill="#666" font-size="9" font-family="monospace">denoise: 0.85, cfg: 7.5</text>
+    <text x="20" y="116" fill="#666" font-size="9" font-family="monospace">frames: 32, motion_bucket...</text>
+    <text x="14" y="146" fill="#999" font-size="9">🎬 ComfyUI</text>
+    <rect x="160" y="138" width="58" height="18" rx="9" fill="#e8f5e8"/>
+    <text x="189" y="150" text-anchor="middle" fill="#4a8a4a" font-size="9">50+ 次</text>
+  </g>
+
+  <g transform="translate(496,324)">
+    <rect width="232" height="170" rx="8" fill="#ffffff" stroke="#e8e6e0"/>
+    <rect width="232" height="4" rx="2" fill="#4ab888"/>
+    <text x="14" y="26" fill="#4ab888" font-size="9" font-weight="600">工作流 · 中频</text>
+    <text x="14" y="48" fill="#37352f" font-size="13" font-weight="600">内容选题挖掘</text>
+    <text x="14" y="66" fill="#999" font-size="10">多平台热词聚合+选题建议</text>
+    <rect x="14" y="78" width="204" height="48" rx="4" fill="#f8f7f4"/>
+    <text x="20" y="92" fill="#666" font-size="9" font-family="monospace">输入：【品类】【平台】</text>
+    <text x="20" y="104" fill="#666" font-size="9" font-family="monospace">抓取：抖音/小红书/B站热词</text>
+    <text x="20" y="116" fill="#666" font-size="9" font-family="monospace">输出：10个选题+预估CTR</text>
+    <text x="14" y="146" fill="#999" font-size="9">🤖 WorkBuddy</text>
+    <rect x="160" y="138" width="58" height="18" rx="9" fill="#fff4e0"/>
+    <text x="189" y="150" text-anchor="middle" fill="#c88a3a" font-size="9">60+ 次</text>
+  </g>
+
+  <g transform="translate(740,324)">
+    <rect width="232" height="170" rx="8" fill="#ffffff" stroke="#e8e6e0"/>
+    <rect width="232" height="4" rx="2" fill="#4ab888"/>
+    <text x="14" y="26" fill="#4ab888" font-size="9" font-weight="600">工作流 · 中频</text>
+    <text x="14" y="48" fill="#37352f" font-size="13" font-weight="600">竞品参数反推</text>
+    <text x="14" y="66" fill="#999" font-size="10">逆向竞品AIGC内容参数</text>
+    <rect x="14" y="78" width="204" height="48" rx="4" fill="#f8f7f4"/>
+    <text x="20" y="92" fill="#666" font-size="9" font-family="monospace">输入：【竞品图片/视频】</text>
+    <text x="20" y="104" fill="#666" font-size="9" font-family="monospace">调用：Florence-2 + Qwen-VL</text>
+    <text x="20" y="116" fill="#666" font-size="9" font-family="monospace">输出：prompt+model+params</text>
+    <text x="14" y="146" fill="#999" font-size="9">🔧 OpenClaw</text>
+    <rect x="160" y="138" width="58" height="18" rx="9" fill="#fff4e0"/>
+    <text x="189" y="150" text-anchor="middle" fill="#c88a3a" font-size="9">30+ 次</text>
+  </g>
+
+  <!-- Stats summary bar -->
+  <rect x="240" y="510" width="744" height="56" rx="8" fill="#ffffff" stroke="#e8e6e0"/>
+  <text x="252" y="530" fill="#999" font-size="9" letter-spacing="1">使用统计 SUMMARY</text>
+  <g transform="translate(252,538)">
+    <text x="0" y="14" fill="#37352f" font-size="14" font-weight="700">50+</text>
+    <text x="0" y="28" fill="#999" font-size="9">模板总数</text>
+    <text x="100" y="14" fill="#37352f" font-size="14" font-weight="700">5</text>
+    <text x="100" y="28" fill="#999" font-size="9">分类</text>
+    <text x="170" y="14" fill="#37352f" font-size="14" font-weight="700">5</text>
+    <text x="170" y="28" fill="#999" font-size="9">工具栈</text>
+    <text x="240" y="14" fill="#4a8a4a" font-size="14" font-weight="700">1000+</text>
+    <text x="240" y="28" fill="#999" font-size="9">累计调用</text>
+    <text x="370" y="14" fill="#37352f" font-size="14" font-weight="700">4x</text>
+    <text x="370" y="28" fill="#999" font-size="9">产能提升</text>
+    <text x="440" y="14" fill="#37352f" font-size="14" font-weight="700">+18%</text>
+    <text x="440" y="28" fill="#999" font-size="9">点击率提升</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="500" y="600" text-anchor="middle" fill="#aaa" font-size="9" font-style="italic">界面示意图 · 基于实际 Notion 知识库结构还原</text>
+</svg>

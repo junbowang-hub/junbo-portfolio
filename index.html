@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>王君博 · 作品集 Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --bg-card: #ffffff;
+      --text: #1a1a1a;
+      --text-secondary: #6b6b6b;
+      --text-muted: #9a9a9a;
+      --accent: #1a1a1a;
+      --accent-light: #3a3a3a;
+      --border: #e8e6e0;
+      --border-hover: #d0cec8;
+      --radius: 16px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.06);
+      --shadow-hover: 0 4px 12px rgba(0,0,0,0.08), 0 16px 40px rgba(0,0,0,0.10);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Noto Sans SC', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* --- Hero --- */
+    .hero {
+      padding: 80px 0 60px;
+      text-align: center;
+    }
+    .hero-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; font-weight: 700;
+      margin: 0 auto 28px;
+      letter-spacing: 2px;
+    }
+    .hero h1 {
+      font-size: 36px; font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+    .hero-tagline {
+      font-size: 15px; color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+    .hero-badges {
+      display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .badge {
+      font-size: 12px; font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 100px;
+      background: white;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .badge.highlight {
+      background: var(--accent); color: white; border-color: var(--accent);
+    }
+    .hero-links {
+      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    }
+    .hero-link {
+      font-size: 13px; color: var(--text-secondary);
+      padding: 6px 14px; border-radius: 100px;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .hero-link:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    /* --- Section --- */
+    .section { margin-bottom: 56px; }
+    .section-title {
+      font-size: 20px; font-weight: 700;
+      margin-bottom: 6px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-title .icon {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+    }
+    .section-subtitle {
+      font-size: 13px; color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* --- Data Wall --- */
+    .data-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px; margin-bottom: 24px;
+    }
+    .data-card {
+      background: var(--bg-card); border-radius: var(--radius);
+      padding: 20px; text-align: center;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .data-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+    .data-card .value {
+      font-size: 28px; font-weight: 700; color: var(--accent);
+      line-height: 1.2;
+    }
+    .data-card .label {
+      font-size: 12px; color: var(--text-muted); margin-top: 4px;
+    }
+    .data-card .tag {
+      font-size: 11px; color: var(--text-muted); margin-top: 2px;
+    }
+
+    .screenshot-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .screenshot-grid img {
+      width: 100%; border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    /* --- Cards --- */
+    .card-grid { display: flex; flex-direction: column; gap: 16px; }
+    .card {
+      background: var(--bg-card); border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .card:hover { box-shadow: var(--shadow-hover); border-color: var(--border-hover); }
+    .card-banner { position: relative; overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; }
+    .card-banner-img { width: 100%; display: block; transition: transform 0.6s ease; }
+    .card:hover .card-banner-img { transform: scale(1.03); }
+    .card-banner-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 60px 24px 16px; background: linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.25) 55%, transparent 100%); color: white; }
+    .card-banner-tag { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; background: rgba(255,255,255,0.2); backdrop-filter: blur(8px); margin-bottom: 6px; border: 1px solid rgba(255,255,255,0.15); }
+    .card-banner-title { font-size: 18px; font-weight: 700; line-height: 1.3; text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
+    .card-banner-meta { font-size: 12px; color: rgba(255,255,255,0.72); margin-top: 4px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .card-diagram { margin-top: 16px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--bg); }
+    .card-diagram-label { font-size: 11px; color: var(--text-muted); text-align: center; margin-top: 6px; font-style: italic; }
+    .card-body { padding: 24px; }
+    .card-header {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 16px; font-weight: 700; line-height: 1.4;
+    }
+    .card-meta {
+      font-size: 12px; color: var(--text-muted);
+      display: flex; gap: 12px; flex-wrap: wrap;
+    }
+    .card-desc {
+      font-size: 14px; color: var(--text-secondary); line-height: 1.7;
+      margin-top: 8px;
+    }
+    .card-tags {
+      display: flex; gap: 6px; flex-wrap: wrap; margin-top: 16px;
+    }
+    .tag-pill {
+      font-size: 11px; font-weight: 500;
+      padding: 3px 10px; border-radius: 100px;
+      background: #f0efeb; color: var(--text-secondary);
+    }
+    .card-cta {
+      margin-top: 16px;
+      font-size: 13px; font-weight: 500;
+      color: var(--accent-light);
+      display: inline-flex; align-items: center; gap: 4px;
+      cursor: pointer;
+    }
+    .card-cta:hover { color: var(--text); }
+    .card-expanded {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-expanded.open { max-height: 2000px; }
+    .card-expanded-inner {
+      padding: 0 24px 24px;
+      border-top: 1px solid var(--border);
+      margin-top: 16px; padding-top: 20px;
+    }
+    .card-expanded-inner h4 {
+      font-size: 14px; font-weight: 700; margin: 16px 0 8px;
+    }
+    .card-expanded-inner p,
+    .card-expanded-inner li {
+      font-size: 13px; color: var(--text-secondary); line-height: 1.8;
+    }
+    .card-expanded-inner ul { padding-left: 20px; }
+
+    /* --- Timeline / Work --- */
+    .timeline-item {
+      padding-left: 24px; position: relative;
+      padding-bottom: 24px; border-left: 2px solid var(--border);
+    }
+    .timeline-item:last-child { border-left: 2px solid transparent; padding-bottom: 0; }
+    .timeline-item::before {
+      content: ''; position: absolute; left: -6px; top: 2px;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--border);
+    }
+    .timeline-item:hover::before { border-color: var(--accent); }
+    .timeline-title { font-size: 15px; font-weight: 700; }
+    .timeline-company { font-size: 13px; color: var(--text-secondary); }
+    .timeline-date { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .timeline-body { font-size: 13px; color: var(--text-secondary); margin-top: 8px; }
+    .timeline-body ul { padding-left: 18px; }
+    .timeline-body li { margin-bottom: 6px; }
+    .timeline-data {
+      display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px;
+    }
+    .timeline-data span {
+      font-size: 12px; font-weight: 500;
+      padding: 2px 10px; border-radius: 6px;
+      background: #f0efeb; color: var(--text-secondary);
+    }
+
+    /* --- Quote --- */
+    .quote-block {
+      background: var(--bg-card); border-radius: var(--radius);
+      border-left: 3px solid var(--accent);
+      padding: 20px 24px; margin: 16px 0;
+      font-size: 14px; color: var(--text-secondary); font-style: italic;
+      line-height: 1.8;
+    }
+
+    /* --- Footer --- */
+    footer {
+      text-align: center; padding: 60px 0 40px;
+      border-top: 1px solid var(--border);
+      margin-top: 60px;
+    }
+    footer p { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+    footer .contact-row {
+      display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    footer .contact-item {
+      font-size: 13px; color: var(--text-secondary);
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 28px; }
+      .screenshot-grid { grid-template-columns: 1fr; }
+      .data-grid { grid-template-columns: repeat(2, 1fr); }
+      .timeline-item { padding-left: 16px; }
+    }
+  
+    .portfolio-articles { margin-bottom: 24px; }
+    .portfolio-articles h3 { font-size: 15px; font-weight: 700; color: #255c34; margin: 0 0 12px; }
+    .portfolio-articles h4 { margin-top: 4px; }
+    .portfolio-articles .card-meta { color: #555b56; }
+    .article-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; font-size: 14px; }
+    .article-links a { display: inline-block; padding: 4px 0; }
+    .article-read { color: #255c34; font-weight: 700; }
+    .article-source { color: #515851; }
+    .portfolio-articles a:hover { text-decoration: underline; }
+    .portfolio-articles a:focus-visible { outline: 2px solid #255c34; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-avatar">王</div>
+    <h1>王君博</h1>
+    <p class="hero-tagline">AI产品运营 × AIGC工作流设计 · 哈尔滨信息工程学院 · 计算机科学与技术</p>
+    <div class="hero-badges">
+      <span class="badge highlight">15w+ 抖音粉丝</span>
+      <span class="badge highlight">1300w+ 自然流播放</span>
+      <span class="badge highlight">16账号 小红书矩阵</span>
+      <span class="badge">ComfyUI 工作流</span>
+      <span class="badge">AI Agent 编排</span>
+      <span class="badge">AI 创意开发</span>
+      <span class="badge">Prompt 工程</span>
+    </div>
+    <div class="hero-links">
+      <a class="hero-link" href="#">191-4512-6826</a>
+      <a class="hero-link" href="mailto:821401030@qq.com">821401030@qq.com</a>
+      <a class="hero-link" href="#">GitHub</a>
+      <a class="hero-link" href="#">抖音 @账号</a>
+      <a class="hero-link" href="#">小红书</a>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- 数据墙 -->
+  <section class="section" id="data">
+    <h2 class="section-title">
+      <span class="icon" style="background:#1a1a1a;color:white;">&#128200;</span>
+      数据成果墙
+    </h2>
+    <p class="section-subtitle">可验证的运营数据与核心成果</p>
+    <div class="data-grid">
+      <div class="data-card">
+        <div class="value">1312w+</div>
+        <div class="label">抖音单条自然流播放</div>
+        <div class="tag">点赞 111.3w · 分享 21.2w</div>
+      </div>
+      <div class="data-card">
+        <div class="value">14.9w</div>
+        <div class="label">抖音总粉丝量</div>
+        <div class="tag">30天净增 5.1w</div>
+      </div>
+      <div class="data-card">
+        <div class="value">8w+</div>
+        <div class="label">小红书矩阵累计粉丝</div>
+        <div class="tag">16账号 × 3赛道</div>
+      </div>
+      <div class="data-card">
+        <div class="value">300+</div>
+        <div class="label">海外种子用户</div>
+        <div class="tag">Reddit/Discord 冷启动</div>
+      </div>
+      <div class="data-card">
+        <div class="value">4x</div>
+        <div class="label">AIGC内容产能提升</div>
+        <div class="tag">日产 3→12 条</div>
+      </div>
+      <div class="data-card">
+        <div class="value">200+</div>
+        <div class="label">ComfyUI 视频产出</div>
+        <div class="tag">单条耗时 2h→15min</div>
+      </div>
+    </div>
+    <div class="screenshot-grid">
+      <img src="assets/douyin-flow.jpg" alt="抖音流量数据截图：播放量1312.2万，点赞111.3万，评论1.1万，分享21.2万，收藏7.4万">
+      <img src="assets/douyin-fans.jpg" alt="抖音粉丝分析截图：总粉丝量14.9万，近30天粉丝净增5.1万">
+    </div>
+  </section>
+
+  <!-- 内容运营作品 -->
+  <section class="section" id="content">
+    <h2 class="section-title">
+      <span class="icon" style="background:#d84315;color:white;">&#127909;</span>
+      内容运营作品
+    </h2>
+    <p class="section-subtitle">短视频策划与多平台矩阵运营实战</p>
+    <div class="card-grid">
+
+      <div class="card">
+        <div class="card-body">
+          <div class="card-header">
+            <div>
+              <div class="card-title">抖音游戏类账号自运营</div>
+              <div class="card-meta">
+                <span>2025.01 — 至今</span>
+                <span>独立策划与执行</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-desc">
+            独立策划游戏类短视频内容，从选题挖掘到脚本撰写到发布运营全链路操盘。单条视频最高获得自然流播放量1312.2万，累计点赞111.3万，账号粉丝从0增长至14.9万，远超同类账号同期水平。已形成可复制的爆款内容生产SOP。
+          </div>
+          <div class="timeline-data">
+            <span>1312w+ 播放</span>
+            <span>111.3w 点赞</span>
+            <span>21.2w 分享</span>
+            <span>14.9w 粉丝</span>
+            <span>90+ 条视频</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="card-header">
+            <div>
+              <div class="card-title">16账号小红书矩阵运营</div>
+              <div class="card-meta">
+                <span>北京易集科技 · 2025.07—2026.06</span>
+                <span>AIGC 内容运营</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-desc">
+            从0到1搭建"主账号引流→垂直号承接→私域号转化"三段漏斗矩阵。设计ComfyUI电商视频自动化工作流，实现商品图→风格迁移→自动剪辑→批量分发全链路，单条视频耗时从2小时压缩至15分钟。沉淀50+可复用Prompt模板，覆盖文案/视觉/视频全场景。
+          </div>
+          <div class="timeline-data">
+            <span>16账号</span>
+            <span>8w+ 粉丝</span>
+            <span>月引流 150+</span>
+            <span>7日留存 65%</span>
+            <span>50+ Prompt</span>
+            <span>4x 产能</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="card-header">
+            <div>
+              <div class="card-title">百度贴吧「最有料热点」栏目运营</div>
+              <div class="card-meta">
+                <span>百度贴吧 · 2025.03—2025.06（实习）</span>
+                <span>内容运营</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-desc">
+            负责热点栏目内容策略与转化优化，通过用户画像分析与A/B测试优化标题60+条。提炼"情绪共鸣+悬念设置"等高点击公式，搭建2h极速热点响应机制，沉淀《高点击标题SOP》供团队复用。
+          </div>
+          <div class="timeline-data">
+            <span>点击率 +18%</span>
+            <span>互动率 +22%</span>
+            <span>标题优化 60+</span>
+            <span>板块日均UV +15%</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- AIGC 技术作品 -->
+  <section class="section" id="aigc">
+    <h2 class="section-title">
+      <span class="icon" style="background:#1565c0;color:white;">&#9881;</span>
+      AIGC 技术作品
+    </h2>
+    <p class="section-subtitle">工作流设计与自动化工具开发</p>
+    <div class="card-grid">
+
+      <!-- ComfyUI 工作流：干净卡片 + SVG架构图 -->
+      <div class="card">
+        <div class="card-body">
+          <div class="card-header">
+            <div>
+              <div class="card-title">ComfyUI 电商视频自动化工作流</div>
+              <div class="card-meta">
+                <span>北京易集科技</span>
+                <span>本地部署 · 200+ 视频产出</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-desc">
+            全链路自动化设计：商品图输入 → CLIP 文本编码 → SD 1.5 + LoRA 商品风格模型 → ControlNet OpenPose 姿态控制 → KSampler 采样 → VAE 解码 → AnimateDiff 动画生成 → FFmpeg 编码 → 多平台批量分发。将单条视频生产时间从 2 小时压缩至 15 分钟。
+          </div>
+          <ul style="font-size:13px;color:var(--text-secondary);padding-left:20px;margin-top:10px;line-height:1.9;">
+            <li><strong>核心节点链</strong>：Load Image → Load Checkpoint(SD1.5+LoRA) → CLIP Text Encode → ControlNet(OpenPose@0.75) → KSampler(25步/dpmpp_2m/karras/cfg7.5) → VAE Decode → AnimateDiff(32帧/8fps/4s) → Save Video(FFmpeg h264) → Batch Distribute</li>
+            <li><strong>风格一致性</strong>：自训练 LoRA_商品风格v3 + 固定种子策略，确保同系列视频视觉统一</li>
+            <li><strong>批量分发</strong>：节点末端集成抖音/小红书/视频号 API，自动标题 + 定时发布</li>
+          </ul>
+          <div class="card-diagram">
+            <img src="assets/comfyui-workflow.svg" alt="ComfyUI 工作流节点拓扑示意图" style="display:block;width:100%;">
+          </div>
+          <div class="card-tags" style="margin-top:14px;">
+            <span class="tag-pill">ComfyUI</span>
+            <span class="tag-pill">Stable Diffusion 1.5</span>
+            <span class="tag-pill">LoRA</span>
+            <span class="tag-pill">ControlNet</span>
+            <span class="tag-pill">AnimateDiff</span>
+            <span class="tag-pill">FFmpeg</span>
+            <span class="tag-pill">Prompt Engineering</span>
+            <span class="tag-pill">RunningHub</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 逆向工具：真实截图 + 技术细节 -->
+      <div class="card" style="border:2px solid rgba(21,101,192,0.12);">
+        <div class="card-body">
+          <div class="card-header">
+            <div>
+              <div class="card-title">&#128294; AI 工作流逆向还原工具（RunningHub 版）</div>
+              <div class="card-meta">
+                <span>自主开发 · Python + WorkBuddy + OpenClaw</span>
+                <span>团队内部使用</span>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:12px;border-radius:10px;overflow:hidden;border:1px solid var(--border);background:#0d1117;">
+            <img src="assets/reverser-real-screenshot.png" alt="AI Reverse Engine — RunningHub 版 实际界面截图" style="display:block;width:100%;">
+          </div>
+          <p class="card-diagram-label" style="color:var(--text-secondary);font-style:normal;font-size:12px;">&#10004; 以上为工具实际运行截图 — 全自动化 ComfyUI 工作流生成武器 | M1-M7 核心引擎 | 提示词 3 轮迭代 | 参数自动配置 | 一键导入 RunningHub</p>
+          <div class="card-desc" style="margin-top:14px;">
+            针对团队还原竞品 ComfyUI 工作流参数效率低下的痛点，自主开发逆向工具。集成 8 大逆向模块，采用"离线优先 + 在线大模型增强"双架构。
+          </div>
+          <ul style="font-size:13px;color:var(--text-secondary);padding-left:20px;margin-top:10px;line-height:1.9;">
+            <li><strong>提示词反推</strong>：Florence-2（离线）+ Qwen-VL（在线增强）双模型交叉验证</li>
+            <li><strong>语音识别</strong>：Whisper V3 提取视频音轨文案</li>
+            <li><strong>3D 重建</strong>：COLMAP 稀疏重建 + 3D Gaussian Splatting 稠密化</li>
+            <li><strong>素材生成</strong>：SAM 分割 + 背景反推</li>
+            <li><strong>节点还原</strong>：基于 GPT-4V 推理完整 ComfyUI 节点拓扑</li>
+            <li><strong>架构</strong>：离线优先（省成本）+ 在线增强（保精度）+ fallback 降级</li>
+          </ul>
+          <div class="card-tags" style="margin-top:14px;">
+            <span class="tag-pill" style="background:#e3f2fd;color:#1565c0;">Python</span>
+            <span class="tag-pill" style="background:#e3f2fd;color:#1565c0;">WorkBuddy</span>
+            <span class="tag-pill" style="background:#e3f2fd;color:#1565c0;">OpenClaw</span>
+            <span class="tag-pill">Florence-2</span>
+            <span class="tag-pill">Qwen-VL</span>
+            <span class="tag-pill">Whisper V3</span>
+            <span class="tag-pill">COLMAP / 3DGS</span>
+            <span class="tag-pill">SAM</span>
+            <span class="tag-pill">RAG 向量检索</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prompt 模板库：干净卡片 + SVG -->
+      <div class="card">
+        <div class="card-body">
+          <div class="card-header">
+            <div>
+              <div class="card-title">50+ AIGC Prompt 模板库</div>
+              <div class="card-meta">
+                <span>自建 Notion 知识库</span>
+                <span>累计调用 1000+ 次</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-desc">
+            覆盖文案/视觉/视频/工作流全场景的 50+ 可复用 Prompt 模板。每个模板包含：用途、场景、工具、频次、原文（含【变量】标注）、效果数据、变体方案 7 个标准字段。
+          </div>
+          <ul style="font-size:13px;color:var(--text-secondary);padding-left:20px;margin-top:8px;line-height:1.8;">
+            <li><strong>文案类（15个）</strong>：小红书种草、抖音爆款标题、公众号钩子、商品文案</li>
+            <li><strong>视觉类（12个）</strong>：MidJourney 商品主图、AI 人像风格化、封面图</li>
+            <li><strong>视频类（13个）</strong>：ComfyUI 风格迁移、短视频脚本、自动剪辑</li>
+            <li><strong>工作流类（10个）</strong>：选题挖掘、数据报告、竞品反推</li>
+          </ul>
+          <div class="card-diagram">
+            <img src="assets/prompt-library.svg" alt="Prompt模板库 Notion 界面示意图" style="display:block;width:100%;">
+          </div>
+          <div class="card-tags" style="margin-top:12px;">
+            <span class="tag-pill">Notion 知识库</span>
+            <span class="tag-pill">ChatGPT</span>
+            <span class="tag-pill">MidJourney</span>
+            <span class="tag-pill">ComfyUI</span>
+            <span class="tag-pill">WorkBuddy</span>
+            <span class="tag-pill">变量替换</span>
+            <span class="tag-pill">效果追踪</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- AI 创意作品 -->
+  <section class="section" id="creative">
+    <h2 class="section-title">
+      <span class="icon" style="background:#e91e63;color:white;">&#127912;</span>
+      AI 创意作品
+    </h2>
+    <p class="section-subtitle">AI Agent 协作 × 前端技术 · 交互式创意产品</p>
+    <div class="card-grid">
+
+      <div class="card" style="border:2px solid rgba(233,30,99,0.15);">
+        <div class="card-body">
+          <div class="card-header">
+            <div>
+              <div class="card-title">&#127808; 卿卿茉莉（Liquid Silk Rose）</div>
+              <div class="card-meta">
+                <span>AI 辅助生成</span>
+                <span>Three.js · WebGL Shader · MediaPipe</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-desc">
+            基于 Gemini AI 生成的 3D 粒子系统交互艺术作品。80000 个粒子构成玫瑰花形态，支持手势识别实时控制花瓣绽放/收缩，可自定义四层颜色。融合 WebGL 顶点/片元着色器、Simplex Noise、Curl Noise 算法与 MediaPipe Hands 手势追踪。
+          </div>
+          <div style="margin-top:16px;border-radius:10px;overflow:hidden;border:1px solid var(--border);background:#000;position:relative;">
+            <img src="assets/qingqing-moli-screenshot.png" alt="卿卿茉莉 3D 粒子交互艺术作品实际运行截图" style="width:100%;display:block;">
+          </div>
+          <div class="card-tags" style="margin-top:14px;">
+            <span class="tag-pill">Three.js</span>
+            <span class="tag-pill">GLSL Shader</span>
+            <span class="tag-pill">WebGL</span>
+            <span class="tag-pill">MediaPipe</span>
+            <span class="tag-pill">Gemini</span>
+            <span class="tag-pill">粒子系统</span>
+            <span class="tag-pill">手势交互</span>
+          </div>
+          <a href="assets/qingqing-moli.html" target="_blank" class="card-cta" style="margin-top:14px;">&#10140; 打开交互体验（需摄像头权限）</a>
+        </div>
+      </div>
+
+      <div class="card" style="border:2px solid rgba(245,158,11,0.15);overflow:hidden;">
+        <div style="width:100%;overflow:hidden;background:#faf8f3;position:relative;">
+          <img src="assets/libai-cover.jpg" alt="诗仙李白人生体验水墨封面" style="width:100%;display:block;">
+        </div>
+        <div class="card-body">
+          <div class="card-header">
+            <div>
+              <div class="card-title">&#127758; 诗仙李白人生体验（仗剑天涯版）</div>
+              <div class="card-meta">
+                <span>AI Agent 协作开发</span>
+                <span>交互式叙事 · Tailwind CSS · 原生JS</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-desc">
+            与 AI Agent 协作开发的交互式古诗教学产品。以 RPG 模拟人生形式呈现李白四大人生阶段：出蜀漫游→长安岁月→再次漫游→晚年漂泊。包含分支剧情选择、诗歌原文/背景/译文/创作心得展示、打字机效果、背景切换动画、音效反馈与进度导航系统。覆盖李白核心诗作 20+ 首。
+          </div>
+          <ul style="font-size:13px;color:var(--text-secondary);padding-left:20px;margin-top:10px;line-height:1.9;">
+            <li><strong>4 大阶段</strong>：出蜀漫游 / 长安岁月 / 再次漫游 / 晚年漂泊</li>
+            <li><strong>交互设计</strong>：分支剧情选择 + 错误选项吐槽（李白风格）+ 场景过渡动画</li>
+            <li><strong>诗歌系统</strong>：原文展示 / 背景介绍 / 白话译文 / 创作心得 四层Tab切换</li>
+            <li><strong>产品功能</strong>：目录跳转 / 进度条 / 上一幕下一幕导航 / 音效正误反馈</li>
+          </ul>
+          <div class="card-tags" style="margin-top:14px;">
+            <span class="tag-pill">AI Agent</span>
+            <span class="tag-pill">交互式叙事</span>
+            <span class="tag-pill">Tailwind CSS</span>
+            <span class="tag-pill">DOM Manipulation</span>
+            <span class="tag-pill">产品设计</span>
+            <span class="tag-pill">古诗教育</span>
+          </div>
+          <a href="assets/libai-life.html" target="_blank" class="card-cta" style="margin-top:14px;">&#10140; 开始体验李白人生</a>
+        </div>
+      </div>
+
+    </div>
+    <blockquote class="quote-block" style="margin-top:24px;">
+      这两个作品均由 AI Agent（Gemini / Claude）协作完成，体现了<strong>「人机协同创作」</strong>的工作方式——我负责创意方向、产品架构与需求定义，AI 负责代码生成与细节实现，最终由我进行整合调试与体验优化。
+    </blockquote>
+  </section>
+
+  <!-- 文字深度作品 -->
+  <section class="section" id="writing">
+    <h2 class="section-title">
+      <span class="icon" style="background:#2e7d32;color:white;">&#9998;</span>
+      文字深度作品
+    </h2>
+    <p class="section-subtitle">AI 行业分析 · 技术深度解析 · 商业洞察</p>
+
+    <div class="portfolio-articles"><h3>揽岳 · 产品评测与开发者案例</h3><div class="card-grid">
+      <article class="card"><div class="card-body">
+        <div class="card-meta">产品评测</div>
+        <h4 class="card-title"><a href="articles/web-fetch.html">Moli 以 89.8% 通过率拿下 Web Fetch 第一</a></h4>
+        <p class="card-desc">对比五款工具在真实网站和公开基准上的表现，分别考察网页能否成功获取、提取后的正文是否完整。</p>
+        <div class="article-links"><a class="article-read" href="articles/web-fetch.html" aria-label="阅读全文：Moli 以 89.8% 通过率拿下 Web Fetch 第一">阅读全文</a><a class="article-source" href="https://yours.lexmount.cn/artifact-site/s/sBygxmqjB5wc" target="_blank" rel="noopener noreferrer">Yours 原文</a></div>
+      </div></article>
+      <article class="card"><div class="card-body">
+        <div class="card-meta">开发者案例</div>
+        <h4 class="card-title"><a href="articles/bilibili-comments.html">用 Lexmount 云浏览器采集 B 站评论，构建可搜索的问题库</a></h4>
+        <p class="card-desc">从一条 DLL 报错和两条补充回复入手，记录开发者如何把 133 个教程视频下的评论整理成可检索的问题库，附原讨论回查实录。</p>
+        <div class="article-links"><a class="article-read" href="articles/bilibili-comments.html" aria-label="阅读全文：用 Lexmount 云浏览器采集 B 站评论，构建可搜索的问题库">阅读全文</a><a class="article-source" href="https://app.notion.com/p/lexmount/Lexmount-B-421e7e998fb281f398cfc23295885b46" target="_blank" rel="noopener noreferrer">Notion 原页（需登录）</a></div>
+      </div></article>
+    </div></div>
+
+    <div style="margin-bottom:16px;padding:12px 16px;background:linear-gradient(135deg,#f1f8e9 0%,#e8f5e9 100%);border-radius:10px;border-left:3px solid #43a047;font-size:13px;color:#2e7d32;">
+      &#128214; <strong>工作后 · AI行业深度分析</strong>（2025—2026） — 基于arXiv论文、a16z报告与开源项目实战的独立研究与写作
+    </div>
+    <div class="card-grid">
+
+      <div class="card">
+        <div class="card-body">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Codex 接入 DeepSeek 的协议转换之道</div>
+              <div class="card-meta">
+                <span>技术深度解析</span>
+                <span>协议适配 / 开源工具</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-desc">
+            深度拆解 OpenAI Codex 与 DeepSeek V4 的协议兼容方案。通过 codex-bridge + CC Switch 双层架构实现协议转换，覆盖标准字段、流式SSE、工具调用与思考模式（reasoning_content）的完整链路。本文不仅是一次技术实操记录，更揭示了AI生态协议割据的本质与适配层赛道的商业机会。
+          </div>
+          <div class="card-cta" onclick="toggleExpand('article1')">展开全文 <span id="arrow1">&#9662;</span></div>
+        </div>
+        <div class="card-expanded" id="article1">
+          <div class="card-expanded-inner">
+            <h4>一、问题的起点：两个好工具，两种不兼容的语言</h4>
+            <p>OpenAI Codex 是当前最主流的AI编程助手之一，能力边界几乎覆盖传统自动化工具的全部疆域。DeepSeek V4 则是国内代码场景下公认的性价比之王——同样的代码任务，API成本只有 Codex 原生接口的零头。</p>
+            <p>问题在于：两者无法直接对接。Codex 发出的 Responses API 格式请求，DeepSeek 根本识别不了。就像一个说英语，一个说中文——需要翻译官。</p>
+            <h4>二、双层架构：codex-bridge 管"怎么翻译"，CC Switch 管"用哪个"</h4>
+            <p>codex-bridge 是一个 Node.js 代理服务器，核心为 proxy.mjs，负责拦截 Codex 请求 → 协议转换 → 转发 DeepSeek。CC Switch 则提供一键切换管理，预配置多套 API 供应商，点击即可在 OpenAI / DeepSeek 之间切换。</p>
+            <h4>三、思考模式的协议陷阱与修复</h4>
+            <p>DeepSeek V4 的 thinking mode 会生成 reasoning_content 字段，需要在后续多轮请求中完整回传。codex-bridge 默认未处理此字段，导致复杂问题时报错："The reasoning_content in the thinking mode must be passed back to the API."</p>
+            <p>修复：修改 proxy.mjs 增加对 thinking mode 的支持，在协议转换中正确保留并回传 reasoning_content 字段。这揭示了AI工具适配的普遍规律——基础字段容易对齐，但各家模型的扩展特性往往是适配盲区。</p>
+            <h4>四、四件事背后的思考</h4>
+            <ul>
+              <li>AI生态的协议割据正在加剧——OpenAI 用封闭协议锁定用户，DeepSeek 用开放兼容赢得开发者</li>
+              <li>开源社区力量不可替代——没有人指派任务，没有商业合同，纯粹因为"我遇到了这个问题，解决了，分享出来"</li>
+              <li>性价比正在重塑开发者决策——个人开发者花时间省钱，大企业花钱省时间</li>
+              <li>协议适配层可能成为独立赛道——统一API网关，背后对接任意模型，开发者只需改一个参数</li>
+            </ul>
+            <p style="margin-top:12px;font-size:12px;color:var(--text-muted);">本文基于 CSDN 作者 kaixuan_dashen 原版教程深度拆解与重构，仅作技术学习交流用途。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="card-header">
+            <div>
+              <div class="card-title">多Agent协作的「幻觉累加」陷阱</div>
+              <div class="card-meta">
+                <span>AI Agent 行业分析</span>
+                <span>可靠性工程 / 系统架构</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-desc">
+            基于 arXiv 论文《Why Do Multi-Agent LLM Systems Fail?》及 200+ 执行日志的 MAST 分类学，系统分析多Agent系统的失败模式。核心发现：即使单Agent准确率90%，串联10步后系统准确率仅34.8%。失败更多源于协作架构设计（41.8%规格问题+36.9%协作失调），而非模型能力不足。
+          </div>
+          <div class="card-cta" onclick="toggleExpand('article2')">展开全文 <span id="arrow2">&#9662;</span></div>
+        </div>
+        <div class="card-expanded" id="article2">
+          <div class="card-expanded-inner">
+            <h4>一、一个反直觉的事实：90% × 10 = 34.8%</h4>
+            <p>加拿大航空公司AI客服承诺丧亲票价退款，乘客起诉后法庭判决：AI输出企业必须负责。这只是单体Agent出错的案例。</p>
+            <p>当10个Agent串联协作，每步90%准确率，最终系统准确率 = 0.9^10 = 34.8%。即使采用GPT-4o、Claude-3等顶级模型，多智能体系统整体失败率仍普遍高于40%。MetaGPT失败率60%，ChatDev正确率仅33.3%。</p>
+            <h4>二、MAST 分类学：三大类14种失败模式</h4>
+            <ul>
+              <li><strong>规格设计问题（41.8%）</strong>：任务描述模糊、角色职责不清、状态管理失效</li>
+              <li><strong>智能体协作失调（36.9%）</strong>：信息传递误差、推理与行动脱节、API调用陷入死循环</li>
+              <li><strong>任务验证缺陷（21.3%）</strong>：仅检查编译通过，未验证逻辑正确性</li>
+            </ul>
+            <h4>三、破局的四个方向</h4>
+            <ul>
+              <li><strong>多阶段验证Agent</strong>：主Agent生成后，三个验证Agent分别检查法条/判例/风险，条款引用错误率从1.2%降至0.08%</li>
+              <li><strong>MCP协议</strong>：Anthropic的Model Context Protocol，Agent生态的"USB接口"，即插即用</li>
+              <li><strong>Human-in-the-Loop</strong>：高风险决策点（支付/发布/删除/法律承诺）必须人工确认，Gartner显示采用HITL的项目存活率2.3倍</li>
+              <li><strong>长期记忆</strong>：向量+图数据库结合，让Agent"吃一堑长一智"</li>
+            </ul>
+            <h4>四、更深的思考</h4>
+            <p>MAST研究揭示的反直觉结论：系统性缺陷才是罪魁祸首，而非LLM本身。模型已经足够强，但组织这些模型的方式——分工、通信、验证——还停留在非常原始的阶段。</p>
+            <p>也许最大的启示不是"技术还不够好"，而是我们对"自主"的执念可能方向就错了。真正可靠的人机协作不是让AI完全替代人，而是在AI最能发挥价值的环节放手，在风险最高的环节保留人的判断。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="card-header">
+            <div>
+              <div class="card-title">从「建议」到「办事」：13万亿劳动力市场重构</div>
+              <div class="card-meta">
+                <span>AI Agent 商业洞察</span>
+                <span>市场分析 / 趋势预测</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-desc">
+            基于 a16z 2026年预测与 Gartner 行业数据，分析AI Agent从4000亿美元软件市场向13万亿美元劳动力市场跃迁的商业逻辑。核心判断：79%的企业已部署Agent，但仅7%实现全公司级落地——2026年是分水岭，从"炒作"向"硬性回报"转换。
+          </div>
+          <div class="card-cta" onclick="toggleExpand('article3')">展开全文 <span id="arrow3">&#9662;</span></div>
+        </div>
+        <div class="card-expanded" id="article3">
+          <div class="card-expanded-inner">
+            <h4>一、30倍：从4000亿到13万亿</h4>
+            <p>a16z判断：下一代AI产品不再卖"软件工具"给企业让员工用，而是直接提供"劳动成果"——不是帮你写邮件的工具，而是替你写完邮件并发出去的Agent。从"卖铲子"到"直接挖矿"。</p>
+            <h4>二、79% → 23% → 7%：落地鸿沟的真实样貌</h4>
+            <p>79%的企业已启动AI Agent部署，23%实现规模化扩展，7%达到全公司级落地。Gartner更冷酷：到2027年，40%以上的Agentic AI项目将被取消。原因四类：</p>
+            <ul>
+              <li>"为了AI而AI"——没有明确业务痛点</li>
+              <li>幻觉失控——单步90%准确率串联10步后只剩34.8%</li>
+              <li>安全红线——46%的企业担心敏感数据泄露</li>
+              <li>遗留系统泥潭——没有API，Agent想操作只能RPA模拟</li>
+            </ul>
+            <h4>三、五大ROI场景</h4>
+            <ul>
+              <li><strong>软件研发自动化</strong>：效率提升3-5x，但程序员从"执行者"进化为"编排者"</li>
+              <li><strong>智能客服</strong>：服务效率提升22x，平均等待从3分钟→8秒</li>
+              <li><strong>金融数据分析</strong>：速度即金钱，分钟级风控预警</li>
+              <li><strong>医疗语音Agent</strong>：合规性最强，"不会累、不会走神"比"更聪明"更重要</li>
+              <li><strong>企业内部流程</strong>：财务对账、周报生成、合同审查——最务实的切入点</li>
+            </ul>
+            <h4>四、中国市场的特殊坐标</h4>
+            <p>豆包APP累计下载超1亿，千问公测23天月活破3000万。C端接受度领先全球，但B端落地深度落后——因为IT基础设施"底课"还没补完。然而，"跨越式发展"是历史规律：中国可能跳过"软件化"阶段，直接从"人工+纸质"跳到"Agent+云端"。</p>
+            <h4>五、2026年是分水岭</h4>
+            <p>叙事将从"这东西太酷了"变成"这东西能帮我省多少钱、赚多少钱"。潮水退去，才知道谁在裸泳。但2026年真正稀缺的人，不是会写代码的工程师，而是能把"为什么13万亿是真实数字而非PPT噱头"讲清楚的人。</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+        <!-- ===== 大学时期文学原创作品 ===== -->
+    <div style="margin:28px 0 16px;padding:12px 16px;background:linear-gradient(135deg,#fff3e0 0%,#fce4ec 100%);border-radius:10px;border-left:3px solid #e91e63;font-size:13px;color:#ad1457;">
+      &#128221; <strong>大学时期 · 文学原创作品</strong>（2022—2024） — 软件学院新媒体中心「敬院芯声」栏目 · 独立撰写与编辑
+    </div>
+    <div class="card-grid">
+
+      <!-- 散文 -->
+      <div class="card" style="overflow:hidden;">
+        <div style="width:100%;overflow:hidden;max-height:420px;position:relative;background:#f8f7f4;">
+          <a href="assets/literary-essay.jpg" target="_blank" style="display:block;">
+            <img src="assets/literary-essay.jpg" alt="所有短暂的人生都是一场场告别" style="width:100%;display:block;">
+          </a>
+          <div style="position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.55);color:white;font-size:11px;padding:4px 10px;border-radius:6px;backdrop-filter:blur(4px);">&#128269; 点击放大</div>
+        </div>
+        <div class="card-body" style="padding:20px 24px 24px;">
+          <div class="card-header" style="margin-bottom:8px;">
+            <div>
+              <div class="card-title">&#128221; 所有短暂的人生都是一场场告别</div>
+              <div class="card-meta">
+                <span>敬院芯声</span>
+                <span>散文 · 原创文学 · 摄影配图</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-desc" style="font-size:13px;">
+            以"告别"为母题的抒情散文。从故乡月色写到城市街巷，从童年记忆写到成年疏离。融合景物白描与内心独白的复调叙事手法，探讨时间流逝中人与空间、人与人之间不可逆的疏离感。配原创摄影图片。
+          </div>
+          <div class="card-tags" style="margin-top:14px;">
+            <span class="tag-pill" style="background:#fce4ec;color:#c2185b;">散文</span>
+            <span class="tag-pill">抒情写作</span>
+            <span class="tag-pill">摄影配图</span>
+            <span class="tag-pill">新媒体编辑</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 诗歌 -->
+      <div class="card" style="overflow:hidden;">
+        <div style="width:100%;overflow:hidden;max-height:420px;position:relative;background:#fdf0f5;">
+          <a href="assets/literary-poetry.jpg" target="_blank" style="display:block;">
+            <img src="assets/literary-poetry.jpg" alt="抒情诗歌 — 思念与成长" style="width:100%;display:block;">
+          </a>
+          <div style="position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.55);color:white;font-size:11px;padding:4px 10px;border-radius:6px;backdrop-filter:blur(4px);">&#128269; 点击放大</div>
+        </div>
+        <div class="card-body" style="padding:20px 24px 24px;">
+          <div class="card-header" style="margin-bottom:8px;">
+            <div>
+              <div class="card-title">&#127756; 抒情诗歌 — 思念与成长</div>
+              <div class="card-meta">
+                <span>软件学院新媒体中心</span>
+                <span>粉色排版 · 原创诗歌</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-desc" style="font-size:13px;">
+            采用粉色系排版美学创作的现代诗。以粉色调背景承载关于思念、成长、孤独与自我和解的主题。语言细腻、意象绵密，展现对情感细微变化的敏锐捕捉能力。发表于学院公众号。
+          </div>
+          <div class="card-tags" style="margin-top:14px;">
+            <span class="tag-pill" style="background:#f3e5f5;color:#7b1fa2;">诗歌</span>
+            <span class="tag-pill">粉色排版</span>
+            <span class="tag-pill">排版设计</span>
+            <span class="tag-pill">公众号运营</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 立夏 -->
+      <div class="card" style="overflow:hidden;">
+        <div style="width:100%;overflow:hidden;max-height:420px;position:relative;background:#f0f5e8;">
+          <a href="assets/literary-lixia.jpg" target="_blank" style="display:block;">
+            <img src="assets/literary-lixia.jpg" alt="立夏 — 节气主题创作" style="width:100%;display:block;">
+          </a>
+          <div style="position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.55);color:white;font-size:11px;padding:4px 10px;border-radius:6px;backdrop-filter:blur(4px);">&#128269; 点击放大</div>
+        </div>
+        <div class="card-body" style="padding:20px 24px 24px;">
+          <div class="card-header" style="margin-bottom:8px;">
+            <div>
+              <div class="card-title">&#9728; 立夏</div>
+              <div class="card-meta">
+                <span>软件学院新媒体中心 · 2022.05</span>
+                <span>节气主题 · 古风现代融合</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-desc" style="font-size:13px;">
+            以二十四节气"立夏"为主题的创意写作。将古典诗词意象与现代校园生活场景融合——"薰风带夏，万物长"，从春风送君到故夏风和煦，从松花酿酒到满花院落溶溶月。绿色卡片设计 + 校园实景摄影。
+          </div>
+          <div class="card-tags" style="margin-top:14px;">
+            <span class="tag-pill" style="background:#e8f5e9;color:#388e3c;">节气写作</span>
+            <span class="tag-pill">古风现代融合</span>
+            <span class="tag-pill">视觉设计</span>
+            <span class="tag-pill">校园文化</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+<!-- 工作经历 -->
+  <section class="section" id="experience">
+    <h2 class="section-title">
+      <span class="icon" style="background:#6a1b9a;color:white;">&#128188;</span>
+      工作经历
+    </h2>
+    <p class="section-subtitle">运营与技术复合背景</p>
+
+    <div class="timeline-item">
+      <div class="timeline-title">AIGC 产品运营</div>
+      <div class="timeline-company">北京易集科技</div>
+      <div class="timeline-date">2025.07 — 2026.06</div>
+      <div class="timeline-body">
+        <ul>
+          <li>搭建16账号×3赛道小红书矩阵，三段漏斗设计，累计粉丝8w+，月均私域引流150+（7日留存65%）</li>
+          <li>设计ComfyUI电商视频自动化工作流，单条耗时2h→15min，累计产出200+条</li>
+          <li>自主开发AI工作流逆向还原工具，8大逆向模块，效率从数小时压缩至分钟级</li>
+          <li>Reddit/Discord海外冷启动获取300+种子用户，驱动产品3次核心迭代</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-title">内容运营（热点/标题优化方向）</div>
+      <div class="timeline-company">百度贴吧（实习）</div>
+      <div class="timeline-date">2025.03 — 2025.06</div>
+      <div class="timeline-body">
+        <ul>
+          <li>「最有料热点」栏目内容升级，A/B测试优化标题60+条，点击率+18%、互动率+22%</li>
+          <li>搭建2h极速热点响应机制，板块日均UV+15%</li>
+          <li>每日追踪核心数据指标（DAU/留存/互动），输出数据分析报告</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 教育背景 -->
+  <section class="section" id="education">
+    <h2 class="section-title">
+      <span class="icon" style="background:#c62828;color:white;">&#127891;</span>
+      教育背景
+    </h2>
+    <div class="card">
+      <div class="card-body" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <div class="card-title">哈尔滨信息工程学院 · 计算机科学与技术</div>
+          <div class="card-meta">2021.09 — 2025.06 · 全日制本科</div>
+        </div>
+        <div class="timeline-data" style="margin-top:0;">
+          <span>核心课程均分 90+</span>
+          <span>年级排名 5/196</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 荣誉 -->
+  <section class="section" id="honors">
+    <h2 class="section-title">
+      <span class="icon" style="background:#f9a825;color:white;">&#127941;</span>
+      荣誉与认证
+    </h2>
+    <div class="card-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="card" style="border-radius:12px;">
+        <div class="card-body" style="padding:16px;">
+          <div style="font-size:13px;font-weight:700;margin-bottom:4px;">竞赛荣誉</div>
+          <div style="font-size:12px;color:var(--text-secondary);line-height:1.8;">
+            • 全国大学生英语词汇能力大赛 · 一等奖（2022）<br>
+            • 软件学院项目设计大赛 · 一等奖（2023）<br>
+            • 中国"互联网+"大学生创新创业大赛 · 三等奖（2023）
+          </div>
+        </div>
+      </div>
+      <div class="card" style="border-radius:12px;">
+        <div class="card-body" style="padding:16px;">
+          <div style="font-size:13px;font-weight:700;margin-bottom:4px;">专业认证</div>
+          <div style="font-size:12px;color:var(--text-secondary);line-height:1.8;">
+            • 华为CCSC计算机软件技能认证证书（2025）<br>
+            • HarmonyOS应用开发者高级认证（2024）<br>
+            • 大学英语CET-4（2024）
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Footer -->
+<footer>
+  <p>王君博 · AI产品运营 × AIGC工作流设计</p>
+  <p>哈尔滨信息工程学院 · 计算机科学与技术 · 2025届</p>
+  <div class="contact-row">
+    <span class="contact-item">&#128222; 191-4512-6826</span>
+    <span class="contact-item">&#9993; 821401030@qq.com</span>
+  </div>
+  <p style="margin-top:24px;font-size:12px;">本作品集仅供求职使用，所有数据与作品均为本人真实操盘与原创撰写</p>
+</footer>
+
+<script>
+  function toggleExpand(id) {
+    const el = document.getElementById(id);
+    const arrow = document.getElementById('arrow' + id.replace('article',''));
+    el.classList.toggle('open');
+    arrow.innerHTML = el.classList.contains('open') ? '&#9650;' : '&#9662;';
+  }
+</script>
+
+</body>
+</html>

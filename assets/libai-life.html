@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+    <head>
+<script>
+window.__DATA__ = null
+
+</script>
+
+    <script>
+         function sendHeightMessage() {
+            // 检查是否在iframe中
+            // 检查是否在iframe中
+            if (window.parent !== window) {
+                // 获取滚动高度
+                const mt = parseInt(document.documentElement.style.marginTop) || 0;
+                const mb = parseInt(document.documentElement.style.marginBottom) || 0;
+                const marginAll = mt + mb;
+                // 向父页面发送消息
+                window.parent.postMessage({
+                    type: 'iframe-resize',
+                    height:  document.documentElement.scrollHeight + marginAll,
+                    marginAll: marginAll,
+                    url: window.location.href
+                }, '*');
+            } else {
+                console.log('页面不在iframe中，无法发送消息');
+            }
+        }
+        // 页面加载完成后立即发送一次消息
+        window.addEventListener('load', function (event) {
+            console.log('load');
+            // 立即发送一次
+            sendHeightMessage();
+            // 创建MutationObserver监控DOM变化
+            const domMo = new ResizeObserver(() => {
+                // 延迟发送，避免频繁触发
+                console.log('MutationObserver');
+                setTimeout(sendHeightMessage, 100);
+            });
+
+            // 开始监控body元素的修改
+            domMo.observe(document.body);
+        });
+    </script>
+  
+<script>
+window.__DATA__ = null
+</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模拟人生・李白人生体验 (仗剑天涯版)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --navbar-height: 0px;
+        }
+
+        body { 
+            font-family: "STKaiti", "华文楷体", "KaiTi", "楷体", serif; 
+            overflow: hidden; 
+            background-color: #f3e9d2; 
+        }
+        
+        #start-screen, #game-container, .poem-modal-backdrop {
+            top: var(--navbar-height);
+        }
+
+        #game-container { position: fixed; left: 0; right: 0; bottom: 0; }
+        .bg-layer { position: absolute; inset: 0; background-size: cover; background-position: center; transition: opacity 1.5s ease-in-out; }
+        #question-card { transition: opacity 0.5s ease, transform 0.5s ease; transform-style: preserve-3d; }
+        #narrator-box { transition: opacity 0.5s ease; }
+        .choice-btn { transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); min-width: 200px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .choice-btn:hover:not(:disabled) { transform: translateY(-4px) scale(1.03); box-shadow: 0 6px 20px rgba(0,0,0,0.25); background-color: #fef3c7; }
+        .choice-btn:disabled, .nav-btn:disabled { background-color: #e5e7eb; color: #9ca3af; cursor: not-allowed; text-decoration: none; opacity: 0.6; transform: scale(1); }
+        #interstitial-container { position: absolute; inset: 0; z-index: 15; display: flex; align-items: center; justify-content: center; transition: opacity 0.8s ease-in-out; }
+        #interstitial-text { color: white; font-size: 2.5rem; text-align: center; padding: 1rem 2rem; background-color: rgba(0, 0, 0, 0.5); border-radius: 0.5rem; text-shadow: 1px 1px 3px black; }
+        @keyframes shake-horizontal { 0%, 100% { transform: translateX(0); } 10%, 30%, 50%, 70% { transform: translateX(-8px); } 20%, 40%, 60%, 80% { transform: translateX(8px); } }
+        .shake { animation: shake-horizontal 0.6s cubic-bezier(0.455, 0.030, 0.515, 0.955) both; }
+        .typewriter-cursor::after { content: '_'; animation: blink 0.7s infinite; font-weight: bold; }
+        @keyframes blink { 50% { opacity: 0; } }
+        .poem-content { white-space: pre-wrap; font-size: 2.5rem; line-height: 3rem; text-align: center; }
+        .poem-content-section { transition: opacity 0.3s ease-in-out; }
+        .poem-tab-btn { transition: all 0.2s ease; }
+        .poem-tab-btn.active { 
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important; 
+            color: white !important; 
+            border-color: #d97706 !important; 
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4) !important;
+            transform: scale(1.05) !important;
+        }
+        .poem-tab-btn.active:hover {
+            transform: scale(1.05) !important;
+        }
+        #catalog-screen .max-w-7xl::-webkit-scrollbar {
+            display: none;
+        }
+        #catalog-screen .max-w-7xl {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        #scene-title-el.map-scene-title {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 1.5rem 3rem;
+            border-radius: 1.5rem;
+            display: inline-block;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+        
+        #poem-main-content.hidden ~ #poem-background,
+        #poem-main-content.hidden ~ #poem-translation,
+        #poem-main-content.hidden ~ #poem-interpretation {
+            margin-top: 0 !important;
+        }
+        
+        #poem-background:not(.hidden),
+        #poem-translation:not(.hidden),
+        #poem-interpretation:not(.hidden) {
+            margin-top: 0 !important;
+            margin-bottom: 0 !important;
+        }
+        
+        #poem-main-content > div,
+        #poem-background > div,
+        #poem-translation > div,
+        #poem-interpretation > div {
+            margin-top: 0 !important;
+            margin-bottom: 0 !important;
+        }
+        
+        #poem-main-content:not(.hidden) > div {
+            border-top-left-radius: 1rem !important;
+            border-top-right-radius: 1rem !important;
+            border-bottom-left-radius: 0 !important;
+            border-bottom-right-radius: 0 !important;
+        }
+        
+        #poem-background:not(.hidden) > div,
+        #poem-translation:not(.hidden) > div {
+            border-radius: 0 !important;
+        }
+        
+        #poem-interpretation:not(.hidden) > div {
+            border-top-left-radius: 0 !important;
+            border-top-right-radius: 0 !important;
+            border-bottom-left-radius: 1rem !important;
+            border-bottom-right-radius: 1rem !important;
+        }
+    </style>
+<meta data-bot-id="100576" data-ai-app-id="418" data-message-id="2da33de5-777e-4a75-82c0-4aa2d3ad136e" /></head>
+<body>
+    
+    <div id="start-screen" 
+         class="fixed left-0 right-0 bottom-0 z-50 flex flex-col items-center justify-center bg-cover bg-center transition-opacity duration-500" 
+         style="background-image: url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/fb7d866c/%E5%B0%81%E9%9D%A2.png');">
+        <div class="absolute inset-0 bg-black/30"></div>
+        <div class="relative text-center text-white z-10">
+            <h1 class="text-6xl font-bold mb-4" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+                诗仙李白人生体验
+            </h1>
+            <p class="text-2xl mb-8" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
+                （仗剑天涯版）
+            </p>
+            <button id="start-btn" 
+                    class="text-3xl bg-amber-500 hover:bg-amber-600 text-white py-3 px-10 rounded-full shadow-lg transition-transform hover:scale-105">
+                开始体验
+            </button>
+        </div>
+    </div>
+    
+    <div id="catalog-screen" 
+         class="hidden fixed left-0 right-0 bottom-0 z-50 transition-opacity duration-500 bg-cover bg-center" 
+         style="top: var(--navbar-height); background-image: url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/c7fe8b3b/map.jpg');">
+        <div class="absolute inset-0 bg-amber-50/60"></div>
+        <div class="max-w-7xl mx-auto p-8 pb-32 relative z-10 overflow-y-auto" style="height: calc(100vh - var(--navbar-height));">
+            <div class="text-center mb-8">
+                <h2 class="text-5xl font-bold text-amber-900 mb-2">诗仙李白人生目录</h2>
+                <p class="text-2xl text-amber-700">点击任意古诗，直接开始体验</p>
+            </div>
+            <div class="grid grid-cols-4 gap-4" id="catalog-content"></div>
+        </div>
+        <div class="fixed bottom-0 left-0 right-0 p-6 z-20">
+            <div class="flex justify-center gap-4">
+                <button id="catalog-start-btn" 
+                        class="bg-amber-500 hover:bg-amber-600 text-white py-3 px-10 rounded-lg text-xl transition-colors shadow-lg">
+                    从头开始
+                </button>
+                <button id="catalog-close-btn" 
+                        class="bg-gray-500 hover:bg-gray-600 text-white py-3 px-10 rounded-lg text-xl transition-colors">
+                    返回
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="stage-nav" 
+         class="hidden fixed left-0 right-0 z-40 bg-white/90 backdrop-blur-sm shadow-md" 
+         style="top: var(--navbar-height);">
+        <div class="flex items-stretch">
+            <button class="stage-nav-btn flex-1 text-base md:text-xl bg-amber-100 hover:bg-amber-200 text-amber-900 py-3 transition-colors border-r border-amber-200" 
+                    data-stage="0">
+                出蜀漫游
+            </button>
+            <button class="stage-nav-btn flex-1 text-base md:text-xl bg-amber-100 hover:bg-amber-200 text-amber-900 py-3 transition-colors border-r border-amber-200" 
+                    data-stage="1">
+                长安岁月
+            </button>
+            <button class="stage-nav-btn flex-1 text-base md:text-xl bg-amber-100 hover:bg-amber-200 text-amber-900 py-3 transition-colors border-r border-amber-200" 
+                    data-stage="2">
+                再次漫游
+            </button>
+            <button class="stage-nav-btn flex-1 text-base md:text-xl bg-amber-100 hover:bg-amber-200 text-amber-900 py-3 transition-colors" 
+                    data-stage="3">
+                晚年漂泊
+            </button>
+        </div>
+    </div>
+    
+    <div class="fixed left-0 w-full h-2.5 bg-gray-200/50 z-35" 
+         id="progress-bar-container" 
+         style="top: 52px;">
+        <div id="progress-bar" 
+             class="h-full bg-gradient-to-r from-amber-400 to-amber-600 transition-all duration-1000" 
+             style="width: 0%;">
+        </div>
+    </div>
+    
+    <div id="game-container">
+        <div id="bg-layer-1" class="bg-layer"></div>
+        <div id="bg-layer-2" class="bg-layer" style="opacity: 0;"></div>
+        <div id="interstitial-container" class="opacity-0 hidden">
+            <p id="interstitial-text"></p>
+        </div>
+        <div class="w-full h-full flex flex-col justify-center items-center p-4 pb-48" style="position: relative; z-index: 20;">
+            <div id="question-card" 
+                 class="w-full max-w-4xl opacity-0 transform translate-y-5">
+                <header class="text-center mb-8">
+                    <h1 id="scene-title-el" class="text-5xl font-bold text-white" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.8);"></h1>
+                </header>
+                <main id="game-area" class="flex justify-center">
+                    <div id="choices-container" class="flex justify-center items-stretch gap-6"></div>
+                </main>
+            </div>
+        </div>
+        <div id="narrator-box" class="fixed left-1/2 -translate-x-1/2 w-full max-w-5xl px-4 z-25 opacity-0 transition-opacity duration-500" style="bottom: 100px;">
+            <div class="bg-gradient-to-r from-amber-50/95 to-orange-50/95 backdrop-blur-md rounded-2xl shadow-2xl border-3 border-amber-400 p-6">
+                <p id="scenario-text" 
+                   class="text-2xl text-gray-800 leading-relaxed text-center min-h-[60px]">
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div id="toast" 
+         class="fixed left-1/2 -translate-x-1/2 bg-gray-800 text-white text-lg px-6 py-3 rounded-full shadow-lg opacity-0 translate-y-5 transition-all duration-500 z-50" style="bottom: 250px;">
+        <p id="toast-text"></p>
+    </div>
+    
+    <div id="poem-modal" 
+         class="hidden fixed left-0 right-0 bottom-0 z-50 poem-modal-backdrop">
+        <div class="fixed left-1/2 -translate-x-1/2 z-50 w-full max-w-3xl px-4" 
+             style="top: 52px;" id="poem-header">
+            <div class="bg-white/70 shadow-lg rounded-2xl p-6">
+                <h3 id="poem-title" class="text-4xl font-bold text-center text-amber-900"></h3>
+                <p id="poem-grade" class="text-lg text-center mt-2 text-amber-700"></p>
+            </div>
+        </div>
+        
+        <div class="fixed left-1/2 -translate-x-1/2 overflow-y-auto text-center" 
+             style="top: 180px; bottom: 180px; width: 50%; z-index: 20;" id="poem-content-container">
+            <div id="poem-main-content" class="hidden">
+                <div class="bg-white/70 rounded-2xl shadow-2xl p-8">
+                    <div class="poem-content text-gray-800"></div>
+                </div>
+            </div>
+            
+            <div id="poem-background" class="hidden mt-4">
+                <div class="bg-white/70 rounded-2xl shadow-2xl p-6">
+                    <h4 class="text-amber-900 font-bold mb-3 text-xl">背景介绍</h4>
+                    <div class="text-gray-800 text-lg leading-relaxed"></div>
+                </div>
+            </div>
+            
+            <div id="poem-translation" class="hidden mt-4">
+                <div class="bg-white/70 rounded-2xl shadow-2xl p-6">
+                    <h4 class="text-amber-900 font-bold mb-3 text-xl">译文</h4>
+                    <div class="text-gray-800 text-xl leading-relaxed"></div>
+                </div>
+            </div>
+            
+            <div id="poem-interpretation" class="hidden mt-4">
+                <div class="bg-white/70 rounded-2xl shadow-2xl p-6">
+                    <h4 class="text-amber-900 font-bold mb-3 text-xl">创作心得</h4>
+                    <div class="text-gray-800 text-xl leading-relaxed"></div>
+                </div>
+            </div>
+            
+            <div id="poem-placeholder" class="hidden text-center">
+                <div class="bg-white/70 backdrop-blur-sm rounded-2xl shadow-xl border-2 border-amber-200 p-12">
+                    <p class="text-gray-400 text-xl">请点击下方按钮查看内容</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="fixed left-0 right-0 z-50" style="bottom: 0;">
+            <div class="flex justify-center gap-3 px-4 py-4" id="poem-tabs">
+                <button id="show-poem-btn" 
+                        class="poem-tab-btn text-xl bg-white/80 backdrop-blur-sm text-amber-800 py-3 px-8 rounded-lg shadow-md hover:bg-white transition-all hover:scale-105 border-2 border-amber-400">
+                    原文
+                </button>
+                <button id="show-background-btn" 
+                        class="poem-tab-btn text-xl bg-white/80 backdrop-blur-sm text-amber-800 py-3 px-8 rounded-lg shadow-md hover:bg-white transition-all hover:scale-105 border-2 border-amber-400">
+                    背景介绍
+                </button>
+                <button id="show-translation-btn" 
+                        class="poem-tab-btn text-xl bg-white/80 backdrop-blur-sm text-amber-800 py-3 px-8 rounded-lg shadow-md hover:bg-white transition-all hover:scale-105 border-2 border-amber-400">
+                    译文
+                </button>
+                <button id="show-interpretation-btn" 
+                        class="poem-tab-btn text-xl bg-white/80 backdrop-blur-sm text-amber-800 py-3 px-8 rounded-lg shadow-md hover:bg-white transition-all hover:scale-105 border-2 border-amber-400">
+                    创作心得
+                </button>
+            </div>
+            
+            <div class="flex items-center gap-4 px-8 pb-6">
+                <div class="flex-1 bg-gradient-to-r from-amber-50/70 to-orange-50/70 backdrop-blur-md rounded-2xl shadow-2xl border-3 border-amber-400 p-6">
+                    <p id="poem-feedback" class="text-[22px] text-gray-800 leading-relaxed text-center"></p>
+                </div>
+                <button id="continue-btn" 
+                        class="bg-amber-700 text-white py-4 px-10 rounded-lg text-xl hover:bg-amber-800 transition-all shadow-lg hover:scale-105 whitespace-nowrap">
+                    继续人生旅途
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="end-screen" 
+         class="hidden fixed left-0 right-0 bottom-0 z-50 flex items-center justify-center p-4 poem-modal-backdrop">
+        <div class="bg-white rounded-lg shadow-2xl p-8 max-w-2xl w-full text-center">
+            <h2 class="text-4xl font-bold text-amber-900 mb-4">诗仙之路</h2>
+            <p class="text-lg text-gray-700 mb-8">
+                你已体验完李白狂放不羁却又光辉璀璨的一生。他的诗歌是浪漫主义的巅峰，是自由精神的象征，更是中华文化的瑰宝。"天生我材必有用，千金散尽还复来"——愿你也能像李白一样，活出自己的精彩人生。
+            </p>
+            <button onclick="initGame()" 
+                    class="bg-amber-700 text-white py-3 px-8 rounded-lg text-lg hover:bg-amber-800 transition-colors">
+                重新体验
+            </button>
+        </div>
+    </div>
+    
+    <audio id="success-sound" src="https://otf-pub-cdn.ourteacher.cc/ot_html/%E6%88%90%E5%8A%9F2_Freesound.mp3" preload="auto"></audio>
+    <audio id="failure-sound" src="https://otf-pub-cdn.ourteacher.cc/ot_html/%E8%B4%9F%E9%9D%A2%E5%93%94%E5%A3%B0_Freesound.mp3" preload="auto"></audio>
+    
+    <div id="nav-container" 
+         class="fixed bottom-0 left-1/2 -translate-x-1/2 flex items-center gap-8 p-4 z-30 opacity-0 transition-opacity duration-500 hidden">
+        <button id="prev-btn" 
+                class="nav-btn text-xl bg-white/80 backdrop-blur-sm text-amber-800 py-2 px-6 rounded-lg shadow-md hover:bg-white transition-transform hover:scale-105">
+            &lt; 上一幕
+        </button>
+        <button id="next-btn" 
+                class="nav-btn text-xl bg-white/80 backdrop-blur-sm text-amber-800 py-2 px-6 rounded-lg shadow-md hover:bg-white transition-transform hover:scale-105">
+            下一幕 &gt;
+        </button>
+    </div>
+    
+    <button id="catalog-back-btn" 
+            class="hidden fixed top-16 left-6 z-50 bg-white/80 backdrop-blur-sm rounded-full w-11 h-11 flex items-center justify-center shadow-lg hover:bg-white transition-all hover:scale-110" 
+            title="返回目录">
+        <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+        </svg>
+    </button>
+
+<script>
+    const gameData = [
+        // gameData content remains the same...
+        // ... (The entire gameData array is here, identical to the original)
+         { scenarios: [ { id: 'stage-1-map', sceneTitle: "第一阶段：出蜀漫游", text: '', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/fec319d8/%E8%B7%AF%E7%BA%BF1.jpg')", isMapScene: true, choices: [ { text: '开启', isCorrect: true, nextScenarioId: '1-1' } ] }, { id: '1-1', sceneTitle: "人生抉择：出蜀还是留守？", text: '我，李白，又号青莲居士，今年24岁，出身商人家庭。虽然家里做生意，但我从小就志向远大！读书、练剑、学道术，样样精通。现在，我应该...', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/1b2e1f4d/1-1.jpg')", choices: [ { text: '留在家中，准备科举', isCorrect: false, roast: "科举虽好，但不是我的志向！我李白要的是一鸣惊人，而不是循规蹈矩、按部就班！" }, { text: '仗剑去国，辞亲远游！', isCorrect: true, nextScenarioId: '1-1A', interstitial: { text: '四方之志在我胸！仗剑出蜀，天下我来了！', startBackgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/564bd354/%E5%B3%A8%E7%9C%89%E5%B1%B1%E6%9C%88%E6%AD%8C.jpg')", backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/564bd354/%E5%B3%A8%E7%9C%89%E5%B1%B1%E6%9C%88%E6%AD%8C.jpg')" }, poem: { title: '峨眉山月歌', intro: "告别家乡的第一站，峨眉山的月亮特别美。一起欣赏这首离家远游之作吧！", lines: ['峨眉山月半轮秋，影入平羌江水流。', '夜发清溪向三峡，思君不见下渝州。'], grade: '（七年级必背，我的出蜀第一诗！）', translation: '峨眉山上的一弯秋月，倒影映入平羌江随水而流。我在夜里从清溪启程驶向三峡，思念你却见不到，只能一路向渝州下去。', background: '<p class="mb-4"><strong>创作时间：</strong>唐玄宗开元十三至十四年（约725—726）秋间，我离蜀东下经清溪入三峡时作；时年二十余岁。</p><p>这首诗是我青年时期的作品。当时，胸怀大志的我决定"仗剑去国，辞亲远游"，初次离开故乡蜀地，乘船东下，前往更广阔的天地。此诗就创作于此时的一个秋夜，记录了我舟行至峨眉山、平羌江（今青衣江）一带时的所见所感。峨眉山作为蜀中名山，在我心中是故乡的象征，因此"峨眉山月"自然也承载了我对故土的依依深情。</p>', interpretation: '这首诗写的是我离开家乡的第一晚，峨眉山的半轮秋月倒映在江水里，我连夜从清溪出发往三峡去。虽然心里想着家人和朋友，但眼看着已经到渝州了！这种离别的淡淡伤感，和对远方的无限憧憬，就是我当时的心情。', audio: 'https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/0801edaa/13%E5%B3%A8%E7%9C%89%E5%B1%B1%E6%9C%88%E6%AD%8C.mp3', audioPlaybackRate: 0.7 } } ] }, { id: '1-1A', sceneTitle: "出蜀第一站：渡荆门", text: '船过三峡，来到荆门山附近。这里地势豁然开朗，眼前是一望无际的平原！群山渐渐消失，大江奔向远方...我第一次离开蜀地，心里既兴奋又有点舍不得家乡...', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/55bc6ded/%E6%B8%A1%E8%8D%86%E9%97%A8%E9%80%81%E5%88%AB1.jpg')", choices: [ { text: '太想家了，回去吧', isCorrect: false, roast: "都出来了怎么能回去！四方之志在我胸，天下那么大，我要去看看！" }, { text: '告别故乡，拥抱新世界！', isCorrect: true, nextScenarioId: '1-2', interstitial: { text: '渡过荆门！', startBackgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/55bc6ded/%E6%B8%A1%E8%8D%86%E9%97%A8%E9%80%81%E5%88%AB1.jpg')", backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/d376a7a9/%E6%B8%A1%E8%8D%86%E9%97%A8%E9%80%81%E5%88%AB3.jpg')" }, poem: { title: '渡荆门送别', intro: "出蜀第一站，告别群山，迎接平原。来，背一下这首'告别故乡之作'！", lines: ['渡远荆门外，来从楚国游。', '山随平野尽，江入大荒流。', '月下飞天镜，云生结海楼。', '仍怜故乡水，万里送行舟。'], grade: '（七年级必背，我的出蜀名作！）', translation: '我从遥远的荆门外渡江而来，要到楚地去旅行。群山随着平野渐渐隐没，大江奔流向着苍茫之地。月光像天上的镜子飞悬，云气仿佛堆起海市蜃楼。我仍怜爱着故乡的江水，它仿佛一路把我的行舟送到万里之外。', background: '<p class="mb-4"><strong>创作时间：</strong>唐玄宗开元十二至十四年间（约724—726），我自蜀东出经荆门入楚所作；时年二十余岁。</p><p>这首诗是我青年时期的作品。当时，我一直生活在四川，对蜀地的山水怀有深厚的感情。为了实现理想抱负，我毅然"仗剑去国，辞亲远游"，乘舟东下，这是我的第一次远离故乡。当船只穿过陡峭奇险的三峡，行至荆门山（位于今湖北省宜都市西北）一带时，地势豁然开朗，眼前呈现出一望无际的平原旷野。这种地理景观的剧烈变化，给初次出蜀的我带来了巨大的视觉与心灵震撼，于是写下了这首名篇。</p>', interpretation: '船过荆门，眼前的景色完全变了！群山随着平原的出现而消失，长江奔流向广阔的天地。夜晚月亮倒映在水中像天上的镜子，白天云彩变幻像海市蜃楼。虽然向往远方，但我还是深爱着故乡的水啊，它仿佛一路护送着我的行舟走向万里之外！', audio: 'https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/fb8d4e3f/10%E9%97%BB%E7%8E%8B%E6%98%8C%E9%BE%84%E5%B7%A6%E8%BF%81%E9%BE%99%E6%A0%87%E9%81%A5%E6%9C%89%E6%AD%A4%E5%AF%84.mp3', audioPlaybackRate: 0.7 } } ] }, { id: '1-2', sceneTitle: "初见江东：壮丽山河", text: '出蜀后继续东行，我的船经过天门山！这景色真是壮观！长江从山中冲出，青山夹岸，我的小船从日边驶来...这情景令我诗兴大发！', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/274d4ffc/1-2.jpg')", choices: [ { text: '太累了，先休息吧', isCorrect: false, roast: "如此美景岂能错过！这正是作诗的好时机，怎能轻易放弃？" }, { text: '诗兴大发，立即作诗！', isCorrect: true, nextScenarioId: '1-3', interstitial: { text: '天门山！', startBackgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/2d4a8395/%E6%9C%9B%E5%A4%A9%E9%97%A8%E5%B1%B11.jpg')", backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/2d4a8395/%E6%9C%9B%E5%A4%A9%E9%97%A8%E5%B1%B11.jpg')" }, poem: { title: '望天门山', intro: "天门山的景色令我震撼！一起欣赏这首出蜀第一景吧！", lines: ['天门中断楚江开，碧水东流至此回。', '两岸青山相对出，孤帆一片日边来。'], grade: '（三年级必背，我的山水诗代表作！）', translation: '巍峨的天门山仿佛被长江之水从中间冲开，碧绿的江水东流至此回旋澎湃。两岸的青山相对耸立，一叶孤舟仿佛从日边悠悠驶来。', background: '<p class="mb-4"><strong>创作时间：</strong>唐玄宗开元十三年（公元725年）春夏之交，我25岁。</p><p>这首诗是我青年时期的作品。我初次离开巴蜀，乘船赴江东途中，初次经过安徽当涂的天门山，被其壮丽景色所震撼，于是写下了这首千古名篇。此诗反映了我早年乐观豪迈、向往广阔天地的精神风貌。</p>', interpretation: '看到天门山，我深感震撼！长江仿佛把山都冲开了，江水到这里还回旋激荡。两岸的青山好像在迎接我，而我的小船就像从太阳边驶来！这种初见江东的豪迈之情，令人心潮澎湃！', audio: 'https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/07e21667/7%E6%9C%9B%E5%A4%A9%E9%97%A8%E5%B1%B1.mp3', audioPlaybackRate: 0.8 } } ] }, { id: '1-3', sceneTitle: "庐山奇观：瀑布之美", text: '继续东游，来到了庐山！香炉峰上的瀑布真是壮观！阳光照在上面，紫烟缭绕，瀑布飞流直下...这场景美得如临仙境！我应该...', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/618bfe70/1-3.jpg')", choices: [ { text: '写下千古名句！', isCorrect: true, nextScenarioId: '1-3A', interstitial: { text: '庐山瀑布！', startBackgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/573cd674/%E6%9C%9B%E5%BA%90%E5%B1%B1%E7%80%91%E5%B8%831.jpg')", backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/573cd674/%E6%9C%9B%E5%BA%90%E5%B1%B1%E7%80%91%E5%B8%831.jpg')" }, poem: { title: '望庐山瀑布', intro: "庐山瀑布，壮观到无法形容！一起欣赏这首意境优美的诗！", lines: ['日照香炉生紫烟，遥看瀑布挂前川。', '飞流直下三千尺，疑是银河落九天。'], grade: '（三年级必背，浪漫主义巅峰之作！）', translation: '香炉峰在阳光照射下升起紫色云烟，远远望去，瀑布像一条巨大的白练悬挂在山前。水流从数千尺的高处飞泻而下，让人恍惚觉得是银河从九重天外坠落人间。', background: '<p class="mb-4"><strong>创作时间：</strong>唐玄宗开元十三年（公元725年）左右，我25岁。</p><p>这首诗是我初次出游金陵途中，初游庐山时所作，反映了我青年时代昂扬的精神面貌和对自然的热烈赞美。</p>', interpretation: '当时站在庐山脚下，看到阳光照在香炉峰上，紫色的烟雾升起，远远看去瀑布就像一条白练挂在山前。那水从高处飞泻而下，我突然想：这不就是银河从天上掉下来了吗！这种极致的想象，才配得上庐山瀑布的美！', audio: 'https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/b6ba6955/4%E6%9C%9B%E5%BA%90%E5%B1%B1%E7%80%91%E5%B8%83.mp3', audioPlaybackRate: 0.7 } }, { text: '观赏一番即可', isCorrect: false, roast: "如此震撼的瀑布岂能不写诗？\"飞流直下三千尺\"的千古名句可不能错过！" } ] }, { id: '1-3A', sceneTitle: "山寺奇遇：摘星之楼", text: '游历途中，傍晚来到一座高山上的寺庙。这座寺院的楼真高啊，感觉都快碰到天上的星星了！夜晚站在楼上，满天星辰仿佛触手可及...我该...', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/a4012b26/1-4%EF%BC%881%EF%BC%89.jpg')", choices: [ { text: '赶紧睡觉，明天继续赶路', isCorrect: false, roast: "这么壮观的场景不写诗？手可摘星辰的感觉太妙了，必须记录下来！" }, { text: '写首诗记录这奇妙体验！', isCorrect: true, nextScenarioId: '1-4', interstitial: { text: '山寺奇遇：摘星之楼', startBackgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/a4012b26/1-4%EF%BC%881%EF%BC%89.jpg')", backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/a4012b26/1-4%EF%BC%881%EF%BC%89.jpg')" }, poem: { title: '夜宿山寺', intro: "高楼近星辰，不敢高声语。一起背一下这首充满童趣和想象的小诗！", lines: ['危楼高百尺，手可摘星辰。', '不敢高声语，恐惊天上人。'], grade: '（小学必读，短小精悍的浪漫之作！）', translation: '山上寺院的高楼真高啊，好像有一百尺的样子，人在楼上好像一伸手就可以摘下天上的星星。站在这里，我不敢大声说话，唯恐惊动天上的神仙。', background: '<p class="mb-4"><strong>创作时间：</strong>盛唐时期。</p><p>创作于盛唐时期，描绘的是湖北省黄梅县蔡山上的江心寺（也称峰顶寺）。当地为纪念我，还在原址修建了"摘星楼"。</p>', interpretation: '站在这座高耸入云的山寺楼上，我感觉伸手就能摘到天上的星星！这么高的地方，我都不敢大声说话了，生怕惊扰了天上的神仙。虽然只有短短二十个字，但这种"手可摘星辰"的夸张想象，才是我李白的风格！', audio: 'https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/f07f1c7e/5%E5%A4%9C%E5%AE%BF%E5%B1%B1%E5%AF%BA.mp3', audioPlaybackRate: 0.7 } } ] }, { id: '1-4', sceneTitle: "扬州旅舍：深夜思乡", text: '出蜀一年多了，见识了壮丽山河，现在26岁，正旅居扬州。深夜睡不着，看着窗前的月光，突然想起了家乡...', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/3667c7c0/1-4.jpg')", choices: [ { text: '强迫自己睡觉，不想了', isCorrect: false, roast: "谁说漂泊就不思乡？越是在外，越想家啊！这月光像霜一样，让我想起了故乡..." }, { text: '思念故乡，写首诗吧', isCorrect: true, nextScenarioId: '1-5', interstitial: { text: '想家了', startBackgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/3667c7c0/1-4.jpg')", backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/3667c7c0/1-4.jpg')" }, poem: { title: '静夜思', intro: "深夜难眠，月光如霜。这首诗全中国人都会背，但你知道我写它时的心情吗？", lines: ['床前明月光，疑是地上霜。', '举头望明月，低头思故乡。'], grade: '（一年级就会背，我最经典的作品！）', translation: '床前洒着明亮的月光，我一时疑心像是地上的白霜。抬起头来仰望明月，又低下头默默思念家乡。', background: '<p class="mb-4"><strong>创作时间：</strong>唐玄宗开元十四年（公元726年）的秋天。</p><p>当时我26岁，正旅居扬州。此时的我正处于初次远游求仕的阶段。在一个月明星稀的秋夜，我独居旅舍，仰望皓月，思乡之情油然而生，便写下了这首千古绝句。</p>', interpretation: '这首诗写得很简单，简单到小朋友都能懂。但越简单，越真挚。那天晚上我在扬州旅舍，看到月光洒在床前，一恍惚以为是地上的霜。抬头看月亮，低头就想起了家乡。这种感觉，每个离家的人都懂。', audio: 'https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/e0664159/%E9%9D%99%E5%A4%9C%E6%80%9D.mp3', audioPlaybackRate: 0.7 } } ] }, { id: '1-5', sceneTitle: "安陆十年：走亲访友的日常", text: '27岁时，我在安陆娶了前宰相许圉师的孙女，有了个稳定的"根据地"。接下来十年，我的人生关键词是：干谒（就是不停拜访大佬，求推荐）。虽然求官不顺，但朋友还是交了不少！', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/e9bf487f/1-5.jpg')", choices: [ { text: '求官不顺，但友情无价', isCorrect: true, nextScenarioId: '1-5A', interstitial: { text: '我的好友孟浩然！', startBackgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/78c6feb8/%E9%BB%84%E9%B9%A4%E6%A5%BC%E9%80%81%E5%AD%9F%E6%B5%A9%E7%84%B6%E4%B9%8B%E5%B9%BF%E9%99%B51.jpg')", backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/345f8147/%E9%BB%84%E9%B9%A4%E6%A5%BC%E9%80%81%E5%AD%9F%E6%B5%A9%E7%84%B6%E4%B9%8B%E5%B9%BF%E9%99%B52.jpg')" }, poem: { title: '黄鹤楼送孟浩然之广陵', intro: "730年，我30岁，在黄鹤楼送别好友孟浩然。一起欣赏这首送别经典！", lines: ['故人西辞黄鹤楼，烟花三月下扬州。', '孤帆远影碧空尽，唯见长江天际流。'], grade: '（三年级必背，经典送别诗！）', translation: '老朋友在黄鹤楼向我辞别，在柳絮如烟、繁花似锦的阳春三月去扬州远游。友人的孤船帆影渐渐远去，消失在碧空的尽头，只看见滚滚长江水向天际奔流。', background: '<p class="mb-4"><strong>创作时间：</strong>唐玄宗开元十八年（730年）三月。</p><p>当时，我寓居湖北安陆，与年长我十二岁、已诗名满天下的孟浩然结为挚友。孟浩然欲东下广陵（今江苏扬州），我在江夏（今武汉市武昌）的黄鹤楼为其饯行，目送友人乘舟远去后，写下了这首深情绵邈的诗篇。</p>', interpretation: '孟浩然是我很敬重的好友，比我大12岁。烟花三月，正是最美的季节，他要去扬州。我站在黄鹤楼上目送他离去，看着孤帆的影子消失在碧空尽头，只剩长江水滚滚东流。这种"目送友人，心随船去"的感觉，很复杂，有不舍，也有祝福。', audio: 'https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/999f260b/6%E9%BB%84%E9%B9%A4%E6%A5%BC%E9%80%81%E5%AD%9F%E6%B5%A9%E7%84%B6%E4%B9%8B%E5%B9%BF%E9%99%B5.mp3', audioPlaybackRate: 0.7 } }, { text: '心灰意冷，不再交友', isCorrect: false, roast: "不交友？那我这十年做什么了？虽然求官不顺，但我结交了许多好友啊！写诗送别才是我的日常！" } ] }, { id: '1-5A', sceneTitle: "桃花潭畔：真挚友情", text: '又过了几年，754年，好友汪伦邀请我去泾县做客。这家伙太有意思了！用"十里桃花""万家酒店"把我骗来，结果是潭名和姓氏！但我一点不生气，反而很开心。今天要离开了，汪伦又来送我...', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/f5044e3f/%E8%B5%A0%E6%B1%AA%E4%BC%A62.jpg')", choices: [ { text: '简单道别就走', isCorrect: false, roast: "简单道别？汪伦的情谊这么深，我必须写首诗来回应他！" }, { text: '听到踏歌声，深受感动！', isCorrect: true, nextScenarioId: '1-6', interstitial: { text: '汪伦请我做客！十里桃花！万家酒店！', startBackgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/50aca6ac/%E8%B5%A0%E6%B1%AA%E4%BC%A63.jpg')", backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/bf058035/%E8%B5%A0%E6%B1%AA%E4%BC%A64.jpg')" }, poem: { title: '赠汪伦', intro: "汪伦这家伙太有意思了！虽然用计把我骗来，但我一点不生气。来，感受一下这份真挚的友情！", lines: ['李白乘舟将欲行，忽闻岸上踏歌声。', '桃花潭水深千尺，不及汪伦送我情。'], grade: '（四年级必背，真挚友情的代表作！）', translation: '我正乘船将要离开，忽然听见岸上传来踏着节拍的歌声。即使桃花潭的水有一千尺那么深，也比不上汪伦送别我时的深情。', background: '<p class="mb-4"><strong>创作时间：</strong>唐玄宗天宝十三载至十四载（754-755年）之间。</p><p>这首诗的诞生源于一段有趣的轶事。汪伦是泾川（今安徽泾县）的一位豪士，他十分仰慕我，于是写信邀请我前来做客。信中巧妙地写道："先生好游乎？此地有十里桃花。先生好饮乎？此地有万家酒店。"我欣然而至，才发现"十里桃花"实为潭水名，并无十里桃花；"万家酒店"则是因酒店主人姓万。我听后非但不以为意，反而被汪伦的盛情和风趣所打动。小住几日后，当我乘船即将离开时，汪伦踏歌赶来送行，我深受感动，写下了这首千古名篇。</p>', interpretation: '我正准备离开，突然听到岸上传来踏歌声，原来是汪伦来送我了！桃花潭的水虽然有千尺深，但也比不上汪伦对我的情谊深厚！这种直接用朋友名字入诗的写法，在当时可是很大胆的，但这才能表达我们真挚的友情！', audio: 'https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/cc3e0c87/3%E8%B5%A0%E6%B1%AA%E4%BC%A6.mp3', audioPlaybackRate: 0.7 } } ] }, { id: '1-6', sceneTitle: "洛城听笛：思乡之夜", text: '734年春天的一个夜晚，我正客居洛阳。万籁俱寂时，突然听到不知从哪里传来的笛声，是《折柳》曲...这熟悉的曲调，让我...', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/05435825/1-6.jpg')", choices: [ { text: '笛声扰人，赶紧睡觉', isCorrect: false, roast: "扰人？这笛声明明触动了我的心弦！《折柳》啊，古人折柳赠别，这一听就勾起思乡之情了..." }, { text: '笛声动人，思念故乡', isCorrect: true, nextScenarioId: '2-1', interstitial: { text: '笛声动人，思念故乡！', startBackgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/93661807/%E6%98%A5%E5%A4%9C%E6%B4%9B%E5%9F%8E%E9%97%BB%E7%AC%9B1.jpg')", backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/7437e0be/%E6%98%A5%E5%A4%9C%E6%B4%9B%E5%9F%8E%E9%97%BB%E7%AC%9B4.jpg')" }, poem: { title: '春夜洛城闻笛', intro: "深夜的笛声，最能触动旅人的心。来，体会一下这种'何人不起故园情'的感觉！", lines: ['谁家玉笛暗飞声，散入春风满洛城。', '此夜曲中闻折柳，何人不起故园情。'], grade: '（七年级必背，思乡名作！）', translation: '不知是谁家的玉笛在夜里悄悄吹响，笛声随着春风飘散，弥漫了整个洛阳城。今夜的曲调中听到了《折柳》的曲子，哪一个人听了不会生起思念故乡的情怀呢？', background: '<p class="mb-4"><strong>创作时间：</strong>唐玄宗开元十余年（约725—730）春夜，我在洛阳所作；时年二十余岁。</p><p>当时我正值青壮年，客居东都洛阳。在唐代，洛阳是极为繁华的都市。一个万籁俱寂的春夜，或许正在客栈中读书或闲坐的诗人，偶然被一阵不知从何处飘来的笛声触动，思乡之情油然而生，便写下了这首传世名篇。</p>', interpretation: '那天晚上，不知谁家的玉笛在暗中吹响，笛声随着春风飘散，仿佛充满了整个洛阳城。我听出来了，这是《折柳》曲啊！听到这个曲子，哪个客居他乡的人不会想起故乡呢？这种"推己及人"的感受，比直接说"我想家"更动人。', audio: 'https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/3aa1baae/12%E6%98%A5%E5%A4%9C%E6%B4%9B%E5%9F%8E%E9%97%BB%E7%AC%9B.mp3', audioPlaybackRate: 0.7 } } ] } ] }, { scenarios: [ { id: 'stage-2-map', sceneTitle: "第二阶段：长安岁月", text: '', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/c655519e/%E8%B7%AF%E7%BA%BF2.jpg')", isMapScene: true, choices: [ { text: '开启', isCorrect: true, nextScenarioId: '2-1' } ] }, { id: '2-1', sceneTitle: "终于等到这一天！", text: '终于等到这一天了！42岁的我，得到了道士吴筠、玉真公主、还有"谪仙人"贺知章的联手推荐，唐玄宗看了我的诗赋，决定召我入京！此时此刻，我的心情是...', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/a86d629e/2-1.jpg')", choices: [ { text: '保持冷静，低调入京', isCorrect: false, roast: "低调？这种时刻怎能低调！我要\"仰天大笑出门去\"才对！" }, { text: '仰天大笑！我李白要出头了！', isCorrect: true, nextScenarioId: '2-2', interstitial: { text: '仰天大笑出门去，我辈岂是蓬蒿人！', startBackgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/a86d629e/2-1.jpg')", backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/a86d629e/2-1.jpg')" } } ] }, { id: '2-2', sceneTitle: "长安三年：理想VS现实", text: '入京后我成了翰林学士，陪皇帝写写诗、喝喝酒。但...这不是我想要的啊！我要的是"济苍生、安社稷"，不是当个"御用诗人"！更糟糕的是，我的狂放性格得罪了高力士、杨国忠这些权贵...', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/36271b8c/2-2.jpg')", choices: [ { text: '继续保持本色，不改初心', isCorrect: true, nextScenarioId: '2-3', interstitial: { text: '入仕难呀！', startBackgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/3a059bc3/%E8%A1%8C%E8%B7%AF%E9%9A%BE3.jpg')", backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/8cc0df75/%E8%A1%8C%E8%B7%AF%E9%9A%BE4.jpg')" }, poem: { title: '行路难·其一', intro: "长安三年，理想破灭。但我李白从不认输！感受一下我的不屈斗志！", lines: ['金樽清酒斗十千，玉盘珍羞直万钱。', '停杯投箸不能食，拔剑四顾心茫然。', '欲渡黄河冰塞川，将登太行雪满山。', '闲来垂钓碧溪上，忽复乘舟梦日边。', '行路难！行路难！多歧路，今安在？', '长风破浪会有时，直挂云帆济沧海。'], grade: '（七年级必背，永不放弃的宣言！）', translation: '金杯中的美酒一斗价值十千，玉盘里的精美菜肴值万钱。心中郁闷，我放下杯子不愿饮，拔出宝剑环顾四周心绪茫然。想渡黄河，冰雪却冻封了河川；想登太行山，风雪却迷漫了山颠。当年姜太公在溪边垂钓，伊尹乘船梦日才得重用。行路难啊行路难！岔路这么多，如今身在何处？总会有乘风破浪的那一天，高高挂起云帆渡过沧海！', background: '<p class="mb-4"><strong>创作时间：</strong>唐玄宗天宝初年（约744—745），我入长安供奉翰林不久、仕途受挫所作；时年四十出头。</p><p>当时，我应诏入长安担任翰林供奉，本以为能一展抱负，却因遭受权臣谗毁，被唐玄宗"赐金放还"，变相地被逐出了长安。这首诗便是在我离开长安，朋友们为我设宴饯行时所作，抒发了我在政治道路上遭遇艰难后的深沉感慨。</p>', interpretation: '这首诗是我政治理想破灭后写的。虽然眼前满是美酒佳肴，但我却吃不下，心里茫然得很。人生的路真难走啊！但最后我还是要说：总有一天，我会乘风破浪，扬帆远航！这就是我李白的态度！', audio: 'https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/58f8d650/15%E8%A1%8C%E8%B7%AF%E9%9A%BE.mp3', audioPlaybackRate: 0.7 } }, { text: '改变性格，讨好权贵', isCorrect: false, roast: "让我李白低头？让我圆滑世故？我宁可不做这官！\"安能摧眉折腰事权贵\"，这就是我的态度！" } ] }, { id: '2-3', sceneTitle: "赐金放还：离开还是留下？", text: '744年春天，皇帝"赐金放还"，说白了就是"给你点钱，你可以走了"。我在长安的三年梦碎了...我该...', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/478eb5f2/2-3_.jpg')", choices: [ { text: '继续留在长安找机会', isCorrect: false, roast: "罢了罢了，这里不是我的舞台。天下如此之大，我要去更广阔的天地！" }, { text: '离开长安，重新漫游', isCorrect: true, nextScenarioId: '3-1', interstitial: { text: '入仕难呀！', startBackgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/a6d3bed3/%E8%9C%80%E9%81%93%E9%9A%BE1.jpg')", backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/a6d3bed3/%E8%9C%80%E9%81%93%E9%9A%BE1.jpg')" }, poem: { title: '蜀道难', intro: "离开长安后，我写下了这首恢宏的代表作。一起欣赏这首经典之作！", lines: ['噫吁嚱，危乎高哉！', '蜀道之难，难于上青天！', '……', '侧身西望长咨嗟！'], grade: '（高中必背，我的巅峰之作！）', translation: '啊呀呀，多么高多么险啊！蜀道之难，比登上青天还难！全诗节选最后，蜀道之难，简直难于上青天，侧身向西望去，只有长长地叹息啊！', background: '<p class="mb-4"><strong>创作时间：</strong>唐玄宗开元末至天宝初（约742—744），我或在由关中东出时作；年约四十上下。</p><p>这首诗是我为送友人王炎入蜀而作。诗中极力描绘蜀道的艰险和环境的可怖，既表达了对此行安危的深切担忧，也暗含了对世路艰难、功业难成的感慨。我也借用了乐府古题《蜀道难》的传统寓意。古辞常以蜀道险阻寓含"功业难成"之意。结合我当时初入长安追求功名却失意的境遇，抒发其对仕途坎坷的悲愤之情。</p>', interpretation: '这首诗写的虽然是蜀道的艰险，但其实也暗含着我对人生道路、仕途之路的感慨。蜀道这么难走，就像我的人生一样啊！但越是险峻，越能显出我的气魄！', audio: 'https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/86146144/17%E8%9C%80%E9%81%93%E9%9A%BE.mp3', audioPlaybackRate: 0.7 } } ] } ] }, { scenarios: [ { id: 'stage-3-map', sceneTitle: "第三阶段：再次漫游", text: '', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/a84b816e/%E8%B7%AF%E7%BA%BF3.jpg')", isMapScene: true, choices: [ { text: '开启', isCorrect: true, nextScenarioId: '3-1' } ] }, { id: '3-1', sceneTitle: "千古佳话：李杜相逢", text: '744年，我在洛阳遇到了一个年轻诗人，名叫杜甫，正准备去长安。这位才子十分敬重我，我们一见如故！我应该...', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/cde8ed73/3-1.jpg')", choices: [ { text: '结伴同游！论诗论道！', isCorrect: true, nextScenarioId: '3-1A', interstitial: { text: '李杜相逢，千古佳话！一起游历梁宋去！', startBackgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/cde8ed73/3-1.jpg')", backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/cde8ed73/3-1.jpg')" } }, { text: '客气一番就告辞', isCorrect: false, roast: "这可是杜甫啊！后世把我俩并称\"李杜\"的挚友！怎能轻易分别，必须结伴同游！" } ] }, { id: '3-1A', sceneTitle: "青山送别：情深意长", text: '离开长安后的这些年，我四处漫游，结交了不少朋友。今天又要送别一位好友了，他要去远行。青山横在城北，白水绕着东城...离别总是这样让人伤感，但朋友的前程我还是要祝福啊！', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/a181c3c0/%E9%80%81%E5%8F%8B%E4%BA%BA2.jpg')", choices: [ { text: '默默离开，不说再见', isCorrect: false, roast: "怎么能不告别呢！朋友一场，必须写首诗送别，表达我的情谊！" }, { text: '写诗送别，祝福远行！', isCorrect: true, nextScenarioId: '3-2', interstitial: { text: '青山送别：情深意长！', startBackgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/f1545d06/%E9%80%81%E5%8F%8B%E4%BA%BA3.jpg')", backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/001a51fe/%E9%80%81%E5%8F%8B%E4%BA%BA4.jpg')" }, poem: { title: '送友人', intro: "青山送别，浮云游子。来，体会一下这首情深意长的送别诗！", lines: ['青山横北郭，白水绕东城。', '此地一为别，孤蓬万里征。', '浮云游子意，落日故人情。', '挥手自兹去，萧萧班马鸣。'], grade: '（七年级必背，送别诗的经典！）', translation: '北边群山横卧城外，清澈的河水环绕东城。在这里与你一别，你像孤蓬将要踏上万里征程。浮云像游子的心境，落日像故人的深情。自此挥手分别而去，只听得那离群的马儿萧萧嘶鸣。', background: '<p class="mb-4"><strong>创作时间：</strong>唐玄宗开元末至天宝初（约742—744）间，我于帝京送别友人时作；我四十出头。</p><p>此诗是我在安徽宣城为友人送行时所作，当地甚至因此将一座桥改名为"别士桥"以作纪念。</p>', interpretation: '这首诗是我在宣城送别一位好友时写的。青山横在北面，白水绕着东城，这里一别之后，朋友就要像孤蓬一样万里漂泊了。天上的浮云就像游子飘忽不定的心，落日的余晖就像我这个老朋友的深情。挥手告别后，只听到那匹离群的马在萧萧长鸣。这种借景抒情的手法，把离别之情写得深沉而含蓄。', audio: 'https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/d57a40a7/14%E9%80%81%E5%8F%8B%E4%BA%BA.mp3', audioPlaybackRate: 0.7 } } ] }, { id: '3-2', sceneTitle: "梦游仙境：天姥山奇遇", text: '745年，我准备南下吴越漫游。临行前想写首诗留给东鲁的朋友们，抒发一下我心中的块垒。长安的经历让我明白了一个道理...', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/d17ff635/3-2.jpg')", choices: [ { text: '还是要继续去巴结权贵', isCorrect: false, roast: "巴结权贵？绝不可能！\"安能摧眉折腰事权贵，使我不得开心颜\"！我李白绝不做这种事！" }, { text: '绝不向权贵低头！追求自由！', isCorrect: true, nextScenarioId: '3-3', interstitial: { text: '梦游天姥吟留别！', startBackgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/d17ff635/3-2.jpg')", backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/a4094d63/%E6%A2%A6%E6%B8%B8%E5%A4%A9%E5%A7%A5%E5%90%9F%E7%95%99%E5%88%AB2.jpg')" }, poem: { title: '梦游天姥吟留别', intro: "这首诗是我浪漫主义的巅峰之作！通过梦游仙境，表达我的人生态度。感受一下这震撼的结尾！", lines: ['（节选）', '安能摧眉折腰事权贵，使我不得开心颜！'], grade: '（高中必背，浪漫主义的典范！）', translation: '（节选译文）我怎么能够低头弯腰侍奉权贵，使自己不能舒心畅意、开颜欢笑呢！', background: '<p class="mb-4"><strong>创作时间：</strong>唐玄宗天宝三载（744）前后，我在江东留别诸友时所作；时年约四十三岁。</p><p>此诗作于我人生的重要转折点。唐玄宗天宝三载（744年），我因在长安遭受权贵排挤，被玄宗"赐金放还"，其"由布衣而卿相"的政治理想彻底破灭。这是他政治上一次重大失败。之后我回到东鲁（今山东）家中，于天宝四载或五载（745或746年）秋末，决定南下漫游吴越（今江浙一带）。临行前，我写下了这首描绘梦中游历天姥山（在今浙江绍兴新昌县）的诗，留给东鲁的朋友们，既为留别，也借此一吐胸中块垒。我选择天姥山作为吟咏对象，一方面因为我青年时期就向往浙东山水，另一方面也深受我所仰慕的南朝诗人谢灵运的影响（诗中提到"谢公宿处"、"脚著谢公屐"）。同时，天姥山在唐代是道教胜地，这与我当时接受道箓、成为一名道士的心境也相契合。</p>', interpretation: '这首诗我写了一个梦，梦到自己游历天姥山，见到了神仙世界。但梦醒后，一切都是空的。人生不就是这样吗？既然如此，我为什么要向权贵低头？我宁愿放白鹿青崖间，游历名山，也不要"摧眉折腰事权贵"！这就是我李白的骨气！', audio: 'https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/7582cee1/16%E6%A2%A6%E6%B8%B8%E5%A4%A9%E5%A7%A5%E5%90%9F%E7%95%99%E5%88%AB.mp3', audioPlaybackRate: 0.7 } } ] }, { id: '3-3', sceneTitle: "三人同游 & 求仙访道", text: '我和杜甫在梁宋又遇到了边塞诗人高适，三位诗人一起游历，这真是中国文学史上的千古盛事！除了写诗，我越来越迷恋道教，现在我应该...', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/70b06842/3-3.jpg')", choices: [ { text: '专心求仙，不写诗了', isCorrect: false, roast: "求仙归求仙，诗还是要写的！而且这个阶段正是我诗歌创作的巅峰时期！" }, { text: '求仙访道的同时，诗歌创作达到巅峰', isCorrect: true, nextScenarioId: '3-3A', interstitial: { text: '将进酒！', startBackgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/36cc5019/%E5%B0%86%E8%BF%9B%E9%85%921.jpg')", backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/0b8e9f63/%E5%B0%86%E8%BF%9B%E9%85%922.jpg')" }, poem: { title: '将进酒', intro: "人生得意须尽欢！这首诗是我酣饮时写下的巅峰之作，来，一起感受这豪放的激情！", lines: ['君不见，黄河之水天上来，奔流到海不复回。', '人生得意须尽欢，莫使金樽空对月。', '天生我材必有用，千金散尽还复来。', '……', '与尔同销万古愁。'], grade: '（高中必背，千古第一劝酒诗！）', translation: '你难道没有看见，黄河之水从天上奔腾而来，波涛滚滚直奔东海不回还。人生得意时要尽情享受欢乐，不要让金杯空对明月。我生来就一定有用处，千金散尽还会重新再来......让我们一起消解这万古长愁！', background: '<p class="mb-4"><strong>创作时间：</strong>唐玄宗天宝三载（744）前后，长安或东都酒宴间所作；我约四十三岁。</p><p>这首诗的创作与我的人生低谷密切相关。唐玄宗天宝初年，我因道士吴筠推荐，被召入长安供奉翰林，但不久便遭受权贵谗毁，于天宝三载（744年）被唐玄宗"赐金放还"，实质上是变相地被逐出了政治中心。此诗约作于天宝十一载（752年），当时我与友人岑勋（岑夫子）、元丹丘（丹丘生）在嵩山友人元丹丘的颍阳山居相聚。距离我离开长安已近八年，怀揣"用世之才"却遭遇不公，心中积郁了深广的忧愤。在这次宴饮中，酒兴激发诗情，成就了这篇旷世名作。</p>', interpretation: '这首诗是我和朋友们畅饮时写的。人生苦短，要及时行乐！虽然我在仕途上不顺，但"天生我材必有用"！什么功名利禄，都抵不过这一刻的畅快！把马和貂皮大衣都拿去换酒，今朝有酒今朝醉！', audio: 'https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/b43ff9bd/18%E5%B0%86%E8%BF%9B%E9%85%92.mp3', audioPlaybackRate: 0.7 } } ] }, { id: '3-3A', sceneTitle: "忧国之思：月亮的隐喻", text: '酣畅淋漓地喝完酒，我望着天上的明月，想起了小时候的自己。但这些年，我看到了太多朝政的昏暗...明月何时变得这般晦暗？', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/7fe1aa84/%E5%8F%A4%E6%9C%97%E6%9C%88%E8%A1%8C1.jpg')", choices: [ { text: '只管喝酒，不管国事', isCorrect: false, roast: "不管国事？我李白心忧天下！看到朝政昏暗，我怎能不痛心？" }, { text: '借月亮暗讽朝政腐败', isCorrect: true, nextScenarioId: '3-4', interstitial: { text: '古朗月行', startBackgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/7fe1aa84/%E5%8F%A4%E6%9C%97%E6%9C%88%E8%A1%8C1.jpg')", backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/afb774dd/%E5%8F%A4%E6%9C%97%E6%9C%88%E8%A1%8C2.jpg')" }, poem: { title: '古朗月行（节选）', intro: "这是安史之乱前夕，我借月亮的变化，暗讽朝政的腐败。小学课本只选了前四句童趣的部分，但全诗其实很深沉...", lines: ['小时不识月，呼作白玉盘。', '又疑瑶台镜，飞在青云端。'], grade: '（三年级必背（节选），但全诗寓意深远！）', translation: '小时候我不认识天上的月亮，直接就叫它"白玉盘"。又怀疑那是仙人瑶台上的明镜，飞到了高高的云层之端。', background: '<p class="mb-4"><strong>创作时间：</strong>唐玄宗天宝末年，安史之乱爆发前夜。</p><p>乐府古题：《古朗月行》是乐府旧题，属于《杂曲歌辞》。我沿用古题，但在内容和立意上进行了全新的创作。全诗的深意：需要了解的是，这四句轻松愉快的节选只是全诗的序曲。后续诗句中，皎洁的明月逐渐被蟾蜍侵蚀而变得晦暗不明，我的情绪也从开始的愉悦欣赏转为忧愤和痛心。这首诗创作于唐玄宗天宝末年，安史之乱爆发前夜。我是借用月亮的圆缺变化，以比兴手法隐喻当时朝政的昏暗，表达了对国家前途的深深忧虑。</p>', interpretation: '小时候看月亮，觉得它像白玉盘，像瑶台上的镜子，多美啊！但现在呢？月亮被蟾蜍侵蚀，变得残缺昏暗。这其实是我在暗喻唐朝的国运啊！盛世不再，朝政昏暗，我这颗心都快碎了...', audio: 'https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/6e577935/2%E5%8F%A4%E6%9C%97%E6%9C%88%E8%A1%8C.mp3', audioPlaybackRate: 0.7 } } ] }, { id: '3-4', sceneTitle: "醉卧山水间", text: '744-755年这些年，我四处游历，写诗、喝酒、访道，过得很潇洒。但内心深处，其实还是有些"不称意"的，毕竟理想还没实现...我该如何面对？', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/3bcbe33d/3-4.jpg')", choices: [ { text: '抽刀断水水更流，举杯消愁愁更愁', isCorrect: true, nextScenarioId: '3-4A', interstitial: { text: '宣州谢脁楼饯别校书叔云！', startBackgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/3bcbe33d/3-4.jpg')", backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/3bcbe33d/3-4.jpg')" }, poem: { title: '宣州谢脁楼饯别校书叔云', intro: "人生不如意事十之八九，但我还是要喝酒、写诗、活下去。来，体会一下这种复杂心情！", lines: ['（节选）', '抽刀断水水更流，举杯消愁愁更愁。', '人生在世不称意，明朝散发弄扁舟。'], grade: '（高中选读，矛盾与潇洒并存！）', translation: '（节选译文）抽刀想要斩断流水，水却流得更急；举杯想要消解愁绪，愁却更加深重。人生在世不能称心如意，不如明天就披散头发，乘一叶扁舟在江湖中漂流。', background: '<p class="mb-4"><strong>创作时间：</strong>唐玄宗天宝十二年（公元753年）秋，我在宣州（今安徽宣城）送别族叔李云（字华阳）时所作。</p><p>这首诗作于我在宣州做官的李云离任之际。此时距离我离开长安已近十年，虽然我四处漫游、放浪形骸，但心中的理想抱负始终未能实现，积郁已久的愁苦在这次送别中爆发出来。</p>', interpretation: '这首诗是我在宣城送别族叔李云时写的。我想用刀把水砍断，但水还是继续流；想用酒浇愁，结果愁更愁了。人生在世不如意的事太多了，算了，明天就放开头发，驾着小船漂泊江湖吧！这就是我的态度：既矛盾，又潇洒。' } }, { text: '彻底放弃理想，躺平算了', isCorrect: false, roast: "放弃？我李白从来没真正放弃过！只是换个方式活着罢了。'明朝散发弄扁舟'也是一种态度！" } ] }, { id: '3-4A', sceneTitle: "独坐敬亭山：孤独的相知", text: '在宣城的日子，我常常一个人坐在敬亭山上。众鸟高飞远去，孤云也悠然飘散...整个世界仿佛只剩下我和这座山...', backgroundImage: "url('libai-jingtingshan-4.jpg')", choices: [ { text: '太孤独了，下山找人去', isCorrect: false, roast: "孤独？有时候孤独也是一种境界。只有敬亭山懂我的心..." }, { text: '与敬亭山相看两不厌', isCorrect: true, nextScenarioId: '3-5', interstitial: { text: '独坐敬亭山！', startBackgroundImage: "url('libai-jingtingshan-4.jpg')", backgroundImage: "url('libai-jingtingshan-1.jpg')" }, poem: { title: '独坐敬亭山', intro: "一个人坐在敬亭山上，感受那种深深的孤独。这首诗虽短，但道尽了我的寂寞...", lines: ['众鸟高飞尽，孤云独去闲。', '相看两不厌，只有敬亭山。'], grade: '（四年级必背，孤独与相知的诗篇！）', translation: '众鸟都高飞远去，孤云也悠然飘散。我与敬亭山对视彼此都看不厌，仿佛只有它与我相知相守。', background: '<p class="mb-4"><strong>创作时间：</strong>盛唐（约公元753年或761年）。</p><p>此时我因仕途失意离开长安已近十年，长期漂泊四方。我南下宣城，寄情山水，以排遣怀才不遇的孤寂苦闷，《独坐敬亭山》便是此阶段的产物。</p>', interpretation: '坐在敬亭山上，看着鸟儿都飞走了，云也飘散了，整个世界就剩下我和这座山。我看着它，它也看着我，谁都不觉得厌倦。这种"相看两不厌"的感觉，是因为只有这座山能理解我的孤独和寂寞啊！', audio: 'libai-jingtingshan.mp3', audioPlaybackRate: 0.7 } } ] }, { id: '3-5', sceneTitle: "得知友人遭贬：托月传情", text: '754年，我在扬州一带听说好友王昌龄被贬到龙标（今湖南）当县尉，路途遥远又偏僻。我很担心他，但又不能陪他去...我该...', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/7b45b5cc/3-5.jpg')", choices: [ { text: '算了，天各一方，各安天命吧', isCorrect: false, roast: "天各一方？朋友有难，我怎么能不关心！虽然不能陪他，但至少要写首诗寄过去，表达我的关心和慰问啊！" }, { text: '寄诗慰问，托明月传情', isCorrect: true, nextScenarioId: '4-1', interstitial: { text: '我的好友被贬了！', startBackgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/2040473e/%E9%97%BB%E7%8E%8B%E6%98%8C%E9%BE%84%E5%B7%A6%E8%BF%81%E9%BE%99%E6%A0%87%E9%81%A5%E6%9C%89%E6%AD%A4%E5%AF%841.jpg')", backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/2040473e/%E9%97%BB%E7%8E%8B%E6%98%8C%E9%BE%84%E5%B7%A6%E8%BF%81%E9%BE%99%E6%A0%87%E9%81%A5%E6%9C%89%E6%AD%A4%E5%AF%841.jpg')" }, poem: { title: '闻王昌龄左迁龙标遥有此寄', intro: "朋友被贬到遥远的地方，我只能把忧愁寄托给明月。来，感受这份深情！", lines: ['杨花落尽子规啼，闻道龙标过五溪。', '我寄愁心与明月，随君直到夜郎西。'], grade: '（七年级必背，友情与思念！）', translation: '在柳絮落尽、杜鹃鸟啼叫的时候，听说您被贬为龙标尉，赴任路途偏远，要经过五溪。我把我的忧愁之心寄托给明月，希望它能一直陪伴您到夜郎以西。', background: '<p class="mb-4"><strong>创作时间：</strong>唐玄宗天宝末（约公元754年前后），我闻王昌龄贬谪龙标（今湖南沅陵一带）而作；我约五十三岁。</p><p>这首诗的诞生，源于我对好友王昌龄遭遇的深切关怀。当时，王昌龄从江宁丞被贬至更为偏远的龙标（今湖南洪江）担任县尉。我在扬州一带听闻此讯，心中充满了对友人长途跋涉的担忧和对其怀才不遇的愤懑与同情，于是写下了这首充满深情的诗篇，从远方寄给他，以表达慰藉。</p>', interpretation: '听说王昌龄被贬时，正是暮春时节，杨花飘零，杜鹃鸟啼，本来就很伤感。他要去的地方还要经过五溪，路途艰险。我虽然不能陪他，但可以把我的愁心寄托给明月啊！让明月一直陪伴着他，到夜郎以西。这种想象，是不是很浪漫？', audio: 'https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/fb8d4e3f/10%E9%97%BB%E7%8E%8B%E6%98%8C%E9%BE%84%E5%B7%A6%E8%BF%81%E9%BE%99%E6%A0%87%E9%81%A5%E6%9C%89%E6%AD%A4%E5%AF%84.mp3', audioPlaybackRate: 0.7 } } ] } ] }, { scenarios: [ { id: 'stage-4-map', sceneTitle: "第四阶段：晚年漂泊", text: '', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/8cb4aa79/%E8%B7%AF%E7%BA%BF4.jpg')", isMapScene: true, choices: [ { text: '开启', isCorrect: true, nextScenarioId: '4-1' } ] }, { id: '4-1', sceneTitle: "天下大乱：安史之乱爆发", text: '755年，安史之乱爆发了！天下大乱，我带着家人逃到庐山避难。正当我不知该怎么办时，永王李璘三次征召我入幕府，说要平定叛乱。这是个报效国家的机会啊！我该...', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/fec4b0dd/4-1.jpg')", choices: [ { text: '加入永王幕府，报效国家！', isCorrect: true, nextScenarioId: '4-2', interstitial: { text: '国家有难，我李白岂能袖手旁观！', startBackgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/fec4b0dd/4-1.jpg')", backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/fec4b0dd/4-1.jpg')" } }, { text: '继续隐居，不管世事', isCorrect: false, roast: "隐居？国家都这样了，我李白怎么能袖手旁观！这是我实现理想的机会啊！" } ] }, { id: '4-2', sceneTitle: "人生最大的劫难：站错队了", text: '糟糕了！没想到永王李璘竟是与唐肃宗争夺帝位，很快就兵败被杀了。我因"附逆"之罪被关进了浔阳监狱，还被判流放夜郎（今天的贵州）。我这是...遭遇了人生最大的劫难啊！', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/0869ca79/4-2.jpg')", choices: [ { text: '绝望，放弃人生', isCorrect: false, roast: "虽然境况凄惨，但我李白不能倒下！也许还会有转机！" }, { text: '接受现实，前往流放地', isCorrect: true, nextScenarioId: '4-3', interstitial: { text: '可恶被捕了！', startBackgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/0869ca79/4-2.jpg')", backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/0869ca79/4-2.jpg')" } } ] }, { id: '4-3', sceneTitle: "绝处逢生：中途遇赦", text: '759年，我被流放途中走到白帝城时，突然收到大赦令！朝廷因为关中大旱而大赦天下，我被赦免了！这感觉就像...', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/3e0e96fd/%E6%97%A9%E5%8F%91%E7%99%BD%E5%B8%9D%E5%9F%8E1.jpg')", choices: [ { text: '淡定，平静接受', isCorrect: false, roast: "平静？我的心早已飞向江陵了！\"千里江陵一日还\"的那种快乐，难以言表！" }, { text: '狂喜！立即返舟东下！', isCorrect: true, nextScenarioId: '4-4', interstitial: { text: '好耶，被赦免了！', startBackgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/7bd52296/%E6%97%A9%E5%8F%91%E7%99%BD%E5%B8%9D%E5%9F%8E4.jpg')", backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/ee5fb420/4-3.jpg')" }, poem: { title: '早发白帝城', intro: "遇赦的喜悦让我写下了这首欢快的诗！来，一起感受我的激动心情！", lines: ['朝辞白帝彩云间，千里江陵一日还。', '两岸猿声啼不住，轻舟已过万重山。'], grade: '（二年级必背，最快乐的一首诗！）', translation: '清晨告别了彩云间高耸的白帝城，千里之遥的江陵一天就可以到达。两岸猿猴的叫声不断回荡不绝，轻快的小船已经驶过了重重叠叠的山峦。', background: '<p class="mb-4"><strong>创作时间：</strong>唐肃宗乾元二年（759年）春。</p><p>此诗的背景极为特殊，了解后才能更深切体会诗中那份按捺不住的喜悦。公元759年，我因卷入永王李璘的政治风波，以"附逆"之罪被流放夜郎（今贵州一带），这对于时年58岁的我来说，无疑是一次沉重的打击。然而，当我西行至白帝城（今重庆奉节）时，突然传来了朝廷大赦天下的消息。绝处逢生的我惊喜交加，立即调转船头，顺流东下，返回江陵（今湖北荆州）。这首诗便是在这归途中所作，记录了我从人生谷底瞬间跃升后的畅快心情。</p>', interpretation: '这首诗是我这辈子写得最轻快的一首！早上从白帝城出发，感觉一天就能到千里外的江陵。两岸的猿声还在啼叫，我的轻舟已经飞过了万重山！这种劫后余生的喜悦，真是无以言表！', audio: 'https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/04adc77f/8%E6%97%A9%E5%8F%91%E7%99%BD%E5%B8%9D%E5%9F%8E.mp3', audioPlaybackRate: 0.7 } } ] }, { id: '4-4', sceneTitle: "晚年漂泊与传奇谢幕", text: '遇赦后，我在长江中下游一带漂泊，生活困顿，最后投靠族叔李阳冰。762年，我病重了，生命即将走到尽头。回首一生，我写下了千首诗篇，游历了万里河山，虽未实现"济苍生、安社稷"的理想，但也不负此生了...', backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/77bb10b2/4-4.jpg')", choices: [ { text: '醉入水中捉月而死（传说版）', isCorrect: true, nextScenarioId: null, interstitial: { text: '传说中，李白醉酒后在江中捉月，化作了一个浪漫的传奇...', startBackgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/77bb10b2/4-4.jpg')", backgroundImage: "url('https://otf-pub-cdn.ourteacher.cc/ourai-admin/assets/77bb10b2/4-4.jpg')" } }, { text: '平静地病逝（现实版）', isCorrect: false, roast: "虽然史实是病逝，但'醉入水中捉月'的传说更符合我李白的浪漫气质啊！就让这个美丽的传说流传下去吧！" } ] } ] }
+    ];
+    
+    window.appState = { currentIndex: 0, currentBg: '' }; // BGM state removed
+    let scenarioTimeline = [];
+    let typewriterTimer = null;
+    const startScreen = document.getElementById('start-screen'); const startBtn = document.getElementById('start-btn'); const catalogScreen = document.getElementById('catalog-screen'); const catalogContent = document.getElementById('catalog-content'); const catalogStartBtn = document.getElementById('catalog-start-btn'); const catalogCloseBtn = document.getElementById('catalog-close-btn'); const catalogBackBtn = document.getElementById('catalog-back-btn'); const stageNav = document.getElementById('stage-nav'); const navContainer = document.getElementById('nav-container'); const bgLayer1 = document.getElementById('bg-layer-1'); const bgLayer2 = document.getElementById('bg-layer-2'); const questionCardEl = document.getElementById('question-card'); const narratorBox = document.getElementById('narrator-box'); const sceneTitleEl = document.getElementById('scene-title-el'); const scenarioTextEl = document.getElementById('scenario-text'); const choicesContainer = document.getElementById('choices-container'); const interstitialContainer = document.getElementById('interstitial-container'); const interstitialText = document.getElementById('interstitial-text'); const successSound = document.getElementById('success-sound'); const failureSound = document.getElementById('failure-sound'); const progressBar = document.getElementById('progress-bar'); const toastEl = document.getElementById('toast'); const toastText = document.getElementById('toast-text'); const prevBtn = document.getElementById('prev-btn'); const nextBtn = document.getElementById('next-btn'); 
+
+    function showToast(message) { 
+        toastText.textContent = message; 
+        toastEl.classList.remove('opacity-0', 'translate-y-5'); 
+        setTimeout(() => { 
+            toastEl.classList.add('opacity-0', 'translate-y-5'); 
+        }, 2500);
+    }
+    
+    function typewriter(element, text, callback) {
+        if (typewriterTimer) {
+            clearInterval(typewriterTimer);
+        }
+        let i = 0;
+        element.innerHTML = '';
+        element.classList.add('typewriter-cursor');
+        typewriterTimer = setInterval(() => {
+            if (i < text.length) {
+                element.innerHTML += text.charAt(i);
+                i++;
+            } else {
+                clearInterval(typewriterTimer);
+                typewriterTimer = null;
+                element.classList.remove('typewriter-cursor');
+                if (callback) callback();
+            }
+        }, 80);
+    }
+    function findScenarioById(scenarioId) { return scenarioTimeline.find(s => s.id === scenarioId); }
+    function updateBackground(imageUrl) { 
+        return new Promise(resolve => { 
+            if (!imageUrl || imageUrl.trim() === 'url()' || imageUrl.trim() === '') { 
+                resolve(); 
+                return; 
+            } 
+            const transitionDuration = 1500;
+            const img = new Image(); 
+            img.src = imageUrl.replace(/url\(['"]?(.*?)['"]?\)/i, '$1'); 
+            img.onload = () => { 
+                bgLayer2.style.backgroundImage = imageUrl; 
+                bgLayer2.style.opacity = '1'; 
+                setTimeout(() => { 
+                    bgLayer1.style.backgroundImage = imageUrl; 
+                    bgLayer2.style.opacity = '0'; 
+                    window.appState.currentBg = imageUrl; 
+                    resolve(); 
+                }, transitionDuration); 
+            }; 
+            img.onerror = resolve; 
+        }); 
+    }
+    function navigateToScenario(index) { 
+        if (index < 0 || index >= scenarioTimeline.length) return; 
+        window.appState.currentIndex = index; 
+        const scenario = scenarioTimeline[index]; 
+        questionCardEl.style.opacity = '0'; 
+        questionCardEl.style.transform = 'translateY(20px)';
+        narratorBox.style.opacity = '0'; 
+        setTimeout(() => { 
+            updateBackground(scenario.backgroundImage); 
+            renderScenarioCard(scenario.id); 
+            updateStageNavHighlight(); 
+        }, 300);
+    }
+    function updateNavButtonsState() { prevBtn.disabled = window.appState.currentIndex === 0; nextBtn.disabled = window.appState.currentIndex === scenarioTimeline.length - 1; }
+    function renderScenarioCard(scenarioId) { const scenario = findScenarioById(scenarioId); if (!scenario) return; progressBar.style.width = `${((window.appState.currentIndex + 1) / scenarioTimeline.length) * 100}%`; 
+        
+        const isMapScene = scenario.isMapScene || false;
+        const questionCardParent = questionCardEl.parentElement;
+        
+        if (isMapScene) {
+            questionCardParent.classList.remove('justify-center');
+            questionCardParent.classList.add('justify-start');
+            questionCardParent.style.paddingTop = '8rem';
+            sceneTitleEl.style.display = 'none';
+            const headerEl = sceneTitleEl.closest('header');
+            if (headerEl) {
+                headerEl.style.display = 'none';
+            }
+        } else {
+            questionCardParent.classList.remove('justify-start');
+            questionCardParent.classList.add('justify-center');
+            questionCardParent.style.paddingTop = '';
+            sceneTitleEl.style.display = '';
+            const headerEl = sceneTitleEl.closest('header');
+            if (headerEl) {
+                headerEl.style.display = '';
+            }
+            sceneTitleEl.textContent = scenario.sceneTitle || '';
+        }
+        
+        choicesContainer.innerHTML = ''; 
+        prevBtn.disabled = true; 
+        nextBtn.disabled = true;
+        
+        if (!isMapScene) {
+            prevBtn.style.display = '';
+            nextBtn.style.display = '';
+            const existingStartBtn = document.getElementById('map-start-btn');
+            if (existingStartBtn) {
+                existingStartBtn.remove();
+            }
+            
+            typewriter(scenarioTextEl, scenario.text, () => { 
+                scenario.choices.forEach(choice => { 
+                    const button = document.createElement('button'); 
+                    button.className = 'choice-btn px-8 py-6 rounded-xl border-2 border-gray-400/50 hover:border-amber-400 focus:outline-none transition-all text-3xl text-center font-medium'; 
+                    button.textContent = choice.text; 
+                    button.onclick = (e) => handleChoice(choice, e.currentTarget); 
+                    choicesContainer.appendChild(button); 
+                }); 
+                updateNavButtonsState(); 
+            }); 
+            narratorBox.style.opacity = '1';
+            navContainer.classList.remove('hidden');
+            navContainer.style.opacity = '1';
+        } else {
+            narratorBox.style.opacity = '0';
+            scenarioTextEl.textContent = '';
+            
+            const infoCard = document.createElement('div');
+            infoCard.className = 'bg-white/90 backdrop-blur-md rounded-3xl shadow-2xl border-3 border-amber-400/50 py-4 px-8 max-w-3xl mx-auto';
+            infoCard.innerHTML = `<p class="text-4xl text-amber-900 font-bold text-center">${scenario.sceneTitle}</p>`;
+            choicesContainer.appendChild(infoCard);
+            
+            prevBtn.style.display = 'none';
+            nextBtn.style.display = 'none';
+            
+            navContainer.classList.remove('hidden');
+            navContainer.style.opacity = '1';
+            
+            const startButton = document.createElement('button');
+            startButton.id = 'map-start-btn';
+            startButton.className = 'text-3xl bg-amber-500 hover:bg-amber-600 text-white py-4 px-16 rounded-full shadow-2xl transition-all hover:scale-110 font-bold';
+            startButton.textContent = '开启';
+            startButton.onclick = () => {
+                const choice = scenario.choices[0];
+                handleChoice(choice, startButton);
+            };
+            
+            const existingStartBtn = document.getElementById('map-start-btn');
+            if (existingStartBtn) {
+                existingStartBtn.replaceWith(startButton);
+            } else {
+                navContainer.appendChild(startButton);
+            }
+        }
+        
+        questionCardEl.style.opacity = '1'; 
+        questionCardEl.style.transform = 'translateY(0)'; 
+    }
+    async function handleChoice(choice, buttonElement) { 
+        if (!choice.isCorrect) { 
+            failureSound.currentTime = 0; 
+            failureSound.play(); 
+            if (choice.roast) { showToast(choice.roast); } 
+            questionCardEl.classList.add('shake'); 
+            setTimeout(() => questionCardEl.classList.remove('shake'), 600);
+            return; 
+        } 
+        successSound.currentTime = 0; 
+        successSound.play(); 
+        
+        if (buttonElement.id === 'map-start-btn') {
+            buttonElement.classList.add('opacity-50');
+            buttonElement.disabled = true;
+        } else {
+            buttonElement.classList.add('bg-green-100', 'border-green-400'); 
+            Array.from(buttonElement.parentElement.children).forEach(btn => btn.disabled = true); 
+        }
+        
+        questionCardEl.style.opacity = '0'; 
+        questionCardEl.style.transform = 'translateY(20px)';
+        narratorBox.style.opacity = '0'; 
+        await new Promise(r => setTimeout(r, 500));
+        if (choice.interstitial) { 
+            await updateBackground(choice.interstitial.startBackgroundImage); 
+            await new Promise(r => setTimeout(r, 1000));
+            interstitialText.textContent = choice.interstitial.text; 
+            interstitialContainer.classList.remove('hidden'); 
+            requestAnimationFrame(() => interstitialContainer.style.opacity = '1'); 
+            await new Promise(r => setTimeout(r, 1000));
+            await updateBackground(choice.interstitial.backgroundImage); 
+            await new Promise(r => setTimeout(r, 2000));
+            interstitialContainer.style.opacity = '0'; 
+            await new Promise(r => setTimeout(r, 800));
+            interstitialContainer.classList.add('hidden'); 
+        } else if (choice.newBackgroundImage) { 
+            await updateBackground(choice.newBackgroundImage); 
+            await new Promise(resolve => setTimeout(resolve, 1000));
+        } else { 
+            const nextScenario = findScenarioById(choice.nextScenarioId); 
+            if (nextScenario && nextScenario.backgroundImage && nextScenario.backgroundImage !== window.appState.currentBg) { 
+                await updateBackground(nextScenario.backgroundImage); 
+            } 
+        } 
+        if (choice.poem) { 
+            showPoemModal(choice); 
+        } else { 
+            const nextIndex = scenarioTimeline.findIndex(s => s.id === choice.nextScenarioId); 
+            if (nextIndex > -1) { 
+                navigateToScenario(nextIndex); 
+            } else { 
+                showEndScreen(); 
+            } 
+        } 
+    }
+    function showPoemModal(choice) {
+        navContainer.classList.add('hidden', 'opacity-0');
+        narratorBox.style.opacity = '0';
+        
+        const poemModalEl = document.getElementById('poem-modal'); 
+        const poemFeedbackEl = document.getElementById('poem-feedback'); 
+        const poemTitleEl = document.getElementById('poem-title'); 
+        const poemGradeEl = document.getElementById('poem-grade'); 
+        const continueBtn = document.getElementById('continue-btn');
+        const poemBackgroundEl = document.getElementById('poem-background');
+        const poemMainContentEl = document.getElementById('poem-main-content');
+        const poemLinesEl = poemMainContentEl.querySelector('.poem-content');
+        const poemTranslationEl = document.getElementById('poem-translation');
+        const poemInterpretationEl = document.getElementById('poem-interpretation');
+        const poemBackgroundContentEl = poemBackgroundEl.querySelector('.text-gray-800');
+        const poemTranslationContentEl = poemTranslationEl.querySelector('.text-gray-800');
+        const poemInterpretationContentEl = poemInterpretationEl.querySelector('.text-gray-800');
+        const poemPlaceholderEl = document.getElementById('poem-placeholder');
+        const showBackgroundBtn = document.getElementById('show-background-btn');
+        const showPoemBtn = document.getElementById('show-poem-btn'); 
+        const showTranslationBtn = document.getElementById('show-translation-btn');
+        const showInterpretationBtn = document.getElementById('show-interpretation-btn'); 
+        
+        poemFeedbackEl.textContent = choice.poem.intro || ''; 
+        poemTitleEl.textContent = choice.poem.title; 
+        poemGradeEl.textContent = choice.poem.grade || '';
+        poemBackgroundContentEl.innerHTML = choice.poem.background || '暂无背景介绍';
+        
+        let formattedPoem = (choice.poem.title === '送友人' || choice.poem.title === '渡荆门送别') 
+            ? choice.poem.lines.join('<br>') 
+            : choice.poem.lines.map(line => line.split(/[，。]/).filter(text => text.trim()).join('<br>')).join('<br>');
+        poemLinesEl.innerHTML = formattedPoem;
+        
+        poemTranslationContentEl.innerHTML = choice.poem.translation || '暂无译文';
+        poemInterpretationContentEl.textContent = choice.poem.interpretation || '暂无创作心得';
+        
+        poemBackgroundEl.classList.add('hidden');
+        poemMainContentEl.classList.add('hidden');
+        poemTranslationEl.classList.add('hidden');
+        poemInterpretationEl.classList.add('hidden');
+        poemPlaceholderEl.classList.add('hidden');
+        
+        document.querySelectorAll('.poem-tab-btn').forEach(btn => btn.classList.remove('active'));
+        
+        showBackgroundBtn.onclick = () => {
+            poemPlaceholderEl.classList.add('hidden');
+            if (poemMainContentEl.classList.contains('hidden')) {
+                poemMainContentEl.classList.remove('hidden');
+                showPoemBtn.classList.add('active');
+            }
+            if (!poemBackgroundEl.classList.contains('hidden')) {
+                poemBackgroundEl.classList.add('hidden');
+                showBackgroundBtn.classList.remove('active');
+            } else {
+                poemBackgroundEl.classList.remove('hidden');
+                poemTranslationEl.classList.add('hidden');
+                poemInterpretationEl.classList.add('hidden');
+                showBackgroundBtn.classList.add('active');
+                showTranslationBtn.classList.remove('active');
+                showInterpretationBtn.classList.remove('active');
+            }
+        };
+        
+        showPoemBtn.onclick = () => {
+            poemPlaceholderEl.classList.add('hidden');
+            poemMainContentEl.classList.toggle('hidden');
+            showPoemBtn.classList.toggle('active');
+        };
+        
+        showTranslationBtn.onclick = () => {
+            poemPlaceholderEl.classList.add('hidden');
+            if (poemMainContentEl.classList.contains('hidden')) {
+                poemMainContentEl.classList.remove('hidden');
+                showPoemBtn.classList.add('active');
+            }
+            if (!poemTranslationEl.classList.contains('hidden')) {
+                poemTranslationEl.classList.add('hidden');
+                showTranslationBtn.classList.remove('active');
+            } else {
+                poemTranslationEl.classList.remove('hidden');
+                poemBackgroundEl.classList.add('hidden');
+                poemInterpretationEl.classList.add('hidden');
+                showTranslationBtn.classList.add('active');
+                showBackgroundBtn.classList.remove('active');
+                showInterpretationBtn.classList.remove('active');
+            }
+        };
+        
+        showInterpretationBtn.onclick = () => {
+            poemPlaceholderEl.classList.add('hidden');
+            if (poemMainContentEl.classList.contains('hidden')) {
+                poemMainContentEl.classList.remove('hidden');
+                showPoemBtn.classList.add('active');
+            }
+            if (!poemInterpretationEl.classList.contains('hidden')) {
+                poemInterpretationEl.classList.add('hidden');
+                showInterpretationBtn.classList.remove('active');
+            } else {
+                poemInterpretationEl.classList.remove('hidden');
+                poemBackgroundEl.classList.add('hidden');
+                poemTranslationEl.classList.add('hidden');
+                showInterpretationBtn.classList.add('active');
+                showBackgroundBtn.classList.remove('active');
+                showTranslationBtn.classList.remove('active');
+            }
+        };
+        
+        continueBtn.onclick = () => { 
+            hidePoemModal(); 
+            if (choice.nextScenarioId) { 
+                const nextIndex = scenarioTimeline.findIndex(s => s.id === choice.nextScenarioId); 
+                if (nextIndex > -1) navigateToScenario(nextIndex); 
+            } else { 
+                showEndScreen(); 
+            } 
+        }; 
+        
+        poemModalEl.classList.remove('hidden');
+    }
+    function hidePoemModal() {
+        navContainer.classList.remove('hidden', 'opacity-0');
+        navContainer.style.opacity = '1';
+        const poemModalEl = document.getElementById('poem-modal'); 
+        poemModalEl.classList.add('hidden');
+    }
+    function showEndScreen() { document.getElementById('end-screen').classList.remove('hidden'); updateNavButtonsState(); }
+    
+    function generateCatalog() {
+        const stageNames = ['一、出蜀漫游', '二、长安岁月', '三、再次漫游', '四、晚年漂泊'];
+        let html = '';
+        gameData.forEach((stage, stageIndex) => {
+            html += `<div class="bg-white/45 backdrop-blur-sm rounded-lg shadow-md p-5 border-t-4 border-amber-500"><h3 class="text-3xl font-bold text-center text-amber-900 mb-3 pb-2 border-b-2 border-gray-200">${stageNames[stageIndex]}</h3><div class="space-y-0">`;
+            stage.scenarios.forEach((scenario) => {
+                if (scenario.isMapScene) return;
+                
+                const scenarioGlobalIndex = scenarioTimeline.findIndex(s => s.id === scenario.id);
+                let sceneTitleShort = scenario.sceneTitle.split('：')[0].replace(/^.*?场景：/, '').replace(/\?$/, '');
+                let poems = [];
+                if (scenario.choices) {
+                    scenario.choices.forEach(choice => {
+                        if (choice.poem && choice.poem.title) {
+                            if (!poems.find(p => p.title === choice.poem.title)) {
+                                poems.push({
+                                    title: choice.poem.title,
+                                    grade: choice.poem.grade || ''
+                                });
+                            }
+                        }
+                    });
+                }
+                let displayText = `<strong>📜 ${sceneTitleShort}</strong>`;
+                if (poems.length > 0) {
+                    displayText += '<br><span class="ml-5">' + poems.map(p => {
+                        let gradeInfo = '';
+                        if (p.grade) {
+                            const gradeMatch = p.grade.match(/[一二三四五六七八九十]+年级|高中/);
+                            if (gradeMatch) {
+                                gradeInfo = gradeMatch[0];
+                            }
+                        }
+                        return `《${p.title}》${gradeInfo ? gradeInfo : ''}`;
+                    }).join('') + '</span>';
+                }
+                html += `<div class="text-amber-800 hover:text-amber-600 hover:bg-amber-50/50 rounded px-4 py-1 cursor-pointer transition-all text-xl leading-snug" onclick="jumpToScenario(${scenarioGlobalIndex})">${displayText}</div>`;
+            });
+            html += `</div></div>`;
+        });
+        catalogContent.innerHTML = html;
+    }
+    
+    function jumpToScenario(index) {
+        const targetScenario = scenarioTimeline[index];
+        if (targetScenario) {
+            const stageFirstScenarioIds = ['1-1', '2-1', '3-1', '4-1'];
+            const stageMapIds = ['stage-1-map', 'stage-2-map', 'stage-3-map', 'stage-4-map'];
+            
+            const stageIndex = stageFirstScenarioIds.indexOf(targetScenario.id);
+            if (stageIndex !== -1) {
+                const mapScenarioIndex = scenarioTimeline.findIndex(s => s.id === stageMapIds[stageIndex]);
+                if (mapScenarioIndex !== -1) {
+                    index = mapScenarioIndex;
+                }
+            }
+        }
+        
+        catalogScreen.style.opacity = '0';
+        setTimeout(() => {
+            catalogScreen.classList.add('hidden');
+            stageNav.classList.remove('hidden');
+            catalogBackBtn.classList.remove('hidden');
+            navigateToScenario(index);
+        }, 300);
+    }
+    
+    function updateStageNavHighlight() {
+        const currentIndex = window.appState.currentIndex;
+        let currentStage = 0;
+        let scenarioCount = 0;
+        for (let i = 0; i < gameData.length; i++) {
+            scenarioCount += gameData[i].scenarios.length;
+            if (currentIndex < scenarioCount) {
+                currentStage = i;
+                break;
+            }
+        }
+
+        document.querySelectorAll('.stage-nav-btn').forEach((btn, index) => {
+            if (index === currentStage) {
+                btn.classList.add('bg-amber-500', 'text-white');
+                btn.classList.remove('bg-amber-100', 'text-amber-900');
+            } else {
+                btn.classList.remove('bg-amber-500', 'text-white');
+                btn.classList.add('bg-amber-100', 'text-amber-900');
+            }
+        });
+    }
+    
+    function showCatalog() {
+        startScreen.style.opacity = '0';
+        setTimeout(() => {
+            startScreen.style.display = 'none';
+            catalogScreen.classList.remove('hidden');
+            setTimeout(() => catalogScreen.style.opacity = '1', 10);
+        }, 500);
+    }
+    
+    async function startGame() { 
+        catalogScreen.style.opacity = '0';
+        setTimeout(() => {
+            catalogScreen.classList.add('hidden');
+            navContainer.classList.remove('hidden', 'opacity-0');
+            stageNav.classList.remove('hidden');
+            catalogBackBtn.classList.remove('hidden');
+            navContainer.style.opacity = '1';
+        }, 300);
+        
+        await initGame(); 
+    }
+    
+    function backToCatalog() {
+        const poemModalEl = document.getElementById('poem-modal');
+        const endScreenEl = document.getElementById('end-screen');
+        if (poemModalEl) {
+            poemModalEl.classList.add('hidden');
+        }
+        if (endScreenEl) {
+            endScreenEl.classList.add('hidden');
+        }
+        questionCardEl.style.opacity = '0';
+        narratorBox.style.opacity = '0';
+        stageNav.classList.add('hidden');
+        catalogBackBtn.classList.add('hidden');
+        navContainer.classList.add('hidden', 'opacity-0');
+        setTimeout(() => {
+            catalogScreen.classList.remove('hidden');
+            setTimeout(() => catalogScreen.style.opacity = '1', 10);
+        }, 300);
+    }
+    async function initGame() { window.appState.currentIndex = 0; document.getElementById('end-screen')?.classList.add('hidden'); navigateToScenario(0); }
+    document.addEventListener('DOMContentLoaded', () => { 
+        if (scenarioTimeline.length === 0) { 
+            scenarioTimeline = gameData.flatMap(stage => stage.scenarios); 
+            generateCatalog();
+        } 
+        startBtn.addEventListener('click', showCatalog);
+        catalogStartBtn.addEventListener('click', startGame);
+        catalogCloseBtn.addEventListener('click', () => {
+            catalogScreen.style.opacity = '0';
+            setTimeout(() => {
+                catalogScreen.classList.add('hidden');
+                startScreen.style.display = '';
+                setTimeout(() => startScreen.style.opacity = '1', 10);
+            }, 300);
+        });
+        document.querySelectorAll('.stage-nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const stageIndex = parseInt(btn.dataset.stage);
+                let firstScenarioIndex = 0;
+                for (let i = 0; i < stageIndex; i++) {
+                    firstScenarioIndex += gameData[i].scenarios.length;
+                }
+                navigateToScenario(firstScenarioIndex);
+            });
+        });
+        
+        catalogBackBtn.addEventListener('click', backToCatalog);
+        prevBtn.addEventListener('click', () => navigateToScenario(window.appState.currentIndex - 1)); 
+        nextBtn.addEventListener('click', () => navigateToScenario(window.appState.currentIndex + 1)); 
+    });
+
+    if (successSound) {
+        successSound.volume = 0.4;
+    }
+</script>
+
+
+<script src="https://otf-pub-cdn.ourteacher.cc/sdk/navbar.js"></script>
+
+<script src="https://otf-pub-cdn.ourteacher.cc/sdk/navbar.js"></script>
+</body>
+</html>
+
